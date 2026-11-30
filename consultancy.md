@@ -1,8 +1,8 @@
 ---
 layout: page
-title: Site-Speed & Web Performance Consultant
+title: Web Performance & Site Speed Consultant – Harry Roberts
 page-class: page--services  page--consultancy
-meta: "Independent web performance consultant Harry Roberts uncovers bottlenecks, fixes Core Web Vitals, and adds £m-level revenue."
+meta: "Hire Harry Roberts to work alongside your engineers, find what’s slowing your website down, ship the fixes, and measure the difference for your customers."
 permalink: /consultancy/
 lux: "Services / Consultancy"
 ---
@@ -44,16 +44,22 @@ lux: "Services / Consultancy"
 }
 </script>
 
-**Web performance affects every business. Find out how it affects yours.**
+I’m Harry Roberts, an independent web performance consultant. I work alongside
+your engineers to find what’s slowing your website down, ship the fixes, and
+measure the difference for your customers.
 
-I work with organisations of all sizes to analyse, find, and fix site-speed
-issues. Together, we answer questions such as:
+At Coingaming, [CEO Tim Heath reports](/testimonials/#testimonial:tim-heath)
+that we cut global load times from 18 seconds to six. The team brought me back
+to help keep the site fast as the business grew.
+
+<a href="mailto:csswizardry@gmail.com?subject=Consultancy%20Engagement" class="btn  btn--full">Discuss a Consultancy Project</a>
+
+If you’re deciding where to invest engineering time, we can work through
+questions such as:
 
 * How much does a one-second slowdown affect conversion rates?
 * Are third-party scripts affecting engagement?
 * How does site-speed influence revenue?
-
-It’s my job to help you find the answers.
 
 <script>performance.mark('beforeIMG')</script>
 <figure>
@@ -91,8 +97,6 @@ engagement will combine some or all of the following:
 I pride myself on working with organisations, not merely for them. I care about
 this so much that [I wrote a book about
 it](https://gumroad.com/l/questions-for-consultants).
-
-<a href="mailto:csswizardry@gmail.com?subject=Consultancy%20Engagement" class="btn  btn--full">Let’s Talk!</a>
 
 - - -
 

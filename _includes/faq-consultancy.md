@@ -4,7 +4,7 @@
 
   <p>Most audit and consultancy engagements are five-figure projects. For
   contained problems or smaller commitments,
-  <a href="https://csswizardry.com/consultancy/#consultations">consultations</a>
+  <a href="/consultancy/#get-focused-answers-in-90-minutes">consultations</a>
   and <a href="https://csswizardry.com/masterclasses/">masterclasses</a> offer
   more focused alternatives.</p>
 
