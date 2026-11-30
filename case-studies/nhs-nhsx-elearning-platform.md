@@ -1,13 +1,11 @@
 ---
-layout: post
 title: "NHS: NHSx eLearning Platform"
 meta: "Working in intense sprints to help build an eLearning platform for the NHS"
 permalink: /case-studies/nhs-nhsx-elearning-platform/
-next-case-study-title: "An intense week of workshop and hack days in Copenahgen."
-next-case-study-url: /case-studies/better-collective/
-hide-hire-me-link: true
-case-study: true
-lux: "Case Study"
+client: "NHS"
+services: "Development, Product, Performance"
+order: 70
+bg_color: "#0072c6"
 ---
 
 I must admit, when I saw an email from the NHS asking me if I’d like to help
@@ -202,7 +200,3 @@ companies as large as the NHS can work quickly and adaptively, in a modern,
 agile way, that doesn’t cost millions of pounds. It was a fantastic product to
 be a part of, and I hope Jason manages to fan out this way of working further
 across the NHS’ departments.
-
----
-
-{% include promo-next.html %}

@@ -1,14 +1,12 @@
 ---
-layout: post
 title: "Madgex: Consultancy and Workshop"
 meta: "A full-day workshop with a team of ambitious designers and developers"
 permalink: /case-studies/madgex-consultancy-workshop/
-next-case-study-title: "Read about the workshop I ran for the BBC’s front-end developers."
-next-case-study-url: /case-studies/bbc-workshop/
-hide-hire-me-link: true
-case-study: true
-lux: "Case Study"
 toc: false
+client: "Madgex"
+services: "Workshop, Consultancy"
+order: 50
+bg_color: "#009ddc"
 ---
 
 Nik White, [Madgex](http://madgex.com/)’s Design Director, got in touch with me
@@ -64,7 +62,3 @@ performance and ease of growth and maintainability in product companies, as well
 as evangelising the incredible work the UI team had done already to the rest of
 the business. Their efforts so far had been great, and I joined them to help
 fill in some of the missing pieces around some of the more architectural issues.
-
----
-
-{% include promo-next.html %}

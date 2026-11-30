@@ -1,13 +1,11 @@
 ---
-layout: post
 title: "BSkyB: Senior UI Developer"
 meta: "Almost three years of full-time employment as Senior UI Developer at Sky"
 permalink: /case-studies/bskyb/
-next-case-study-title: "How employing agile techniques helped me be my own client."
-next-case-study-url: /case-studies/css-wizardry/
-hide-hire-me-link: true
-case-study: true
-lux: "Case Study"
+client: "BSkyB"
+services: "Development, Product, Workshop"
+order: 30
+bg_color: "#01519c"
 ---
 
 For almost three years, I was employed by
@@ -89,7 +87,3 @@ products, be that through direct development and engineering work, through
 frameworks and tools I’d written, to code reviews and workshops with other team
 members. Working at Sky was an incredible experience, and I’d recommend it to
 anyone.
-
----
-
-{% include promo-next.html %}

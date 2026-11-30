@@ -1,14 +1,13 @@
 ---
-layout: post
 title: "Financial Times: Workshop and Consultancy"
 meta: "An intense day of workshop-style Q&A with the Financial Times"
 permalink: /case-studies/financial-times/
-next-case-study-title: "Setting a New Standard for ISO.org"
-next-case-study-url: /case-studies/iso-org/
-hide-hire-me-link: true
-case-study: true
-lux: "Case Study"
 toc: false
+client: "Financial Times"
+services: "Workshop, Consultancy"
+order: 10
+bg_color: "#fff1e0"
+title_color: "#010b13"
 ---
 
 One of the first clients I worked with after I’d started working for myself was
@@ -66,7 +65,3 @@ managed to cover topics including:
 At the end of a long but very fun day, I left the team with a lot of answers to
 a lot of questions—looking back at the notes from the day, it’s crazy just how
 much stuff we managed to get covered.
-
----
-
-{% include promo-next.html %}

@@ -1,0 +1,1 @@
+{% assign case_studies = site.pages | where: "case-study", true | where_exp: "study", "study.published != false" | sort: "order" | reverse %}

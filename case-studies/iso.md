@@ -1,15 +1,13 @@
 ---
-layout: post
 title: "Setting a New Standard for ISO.org"
 meta: "How I helped ISO.org achieve all-green Core Web Vitals for the first time ever. LCP down 29%; CLS down 94%."
 main: "https://csswizardry.com/img/content/case-studies/iso-org/crux.png"
 permalink: /case-studies/iso-org/
-next-case-study-title: "Cache in the cloud—fixing caching at Cloudinary"
-next-case-study-url: /case-studies/cloudinary/
-hide-hire-me-link: true
-case-study: true
-lux: "Case Study"
 toc: false
+client: "ISO.org"
+services: "Performance Audit"
+order: 110
+bg_color: "#e30010"
 ---
 
 ISO is _the_ standard in standards. So imagine my delight when they got in touch
@@ -90,7 +88,3 @@ It was about as targeted as a [web performance audit](/performance-audits/) can
 get: in and out, job done.
 
 If you need some of the same, [get in touch](/contact/).
-
----
-
-{% include promo-next.html %}

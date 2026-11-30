@@ -1,14 +1,12 @@
 ---
-layout: post
 title: "Raspberry Pi and Code Club: Workshop"
 meta: "A full day workshop to help solve the Raspberry Pi’s upcoming CSS conundrums"
 permalink: /case-studies/raspberry-pi-code-club-workshop/
-next-case-study-title: "Two days of architecture and performance workshops with Ocado"
-next-case-study-url: /case-studies/ocado-workshop/
-hide-hire-me-link: true
-case-study: true
 toc: false
-lux: "Case Study"
+client: "Raspberry Pi & Code Club"
+services: "Workshop"
+order: 90
+bg_gradient: "linear-gradient(to bottom right, #c7053d 0%, #c7053d 50%, #393 50%, #393 100%)"
 ---
 
 <img src="{{ site.cloudinary }}/img/content/case-studies/raspberry-pi/logo-pi.png" alt="" width="128" height="165"
@@ -90,7 +88,3 @@ After that, it was time for the pub, and a couple of us made it to somewhere
 local to finish the day talking non-technical things with a beer in hand. I’m
 really pleased with the work we did together, and happy to have been a part of
 shaping the future of Raspberry Pi’s new UI toolkit. What a great client!
-
-- - -
-
-{% include promo-next.html %}

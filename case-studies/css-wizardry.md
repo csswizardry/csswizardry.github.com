@@ -1,13 +1,11 @@
 ---
-layout: post
 title: "CSS Wizardry: MVP Design and Development"
 meta: "Redesigning and redeveloping my own website to serve a new purpose over a long weekend"
 permalink: /case-studies/css-wizardry/
-next-case-study-title: "How I helped the <cite>Financial Times</cite> with their CSS architecture."
-next-case-study-url: /case-studies/financial-times/
-hide-hire-me-link: true
-case-study: true
-lux: "Case Study"
+client: "CSS Wizardry"
+services: "Development, Product"
+order: 20
+bg_color: "#f43059"
 ---
 
 It seems a little odd to list your own website as a case study on itself, but
@@ -124,7 +122,3 @@ after a very intense initial sprint, spend fragments of time improving and
 honing the site in coming weeks. It was very important to me that I get
 something ‘good’ live in a few days, rather than spending months trying to
 strive for ‘perfect’.
-
----
-
-{% include promo-next.html %}

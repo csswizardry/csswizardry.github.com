@@ -5,54 +5,10 @@ page-class: page--case-studies
 permalink: /case-studies/
 meta: "Real-world performance wins: how I drove gains for ISO.org, Cloudinary, the BBC, and more."
 lux: "Case Studies"
-case_studies:
-  - title: "ISO.org"
-    url: "/case-studies/iso-org/"
-    bg_color: "#e30010"
-    description: "Performance Audit"
-  - title: "Cloudinary"
-    url: "/case-studies/cloudinary/"
-    bg_color: "#3447c5"
-    description: "Consultancy"
-  - title: "Raspberry Pi & Code Club"
-    url: "/case-studies/raspberry-pi-code-club-workshop/"
-    bg_gradient: "linear-gradient(to bottom right, #c7053d 0%, #c7053d 50%, #393 50%, #393 100%)"
-    description: "Workshop"
-  - title: "Ocado"
-    url: "/case-studies/ocado-workshop/"
-    bg_color: "#a9ae00"
-    description: "Workshop"
-  - title: "NHS"
-    url: "/case-studies/nhs-nhsx-elearning-platform/"
-    bg_color: "#0072c6"
-    description: "Development, Product, Performance"
-  - title: "Better Collective"
-    url: "/case-studies/better-collective/"
-    bg_color: "#00a767"
-    description: "Workshop, Consultancy"
-  - title: "Madgex"
-    url: "/case-studies/madgex-consultancy-workshop/"
-    bg_color: "#009ddc"
-    description: "Workshop, Consultancy"
-  - title: "BBC"
-    url: "/case-studies/bbc-workshop/"
-    bg_color: "#ffdf43"
-    title_color: "#000"
-    description: "Workshop, Consultancy"
-  - title: "BSkyB"
-    url: "/case-studies/bskyb/"
-    bg_color: "#01519c"
-    description: "Development, Product, Workshop"
-  - title: "CSS Wizardry"
-    url: "/case-studies/css-wizardry/"
-    bg_color: "#f43059"
-    description: "Development, Product"
-  - title: "Financial Times"
-    url: "/case-studies/financial-times/"
-    bg_color: "#fff1e0"
-    title_color: "#010b13"
-    description: "Workshop, Consultancy"
+regenerate: true
 ---
+
+{% include case-studies.html %}
 
 ## Selected Work
 
@@ -76,10 +32,10 @@ case_studies:
 </style>
 
 <ul class="feature-list" id="jsCaseStudiesList">
-  {% for case_study in page.case_studies %}
+  {% for case_study in case_studies %}
   <li class="feature-list__item">
     <a
-      href="{{ case_study.url }}"
+      href="{{ case_study.url | relative_url | escape }}"
       class="feature-list__link"
       style="
         {% if case_study.bg_color %}background-color: {{ case_study.bg_color }};{% endif %}
@@ -92,8 +48,8 @@ case_studies:
         style="color: {{ case_study.title_color }};"
         {% endif %}
       >
-        {{ case_study.title }}
-        <span class="feature-list__sub">{{ case_study.description }}</span>
+        {{ case_study.client | escape }}
+        <span class="feature-list__sub">{{ case_study.services | escape }}</span>
       </h2>
     </a>
   </li>
@@ -120,12 +76,12 @@ case_studies:
   "@context": "https://schema.org",
   "@type": "ItemList",
   "itemListElement": [
-    {% for case_study in page.case_studies %}
+    {% for case_study in case_studies %}
     {
       "@type": "ListItem",
       "position": {{ forloop.index }},
-      "url": "{{ case_study.url | absolute_url }}",
-      "name": "{{ case_study.title }}"
+      "url": {{ case_study.url | absolute_url | jsonify }},
+      "name": {{ case_study.client | jsonify }}
     }{% if forloop.last == false %},{% endif %}
     {% endfor %}
   ]

@@ -1,13 +1,11 @@
 ---
-layout: post
 title: "Cloudinary: Improving Caching at Scale"
 meta: "Cache in the cloud: fixing caching at Cloudinary"
 permalink: /case-studies/cloudinary/
-next-case-study-title: "Preparing Raspberry Pi for their upcoming changes"
-next-case-study-url: /case-studies/raspberry-pi-code-club-workshop/
-hide-hire-me-link: true
-case-study: true
-lux: "Case Study"
+client: "Cloudinary"
+services: "Consultancy"
+order: 100
+bg_color: "#3447c5"
 ---
 
 Right away, there are two important bits of information about this case study:
@@ -222,7 +220,3 @@ a neat addition.
 Although Cloudinary didn’t hire me directly, I love these kind of collaborative
 efforts to make far reaching improvements. At Cloudinary’s scale, that’s a lot
 of people!
-
-- - -
-
-{% include promo-next.html %}

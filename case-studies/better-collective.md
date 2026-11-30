@@ -1,14 +1,12 @@
 ---
-layout: post
 title: "Better Collective: Workshops and UI Architecture"
 meta: "An intensive, week of workshop, hacking, and laying foundations"
 permalink: /case-studies/better-collective/
-next-case-study-title: "How I helped Madgex’s front-end developers get a handle on their UI."
-next-case-study-url: /case-studies/madgex-consultancy-workshop/
-hide-hire-me-link: true
-case-study: true
-lux: "Case Study"
 toc: false
+client: "Better Collective"
+services: "Workshop, Consultancy"
+order: 60
+bg_color: "#00a767"
 ---
 
 At the end of February 2015, I had the immense pleasure of running a week-long
@@ -138,7 +136,3 @@ written, right down to the comments. They’d managed to take a very heavy and
 intense week of learning, ask all the right questions, and make it become second
 nature. I was incredibly impressed, and cannot wait to check back in again in
 six months’ time.
-
----
-
-{% include promo-next.html %}

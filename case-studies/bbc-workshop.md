@@ -1,14 +1,13 @@
 ---
-layout: post
 title: "BBC: Workshop and Code Review"
 meta: "Running a full-day workshop with developers from the BBC"
 permalink: /case-studies/bbc-workshop/
-next-case-study-title: "Hear about how I changed and improved front-end process for BSkyB."
-next-case-study-url: /case-studies/bskyb/
-hide-hire-me-link: true
-case-study: true
-lux: "Case Study"
 toc: false
+client: "BBC"
+services: "Workshop, Consultancy"
+order: 40
+bg_color: "#ffdf43"
+title_color: "#000"
 ---
 
 When Keith Mitchell, Engineering Manager at BBC Sport, emailed me asking if I’d
@@ -61,7 +60,3 @@ review](/services/#section-code-reviews) of sorts.
 The day ended with a brief hacking session, experimenting with creating UI
 components as discrete packages, and managing them with
 [Bower](http://bower.io/).
-
----
-
-{% include promo-next.html %}

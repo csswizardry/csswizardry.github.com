@@ -1,13 +1,11 @@
 ---
-layout: post
 title: "Ocado: Workshop"
 meta: "Two intensive days of CSS and front-end performance"
 permalink: /case-studies/ocado-workshop/
-next-case-study-title: "How I helped the NHS create a UI Toolkit for their eLearning platform."
-next-case-study-url: /case-studies/nhs-nhsx-elearning-platform/
-hide-hire-me-link: true
-case-study: true
-lux: "Case Study"
+client: "Ocado"
+services: "Workshop"
+order: 80
+bg_color: "#a9ae00"
 ---
 
 When I got an email from [Dan Horan](https://twitter.com/danhoran) asking me if
@@ -121,8 +119,3 @@ echoed my own thoughts very well:
 > his coding style. He introduced some really good tools, which I will surely
 > use in the future. It was quite intensive but I never felt tired. My overall
 > feeling is absolutely positive.
-
-
----
-
-{% include promo-next.html %}
