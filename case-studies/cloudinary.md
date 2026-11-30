@@ -31,7 +31,7 @@ the key focus of the engagement.</figcaption>
 As part of my investigations, I noticed some oddities with images served from
 [Cloudinary](https://cloudinary.com/). Cloudinary is an amazing tool for
 automagically optimising and formatting images on demand without having to
-reprocess your entire digital asset library—this is almost always a performance
+reprocess your entire digital asset library — this is almost always a performance
 win. However, issues in their caching headers were causing unexpected results…
 
 ## Reporting the Issue
@@ -91,10 +91,10 @@ The problems I’ve run into are:
 
 ### `ETag` and `Last-Modified`
 
-`ETag` and `Last-Modified` both do the same job—revalidate. However, we don’t
+`ETag` and `Last-Modified` both do the same job — revalidate. However, we don’t
 need both and would prefer `ETag` over `Last-Modified`. `ETag` only updates if
 the file _actually_ changes, whereas `Last-Modified` will change any time some
-metadata changes—`Last-Modified` is a proxy for actual change. This means
+metadata changes — `Last-Modified` is a proxy for actual change. This means
 `Last-Modified` can cause unnecessary downloads due to false positives.
 
 #### Recommendation
@@ -172,7 +172,7 @@ Cache-Control: private,
 #### Recommendation
 
 * **Keep `private` and
-  [`no-transform`](/2019/03/cache-control-for-civilians/#no-transform)**—they’re
+  [`no-transform`](/2019/03/cache-control-for-civilians/#no-transform)** — they’re
   sensible for sure!
   * Although `no-transform` is technically redundant for us as we’re running
     over HTTPS. Leaving it in will have no adverse effects.
@@ -208,7 +208,7 @@ This is fair! Great context.
 
 And, as it turns out clients that understand both `ETag` and `Last-Modified`
 will prefer `ETag` anyway: we can safely leave both and satisfy all of our
-needs—no false positives while still supporting outlier customers.
+needs — no false positives while still supporting outlier customers.
 
 > I like the idea of `stale-while-revalidate` – this is something I hadn’t
 > considered and is nice and safe for legacy clients that wouldn’t support it so

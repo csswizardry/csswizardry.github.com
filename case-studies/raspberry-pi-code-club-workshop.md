@@ -23,7 +23,7 @@ Pi](https://www.raspberrypi.org/) and [Code Club](https://www.codeclub.org.uk/).
 
 I was particularly excited to work together for a number of reasons: firstly,
 Jonic is loads of fun, so working together was bound to be great, but
-secondly—mainly—I have a huge interest in education in tech. I never went to
+secondly — mainly — I have a huge interest in education in tech. I never went to
 university because the offering at the time I was looking (around 2008) was so
 poor, and any IT education I had before that left a lot to be desired. I got to
 where I am through self-teaching, open source, and the knowledge of others. It’s

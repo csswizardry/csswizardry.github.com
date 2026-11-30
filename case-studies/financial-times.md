@@ -12,16 +12,16 @@ title_color: "#010b13"
 
 One of the first clients I worked with after I’d started working for myself was
 the <cite>Financial Times</cite>. When
-[Andrew Betts](https://twitter.com/triblondon)—Founder and Director of the
-prolific [FT Labs](http://labs.ft.com/)—got in touch about me helping them out
+[Andrew Betts](https://twitter.com/triblondon) — Founder and Director of the
+prolific [FT Labs](http://labs.ft.com/) — got in touch about me helping them out
 with their CSS architecture and development of a UI Toolkit, I was incredibly
 excited, and rightfully so:
 
-1. What a great client—the <cite>Financial Times</cite>!
-2. FT Labs produce some great (open-source) work—we were big fans of
+1. What a great client — the <cite>Financial Times</cite>!
+2. FT Labs produce some great (open-source) work — we were big fans of
    [FastClick](https://github.com/ftlabs/fastclick) at
    [Sky](/case-studies/bskyb/).
-3. I love the <cite>FT</cite> as a newspaper—I used to read it a lot when I was
+3. I love the <cite>FT</cite> as a newspaper — I used to read it a lot when I was
    studying for my Business Studies A-Level.
 4. I was also thrilled to be told that a lot of the <cite>FT</cite>’s work was
    based upon a lot of my own articles, talks, and code.
@@ -63,5 +63,5 @@ managed to cover topics including:
 {% include promo.html %}
 
 At the end of a long but very fun day, I left the team with a lot of answers to
-a lot of questions—looking back at the notes from the day, it’s crazy just how
+a lot of questions — looking back at the notes from the day, it’s crazy just how
 much stuff we managed to get covered.

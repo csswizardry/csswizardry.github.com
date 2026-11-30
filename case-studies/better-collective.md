@@ -115,8 +115,8 @@ In our five days together, we achieved
   code. […] The code we are writing after Harry’s visit is the best I’ve ever
   had a chance to work with.</p>
   <p>Working with Harry made us confident that what we are building will last
-  and will be a pleasure for us to work with—and for the next person joining the
-  project—for a long time to come.</p>
+  and will be a pleasure for us to work with — and for the next person joining the
+  project — for a long time to come.</p>
   <b class="pull-quote__source">
     <a href="https://twitter.com/allthosehumans">Andrés Díez</a> and
     <a href="https://twitter.com/thealette">Alette Holmberg</a>
@@ -126,7 +126,7 @@ In our five days together, we achieved
 I felt very sad when it came to leaving. The work we’d produced in that week was
 something that any team would have been proud of, and I honestly felt like I was
 part of the family. Better Collective’s company culture was unlike any I’d
-personally experienced before—everyone was a friend, everything was incredibly
+personally experienced before — everyone was a friend, everything was incredibly
 transparent, everyone loved being there, and I was made to feel so welcome.
 
 A fortnight or so later, I checked in on Alette and Andrés’ work in the GitHub

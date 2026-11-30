@@ -68,7 +68,7 @@ It was clear from Jason’s opening email that this project was not going to be
 fraught with the same kind of problems you read about in the press. Jason was
 clued up and open to healthy dialogue: rereading our initial emails reminds me
 how, right from the beginning, we were clearly walking a two-way street
-here—Jason had clear vision for the product, but wasn’t afraid to hand a lot of
+here — Jason had clear vision for the product, but wasn’t afraid to hand a lot of
 responsibility over to others.
 
 We were also joined by Ruby developer and [Hey!Stac
@@ -103,14 +103,14 @@ we’re working on a fairly complex architecture for the application itself.
 
 This meant a lot of collaboration, realising designs in the browser,
 prototyping stuff, experimenting, and even a teardown. I was building and
-tweaking/rationalising the designs as they landed, meaning that—although the
-site was designed statically in Sketch—it found its final form in code.
+tweaking/rationalising the designs as they landed, meaning that — although the
+site was designed statically in Sketch — it found its final form in code.
 
 This allowed us to work very fast, but also for the design phase to happen much
 more quickly; because we weren’t waiting on high-fidelity comps it meant that
 Jason could work much more rapidly and, for want of a better word, much more
 messily. The Sketch files only really needed to give an idea of what the
-product will look like—its _Design Atmosphere_—and Jason and I collaborated to
+product will look like — its _Design Atmosphere_ — and Jason and I collaborated to
 finalise things in CSS. This meant that he could completely steer the design
 direction, but wasn’t bogged down with having to create a complete Sketch comp
 for every last little detail. Agile design that worked very, very effectively.
@@ -139,13 +139,13 @@ so in non-work environments. Whilst the NHS can be fairly sure of its own IT
 policies (browsers, devices, etc.) there was a very high chance that users
 would visit from their devices at home: tablets, smartphones, laptops,
 desktops, you name it.
-* **Let’s go mobile first.** Not only is it just ‘best practice’—and a very
-efficient, nice way of writing responsive code—going mobile-first really helped
+* **Let’s go mobile first.** Not only is it just ‘best practice’ — and a very
+efficient, nice way of writing responsive code — going mobile-first really helped
 up to not have to worry about making things work in older browsers, because we
 decided:
 * **Let’s serve OldIE the ‘mobile’ layout.** If we focussed on making a good
 enough small-screen layout, then a large-screen view would just become an
-_advancement_ of that layout—the epitome of progressive enhancement. This meant
+_advancement_ of that layout — the epitome of progressive enhancement. This meant
 that users of older browsers still got a great-looking experience, but also
 meant that we didn’t have to shoehorn any responsive polyfills into the
 codebase. We were removing potential tech-debt before we’d even accrued it.
@@ -155,9 +155,9 @@ to taking such a pragmatic approach, and ensuring the UI was a simple and
 non-complex as possible, it meant **I could serve all IEs back to IE7 in just
 50 extra lines (or 352 gzipped bytes) of CSS**.
 
-The NHSx site is built on [inuitcss](http://inuitcss.com/)—a Sass-based, OOCSS
-framework with a strong focus on scalability and performance—and
-[ITCSS](http://itcss.io/)—a proprietary CSS architecture which lends itself
+The NHSx site is built on [inuitcss](http://inuitcss.com/) — a Sass-based, OOCSS
+framework with a strong focus on scalability and performance — and
+[ITCSS](http://itcss.io/) — a proprietary CSS architecture which lends itself
 well to managed UIs, smaller footprints, and a more sane, manageable codebase.
 Because inuitcss and ITCSS focus so heavily on performance and a small
 footprint, **the entire products gzipped CSS weighs in at under 9KB**. And, by

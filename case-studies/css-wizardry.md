@@ -20,7 +20,7 @@ just a blog.
 ## The project
 
 Since deciding to work for myself last year, I’d not managed to give CSS
-Wizardry the full redesign it deserved—it was still just a personal blog, which
+Wizardry the full redesign it deserved — it was still just a personal blog, which
 didn’t really give visitors the impression that I was in fact running a
 business. In a bid to circumvent this in the short term, I created a dedicated
 [<i>Work</i>](/services/) micro-site which I ran as its own product. This was to be
@@ -81,7 +81,7 @@ Naturally, CSS Wizardry is built on top of [inuitcss](http://www.inuitcss.com/),
 my open-source, Sass-based, OOCSS framework. inuitcss is currently (at the time
 of writing) in a state of flux: its GitHub repos are a collection of pre-alpha
 modules that, although stable, are still, as yet, unofficial. Despite that, I
-know that I have complete faith in the new version of inuitcss—the [NHSx
+know that I have complete faith in the new version of inuitcss — the [NHSx
 site](/case-studies/nhs-nhsx-elearning-platform/) was built on the pre-alpha
 modules with great success.
 
@@ -98,7 +98,7 @@ As mentioned, the site is built on Jekyll, which can be hosted on [GitHub
 Pages](https://pages.github.com/), and its source code is hosted [on
 GitHub](https://github.com/csswizardry/csswizardry.github.com).
 
-The site is responsive—mobile-first flavour—and testing it (as well as demoing
+The site is responsive — mobile-first flavour — and testing it (as well as demoing
 it to friends and peers) was made incredibly easy by using
 [Finch](https://meetfinch.com/), a new product which allows developers to
 securely expose their local dev sites to any internet-connected device. This

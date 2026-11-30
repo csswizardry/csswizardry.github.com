@@ -42,7 +42,7 @@ and Cumulative Layout Shift. Interaction to Next Paint wasn’t much of a concer
 for them as they’d made smart decisions in the past and not gone all-in on
 JavaScript.
 
-The project was to be incredibly tactical—a quick-fire round of specific
+The project was to be incredibly tactical — a quick-fire round of specific
 improvements built out into a backlog that the team could pick up as and when
 they were ready. What was nice about this approach, and not running a big
 reveal-style project, is that we were able to realise performance improvements
@@ -75,7 +75,7 @@ of writing (July 2025), the headline results are:
 | **CLS** | 0.18    | 0.01  | −94%  |
 -->
 
-The team—and I!—are understandably very very happy with these results. The
+The team — and I! — are understandably very very happy with these results. The
 project was a short one, and I have ideas of how we can take these numbers even
 further with a little bit more of a push, but for the first time _ever_, ISO.org
 is all green.

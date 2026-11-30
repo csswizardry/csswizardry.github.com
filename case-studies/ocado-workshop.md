@@ -62,7 +62,7 @@ much much more, day one began to wind down.
 
 A few of us headed for dinner and a drink or two together right after leaving
 the office, which gave us a chance to hang out, get to know each other a little
-better, and—more importantly—discuss work more openly without the pressure of
+better, and — more importantly — discuss work more openly without the pressure of
 being in ‘office mode’. I find that this is a really valuable time for
 development teams, as I usually get to hear some of their frustrations in a
 slightly more candid and honest way. After a couple of hours, we headed our
@@ -76,10 +76,10 @@ additional materials for day two.
   technical topic with ease and also make it very easy to follow. He used
   anecdotes and stories throughout to keep us interested and to explain more
   difficult concepts. I thought the style worked brilliantly and I found him
-  easy to pay attention to—even in a 2 day intensive training session.</p>
+  easy to pay attention to — even in a 2 day intensive training session.</p>
 </blockquote>
 
-Day one had felt pretty intense—we’d certainly covered a lot of ground—so I was
+Day one had felt pretty intense — we’d certainly covered a lot of ground — so I was
 absolutely thrilled to see everyone return enthusiastic and on time to begin our
 second day together.
 
@@ -91,7 +91,7 @@ workshop was intended to help address issues very specific to Ocado’s needs,
 which is why it was so important to cover it in a much more direct and bespoke
 manner.
 
-After covering this section off—which made up the lion’s share of day two—we
+After covering this section off — which made up the lion’s share of day two — we
 opened the floor up to requests and suggestions for what to tackle next.
 Everyone seemed pretty keen to look into the performance stuff I had prepared,
 but given that they were a particularly motivated bunch, I decided to take
@@ -105,7 +105,7 @@ uncovering some interesting insights about Ocado’s own online products. This
 highly interactive session rounded off day two.
 
 We decided to pack up a few minutes early because almost everyone was starting
-to show early signs of information overload—we covered an almost unprecedented
+to show early signs of information overload — we covered an almost unprecedented
 amount in two days, and any more would have been to our detriment. Again, a
 couple of us went for a drink together to round things off, and with that, I was
 on my way home.
