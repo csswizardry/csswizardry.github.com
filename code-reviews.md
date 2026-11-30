@@ -10,12 +10,6 @@ canonical: https://csswizardry.com/performance-audits/
 indexable: false
 ---
 
-<script>
-  if (location.pathname === '/code-reviews/') {
-    history.replaceState(history.state, '', '/performance-audits/' + location.search + location.hash);
-  }
-</script>
-
 <p><strong id="jsTagline"></strong></p>
 
 <script>

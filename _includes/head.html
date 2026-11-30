@@ -3,6 +3,16 @@
 <meta name=viewport content="width=device-width">
 
 <script>
+  // Silently ‘redirect’ old URLs to new ones, without a full page reload.
+  if (location.pathname === '/archive/') {
+    history.replaceState(history.state, '', '/blog/' + location.search + location.hash);
+  }
+  if (location.pathname === '/code-reviews/') {
+    history.replaceState(history.state, '', '/performance-audits/' + location.search + location.hash);
+  }
+</script>
+
+<script>
 // Track First Potential Paint (FPP)
 requestAnimationFrame((timestamp) => {
   const fpp = performance.mark('fpp', {
