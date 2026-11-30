@@ -106,11 +106,12 @@ changes which improved our user experience and overall performance
 dramatically. I recommend him wholeheartedly.</p>
 <b class="source pull-quote__source">Rich Fogarty, <a href="http://concreteplayground.com">Concrete Playground</a></b></blockquote>
 
-I help organisations **find, fix, and prevent** web performance issues. Whether
-you need a forensic audit, hands-on consultancy, team training, or ongoing
-support, the goal is the same: **faster websites**, stronger Core Web Vitals,
-and **clearer commercial returns** from the work we do. **I’m the man for the
-job.**
+I help organisations **find, fix, and prevent** web performance issues. If your
+engineers need a prioritised list of fixes, start with a
+[web performance audit](/performance-audits/). If you want me to work alongside
+your team to get those fixes into production and measure their impact, see
+[web performance consultancy](/consultancy/). I also offer team training and
+ongoing support.
 
 <a href="/contact/" class="btn  btn--positive">{% include cta.md %}</a>
 

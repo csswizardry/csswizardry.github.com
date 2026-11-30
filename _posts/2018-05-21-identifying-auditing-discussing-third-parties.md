@@ -23,13 +23,14 @@ faq:
     answer: "No. The goal is not to remove everything, but to understand each dependency, justify its cost, and govern it properly."
 ---
 
-A large part of my performance consultancy work is auditing and subsequently
-governing third-party scripts, dependencies, and their providers. Uncovering
-these third-parties isn’t always so straightforward, and discussing them with
-the internal teams responsible (more often than not, the Marketing Department)
-is usually quite sensitive and often uncomfortable: after all, approaching
-a third-party vendors, or your marketing team, and telling them that their
-entire day job is detrimental to performance is never going to be well-received.
+A large part of my [performance consultancy](/consultancy/) work is auditing
+and subsequently governing third-party scripts, dependencies, and their
+providers. Uncovering these third-parties isn’t always so straightforward, and
+discussing them with the internal teams responsible (more often than not, the
+Marketing Department) is usually quite sensitive and often uncomfortable: after
+all, approaching a third-party vendors, or your marketing team, and telling
+them that their entire day job is detrimental to performance is never going to
+be well-received.
 
 In order to help me have these awkward discussions — and it’s often my job as
 a consultant to be the one having them — I lean on a number of tools to help make

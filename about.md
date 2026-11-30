@@ -19,7 +19,7 @@ I’m also an [international speaker](/speaking/) and co-chair of
 [<cite>performance.now()</cite>](https://perfnow.nl/), a web performance
 conference for professionals.
 
-Alongside my client work, I’ve published **over [240 articles](/archive/)** on
+Alongside my client work, I’ve published **over [240 articles](/blog/)** on
 CSS Wizardry. I’ve also delivered **over [150 conference talks](/speaking/)**
 on web performance, site-speed, and front-end engineering. Since 2009, my
 writing and teaching have **informed and improved** the work of individuals and
@@ -76,7 +76,8 @@ enablement**. In practice, that means:
 
 More often than not, it means some mixture of all three.
 
-Through consultancy, performance audits, implementation support, and training,
+Through [consultancy](/consultancy/), [performance audits](/performance-audits/),
+implementation support, and training,
 I help teams build **faster, more resilient websites** and stronger web
 performance practices around them.
 
