@@ -8,6 +8,7 @@ permalink: /code-reviews/
 lux: "Services / Audits"
 canonical: https://csswizardry.com/performance-audits/
 indexable: false
+sitemap: false
 ---
 
 I’ll audit your website and give your engineers a prioritised backlog of fixes.
