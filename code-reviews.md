@@ -1,8 +1,8 @@
 ---
 layout: page
-title: Site-Speed Performance Audits
+title: Web Performance Audits for Engineering Teams
 page-class: page--services  page--code-reviews
-meta: "Affordable, effective web performance audits to help you make your site fast. Pass Core Web Vitals in no time!"
+meta: "Commission a web performance audit from Harry Roberts. Get a prioritised backlog for your engineers, an executive summary, a half-day handover, and a follow-up review."
 main: "https://res.cloudinary.com/csswizardry/image/fetch/f_auto,q_auto/https://csswizardry.com/img/content/audit-trello.png"
 permalink: /code-reviews/
 lux: "Services / Audits"
@@ -10,26 +10,16 @@ canonical: https://csswizardry.com/performance-audits/
 indexable: false
 ---
 
-<p><strong id="jsTagline"></strong></p>
+I’ll audit your website and give your engineers a prioritised backlog of fixes.
+You’ll also get an executive summary to share with the business. We’ll spend
+half a day working through the findings together, and I’ll check back in one to
+three months later to review what’s shipped.
 
-<script>
-(function(){
-  const taglines = ['Your website is slow. I know why.',
-                    'I find the problems that the last team couldn’t.',
-                    'Your website, but faster.']
-  const tagline  = taglines[Math.floor(Math.random() * taglines.length)];
-  const taglineElement  = document.getElementById('jsTagline');
-  taglineElement.textContent = tagline;
-}());
-</script>
+For [ISO.org](/case-studies/iso-org/), the team started shipping fixes while
+the audit was still under way. Largest Contentful Paint fell from 2.8 seconds
+to 2 seconds.
 
-You could be leaving hundreds of thousands of dollars of revenue on the table
-every year due to a poorly- or un-optimised website. Slow websites are one of
-online consumers’ biggest frustrations, and a fast way to miss out on sales.
-
-Whether you want to boost revenues, improve conversion rates, reduce churn, or
-improve retention and engagement, a well-optimised site is a key way to get
-there.
+<a href="mailto:csswizardry@gmail.com?subject=Performance%20Audit" class="btn  btn--full">Arrange an Audit</a>
 
 {% include promo-fix-it-fast.md %}
 
