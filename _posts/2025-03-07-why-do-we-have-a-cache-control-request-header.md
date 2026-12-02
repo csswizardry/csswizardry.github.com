@@ -7,7 +7,6 @@ categories:
   - Web Performance
 tags:
   - Caching
-  - Cache-Control
 show_taxonomy: true
 meta: "Learn how the Cache-Control request header works, how browsers handle refresh and hard refresh caching, and when developers should use it themselves."
 faq:

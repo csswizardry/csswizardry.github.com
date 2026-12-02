@@ -5,9 +5,8 @@ date: 2017-02-12 15:47:21
 categories:
   - Web Performance
 tags:
-  - Base64
-  - Images
   - Resource Loading
+  - Images
 show_taxonomy: true
 meta: "Statistics, tests, and numbers looking at the performance costs of Base64"
 ---

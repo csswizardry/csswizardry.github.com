@@ -6,7 +6,6 @@ last_modified_at: 2025-06-05
 categories:
   - Web Performance
 tags:
-  - Cache-Control
   - Caching
 show_taxonomy: true
 meta: "What does Cache-Control really do? In basic terms? Let’s find out!"

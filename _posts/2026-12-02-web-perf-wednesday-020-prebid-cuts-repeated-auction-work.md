@@ -8,7 +8,6 @@ tags:
   - Web-Perf Wednesdays
   - JavaScript
   - Third Parties
-  - Advertising
   - Browsers
 show_taxonomy: true
 meta: "Prebid 11.55 cuts repeated auction and configuration work, while Firefox prepares to stream request bodies without buffering them in full."

@@ -9,7 +9,6 @@ categories:
   - Web Development
 tags:
   - Typography
-  - Punctuation
 show_taxonomy: true
 ---
 

@@ -6,10 +6,8 @@ categories:
   - Web Performance
 tags:
   - Web-Perf Wednesdays
-  - Lighthouse
   - Measurement
-  - Tooling
-  - Safari
+  - Browsers
 show_taxonomy: true
 meta: "Lighthouse 13.6 changes simulated FCP and LCP, so PageSpeed Insights scores can improve even when the page itself has not changed."
 ---

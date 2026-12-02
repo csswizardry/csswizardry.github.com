@@ -6,9 +6,9 @@ categories:
   - Web Performance
 tags:
   - Web-Perf Wednesdays
-  - Safari
+  - Browsers
   - Caching
-  - Tooling
+  - Measurement
 show_taxonomy: true
 meta: "Safari 27 adds scroll anchoring, tighter HTTP caching, and static Service Worker routes, while Chrome improves performance tooling."
 ---

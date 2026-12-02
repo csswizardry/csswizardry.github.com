@@ -7,8 +7,8 @@ categories:
 tags:
   - Web-Perf Wednesdays
   - RUM
-  - INP
-  - Tooling
+  - Core Web Vitals
+  - Measurement
 show_taxonomy: true
 meta: "A long-standing lux.js bug left Event Timing on its 104 ms default, while browser releases improve testing and rendering performance."
 ---

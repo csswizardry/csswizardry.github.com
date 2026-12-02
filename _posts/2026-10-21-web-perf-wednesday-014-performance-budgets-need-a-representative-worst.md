@@ -8,7 +8,7 @@ tags:
   - Web-Perf Wednesdays
   - Performance Budgets
   - Measurement
-  - Safari
+  - Browsers
 show_taxonomy: true
 meta: "Performance budgets need a representative worst, while Safari changes identity resolution and Chrome improves module recovery and memory debugging."
 ---

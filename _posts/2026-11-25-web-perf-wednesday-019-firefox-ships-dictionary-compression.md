@@ -6,7 +6,7 @@ categories:
   - Web Performance
 tags:
   - Web-Perf Wednesdays
-  - HTTP
+  - Networking
   - Caching
   - Browsers
   - Third Parties

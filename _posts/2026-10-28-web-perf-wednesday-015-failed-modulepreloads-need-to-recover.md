@@ -8,8 +8,7 @@ tags:
   - Web-Perf Wednesdays
   - JavaScript
   - Caching
-  - Safari
-  - Firefox
+  - Browsers
 show_taxonomy: true
 meta: "WebKit fixes failed modulepreloads that could block recovery, while Safari and Firefox improve performance tooling and browser responsiveness."
 ---

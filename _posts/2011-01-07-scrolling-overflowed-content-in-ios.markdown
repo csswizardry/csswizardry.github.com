@@ -9,7 +9,7 @@ categories:
   - Web Development
 tags:
   - Mobile
-  - Safari
+  - Browsers
 show_taxonomy: true
 ---
 

@@ -5,10 +5,9 @@ date: 2026-08-17 16:11:40
 categories:
   - Web Performance
 tags:
-  - Safari
+  - Browsers
   - Caching
   - DevTools
-  - Cache-Control
 show_taxonomy: true
 meta: "Safari Technology Preview 250 fixed a subtle Web Inspector bug that overwrote page-authored Cache-Control request headers when the resource cache was disabled."
 faq:

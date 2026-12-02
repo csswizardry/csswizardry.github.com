@@ -6,10 +6,8 @@ categories:
   - Web Performance
 tags:
   - Web-Perf Wednesdays
-  - Prebid
-  - Advertising
   - Third Parties
-  - Safari
+  - Browsers
 show_taxonomy: true
 meta: "Prebid 11.48 makes its jsDelivr manifest cacheable, removing 67 KB of repeat downloads for sites that use the web bundler."
 ---

@@ -5,7 +5,7 @@ date: 2021-02-26 01:41:12
 categories:
   - Web Performance
 tags:
-  - Safari
+  - Browsers
   - Mobile
   - Measurement
 show_taxonomy: true
