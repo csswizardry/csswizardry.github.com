@@ -54,6 +54,8 @@ to help keep the site fast as the business grew.
 
 <a href="mailto:csswizardry@gmail.com?subject=Consultancy%20Engagement" class="btn  btn--full">Discuss a Consultancy Project</a>
 
+Have a specific question? [Book a 90-minute consultation](#90-minute-website-performance-consultation).
+
 If you’re deciding where to invest engineering time, we can work through
 questions such as:
 
@@ -100,7 +102,7 @@ it](https://gumroad.com/l/questions-for-consultants).
 
 - - -
 
-## Get Focused Answers in 90 Minutes
+## 90-Minute Website Performance Consultation
 
 For lighter-touch guidance and advice, schedule a 90-minute consultation. We can
 answer your most pressing questions, including:
