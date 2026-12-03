@@ -1,11 +1,13 @@
 ---
 layout: page
-title: "Masterclasses: Empower Your Talent"
+title: "Web Performance Masterclasses"
 page-class: page--services  page--masterclasses
 meta: "Short, targeted masterclasses covering a range of performance topics"
 main: "/img/content/masterclass/custom.jpg"
 permalink: /masterclasses/
 lux: "Services / Masterclasses"
+price: "2,500"
+currency: USD
 masterclasses:
   - title: "WebPageTest: An Introduction"
     image: "wpt-basics"
@@ -33,6 +35,7 @@ masterclasses:
     description: "Want a realtime, in-person audit of your site or app? This Masterclass will combine aspects of all other Masterclasses, but not with the same depth. A teardown will give you actionable insights while also demonstrating the techniques and strategies I use to begin performance audits."
     conjunction: "a"
   - title: "Custom Masterclass"
+    id: custom-masterclass
     image: "custom"
     price: "5,000"
     intro: "Not listed here? Let’s design it together!"
@@ -70,12 +73,6 @@ masterclasses:
     image: "memory"
     intro: "Memory isn’t something we tend to look at much in a world of Core Web Vitals, but it’s still incredibly important for users on low-powered devices."
     description: "Lots of things use memory, but which ones are slowing us down? Is it a memory leak? DOM size? Something else? Tooling around memory usage is pretty deep and complex, so this Masterclass helps to demystify it in order to detect and debug memory issues in our applications."
-  - title: "Ask Me Anything!"
-    image: "ama"
-    price: "500"
-    intro: "If you just have questions, then you’re looking for a <i>Consultation</i>."
-    description: "For light-touch, general advice I already have a consultation service available. You can book one immediately!"
-    conjunction: "an"
 ---
 
 <style>
@@ -109,6 +106,13 @@ a week-long bootcamp—they need to fill a few empty gaps. They need
 a <i>Masterclass</i>. Pick a topic that you want to level up on, and get it
 done. Struggling with performance budgets? Not anymore. DevTools confusing you?
 You’re not alone. Need to streamline your workflows? We’ll be there in no time.
+If you want a flavour of the kind of practical material I teach, have a read of
+[Web Performance Budgets, Pragmatically](/2020/01/performance-budgets-pragmatically/) or [What Is CSS
+Containment and How Can I Use It?](/2026/04/what-is-css-containment-and-how-can-i-use-it/).
+
+<p id="masterclass-ama">Have questions about your own project? Book a
+<a href="/advisory-sessions/">90-minute Advisory Session</a> to work through them
+together.</p>
 
 ## Available Masterclasses
 
@@ -200,24 +204,11 @@ You’re not alone. Need to streamline your workflows? We’ll be there in no ti
 }
 </style>
 
-<script>
-
-  // Set up the shuffle() function before we need it: this removes the setup
-  // itself from the Key Path, which is a huge over-optimisation.
-  const shuffle = array => {
-    for (let i = array.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [array[i], array[j]] = [array[j], array[i]];
-    }
-  }
-
-</script>
-
 <p style="text-align: right;">
-  <button id="jsExpandTiles" class="btn  btn--positive  btn--small">Expand all…</button>
+  <button id="jsExpandTiles" class="btn  btn--positive  btn--small" aria-controls="jsMasterclassList" aria-expanded="false">Expand all…</button>
 </p>
 
-<ul class="c-tiles-list" id="jsMasterclassList">
+<ul class="c-tiles-list  jsRandomiseList" id="jsMasterclassList">
 
   {% for masterclass in page.masterclasses %}
     <li class="c-tile  jsMasterclassItem" id="masterclass-{{ masterclass.image }}">
@@ -226,7 +217,7 @@ You’re not alone. Need to streamline your workflows? We’ll be there in no ti
       </div>
       <div class="c-tile__content">
         <h3 class="c-tile__title">{{ masterclass.title }}</h3>
-        <p><strong>Price: ${{ masterclass.price | default: "2,500" }}</strong></p>
+        <p><strong>Price: ${{ masterclass.price | default: page.price }} {{ page.currency }} per Masterclass</strong></p>
         <div class="c-tile__text">
         <p>{{ masterclass.intro }}</p>
         <details>
@@ -242,29 +233,33 @@ You’re not alone. Need to streamline your workflows? We’ll be there in no ti
 </ul>
 
 <script>
+  (() => {
+    const list = document.querySelector('.jsRandomiseList');
+    const listItems = Array.from(list.children);
+
+    for (let i = listItems.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [listItems[i], listItems[j]] = [listItems[j], listItems[i]];
+    }
+
+    list.replaceChildren(...listItems);
+  })();
+</script>
+<script>
 
   (() => {
+    const expandButton = document.getElementById('jsExpandTiles');
 
-    performance.mark('begin');
+    const syncExpandButton = () => {
+      const detailsElements = document.querySelectorAll('#jsMasterclassList details');
+      const allOpen = Array.from(detailsElements).every(details => details.open);
 
-    // Shuffle the cards so we get a different order every time.
-    const masterclassList  = document.getElementById('jsMasterclassList');
-    const masterclassItems = Array.from(masterclassList.querySelectorAll('.jsMasterclassItem'));
-
-    shuffle(masterclassItems);
-
-    masterclassList.innerHTML = '';
-    masterclassItems.forEach(item => {
-      masterclassList.appendChild(item);
-    });
-
-    // Let’s see how long the shuffle takes
-    performance.mark('end');
-    const shuffleTime = performance.measure('shuffle', 'begin', 'end');
-    console.log('shuffle: ' + shuffleTime.duration + 'ms');
+      expandButton.textContent = allOpen ? 'Collapse all…' : 'Expand all…';
+      expandButton.setAttribute('aria-expanded', allOpen ? 'true' : 'false');
+    };
 
     // Toggle tiles’ open/closed state.
-    document.getElementById('jsExpandTiles').addEventListener('click', function() {
+    expandButton.addEventListener('click', function() {
       const detailsElements = document.querySelectorAll('#jsMasterclassList details');
       const allOpen = Array.from(detailsElements).every(details => details.open);
 
@@ -272,9 +267,15 @@ You’re not alone. Need to streamline your workflows? We’ll be there in no ti
         details.open = !allOpen;
       });
 
-      this.textContent = allOpen ? 'Expand all…' : 'Collapse all…';
+      syncExpandButton();
 
     });
+
+    document.querySelectorAll('#jsMasterclassList details').forEach(details => {
+      details.addEventListener('toggle', syncExpandButton);
+    });
+
+    syncExpandButton();
 
   })();
 
@@ -327,12 +328,8 @@ Five simple steps:
         },
         "offers": {
           "@type": "Offer",
-          {% if mc.price %}
-          "price": "{{ mc.price }}",
-          {% else %}
-          "price": "2500",
-          {% endif %}
-          "priceCurrency": "USD",
+          "price": {{ mc.price | default: page.price | remove: ',' | plus: 0 | jsonify }},
+          "priceCurrency": {{ page.currency | jsonify }},
           "category": "Masterclass",
           "url": "{{ page.url | absolute_url }}#masterclass-{{ mc.image }}"
         }

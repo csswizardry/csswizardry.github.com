@@ -428,7 +428,7 @@
 
         }
 
-        @each $page in newsletter, testimonials, supporters, workshops, code-reviews, consultancy, downloads, sentinel, masterclasses {
+        @each $page in newsletter, testimonials, supporters, workshops, code-reviews, consultancy, advisory-sessions, downloads, sentinel, fix-it-fast, masterclasses {
           .page--#{$page} .site-nav__#{$page} {
             @extend %site-nav__current--sub;
           }

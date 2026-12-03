@@ -1,0 +1,20 @@
+/* ==========================================================================
+   #PRE-HEADING
+   ========================================================================== */
+
+/**
+ * TODO: Normalise and refactor this component to not merely extend the band
+ * title, but to be one utility.
+ */
+
+.c-pre-heading {
+  @extend .band__title;
+  text-align: left;
+  font-weight: bold;
+  color: var(--color-gray-mid);
+
+  @at-root p#{&} {
+    margin-bottom: 0;
+  }
+
+}

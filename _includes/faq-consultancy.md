@@ -2,9 +2,9 @@
 
   <summary>How much will our web performance project cost?</summary>
 
-  <p>Most audit and consultancy engagements are five-figure projects. For
+  <p>Audit and consultancy engagements are individually scoped and priced. For
   contained problems or smaller commitments,
-  <a href="/consultancy/#90-minute-website-performance-consultation">consultations</a>
+  <a href="/advisory-sessions/">Advisory Sessions</a>
   and <a href="/masterclasses/">masterclasses</a> offer
   more focused alternatives.</p>
 
@@ -55,7 +55,7 @@
       "name": "How much will our web performance project cost?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Engagements start around $1,000 and can scale to $100,000 for large, enterprise-level projects. Every project is designed around your exact needs, so the best next step is to get in touch and we’ll map out an approach that fits."
+        "text": "Audit and consultancy engagements are individually scoped and priced. For contained problems or smaller commitments, Advisory Sessions and masterclasses offer more focused alternatives."
       }
     },
 

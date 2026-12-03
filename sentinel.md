@@ -6,7 +6,11 @@ meta: "I keep an eye on site-speed so you don’t have to"
 main: "https://csswizardry.com/img/content/sentinel/speedcurve-003.png"
 permalink: /sentinel/
 lux: "Services / Sentinel"
+price: "5,999"
+currency: USD
 ---
+
+<p class="c-pre-heading">Investigate · Fixed price: ${{ page.price }} {{ page.currency }} per month</p>
 
 **I focus on site-speed so you don’t have to.**
 
@@ -78,7 +82,7 @@ home in on the issue. I’ll identify the problem and report:
 </figure>
 
 <p>
-  <a href="https://calendly.com/csswizardry/sentinel" class="btn btn--full">Learn more…</a>
+  <a href="mailto:csswizardry@gmail.com" class="btn btn--full">Discuss Sentinel</a>
 </p>
 
 ## How Sentinel Works
@@ -156,11 +160,10 @@ site with competitors and industry peers to determine:
   <a href="mailto:csswizardry@gmail.com" class="btn btn--full">Arrange a call</a>
 </p>
 
-## Sentinel Costs $5,999 per Month
+<h2 id="sentinel-costs-5999-per-month">Sentinel Costs ${{ page.price }} {{ page.currency }} per Month</h2>
 
-**_Sentinel_ costs $5,999/mo.**
+**_Sentinel_ costs ${{ page.price }} {{ page.currency }} per month.**
 
-* <small>USD</small>
 * <small>Billed quarterly</small>
 * <small>20% discount for annual billing</small>
 * <small>Minimum commitment of six months</small>

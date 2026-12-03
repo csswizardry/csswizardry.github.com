@@ -6,6 +6,38 @@ CSS Wizardry is built on [Jekyll](https://github.com/mojombo/jekyll) and
 [inuit.css](http://inuitcss.com), this repository houses the CSS Wizardry
 specific source code for both.
 
+## Advisory Sessions Identity
+
+The canonical service URL is `/advisory-sessions/`. The former
+`/consultations/` URL was never published, so no redirect is required.
+
+Keep `LUX.label` as `Services / Consultations` and the booking destination as
+`https://calendly.com/csswizardry/consultation`; these remain the existing
+integration identifiers. Calendly event copy, checkout settings, confirmation
+emails, signatures, and external profiles are managed separately from this
+repository.
+
+## Service Pricing
+
+Maintain fixed prices in the service pages’ front matter:
+
+* `advisory-sessions.md`: `price` and `currency`, per 90-minute session.
+* `fix-it-fast.md`: `price` and `currency`, per investigation.
+* `sentinel.md`: `price` and `currency`, per month.
+* `masterclasses.md`: `price` and `currency`, per standard Masterclass. The
+  product with `id: custom-masterclass` supplies the Custom Masterclass’s
+  separate `price` and shares the page’s currency.
+
+Retrieve these values through `site.pages` when displaying prices elsewhere.
+Standard Masterclass products inherit the page price; the Custom Masterclass
+must supply its own. Do not add fallback amounts or hardcoded price ranges for
+bespoke services. `_plugins/validate_service_pricing.rb` stops the build if a
+required source, price, or currency is missing or malformed.
+
+Booking and payment settings are managed externally. Check them against the
+service front matter whenever prices change; a successful site build does not
+verify what an external system will charge.
+
 ## Adding a Case Study
 
 Create a Markdown file in `case-studies/` with its own article and card details:

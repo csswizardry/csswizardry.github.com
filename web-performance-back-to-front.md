@@ -4,6 +4,7 @@ title: Web Performance Back to Front
 page-class: page--services  page--workshops
 meta: "Remote-friendly learning for all of your team"
 permalink: /workshops/web-performance-back-to-front/
+lux: "Web Performance Back to Front"
 ---
 
 Taking you on a journey from the back-end all the way to the front, <cite>Web
@@ -34,18 +35,23 @@ performance bottlenecks on the projects that matter to you.
 The workshop is divided into five key topics that seamlessly follow on from the
 last on our journey from the back-end to the front.
 
-1. **Getting to Know a Website:** How to quickly determine the topography of
-   a site, how to get our tooling set up to be the most forensic possible, and
-   using other tools to complete the picture.
-2. **Server, CDN, and Network:** Analysing and troubleshooting back-end issues
-   from the browser, determining whether our CDN is working as expected, and
-   looking at our sensitivity to network performance.
-3. **The Browser and Assets:** How does the browser handle resources and
-   requests, and how can we set the browser up to best take advantage of that?
-4. **Third Parties:** Peeling back the layers and stepping confidently into the
-   minefield that is third parties. I promise you, it’s not as bad as you think.
-5. **Performance Culture:** Setting performance budgets, monitoring, and keeping
-   on top of things.
+1. **Tools and Setup**
+   * Metrics: How are we benchmarking ourselves?
+   * DevTools: Can we trust our tooling?
+   * WebPageTest: The most powerful tool we have
+2. **The Network**
+   * Requests: The backbone of all web pages
+   * Caching: If you’re gonna do it, only do it once
+   * Pre-Browsing: Do it before you need to
+3. **The Browser**
+   * Orchestration: How do browsers discover, schedule, and request resources?
+   * DOM, CSSOM, Render Tree: What does it take to render a page?
+   * The Preload Scanner: Every browser’s little secret
+   * The Main Thread: Keeping experiences snappy and responsive
+   * Memory: Sources of memory consumption and leaks
+4. **Third Parties**
+5. **Monitoring and Culture**
+   * Budgets and Targets: What is the difference?
 
 ## Remote by Default
 

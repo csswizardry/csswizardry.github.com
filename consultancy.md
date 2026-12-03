@@ -1,6 +1,6 @@
 ---
 layout: page
-title: Web Performance & Site Speed Consultant – Harry Roberts
+title: Web Performance and Site Speed Consultant – Harry Roberts
 page-class: page--services  page--consultancy
 meta: "Hire Harry Roberts to work alongside your engineers, find what’s slowing your website down, ship the fixes, and measure the difference for your customers."
 permalink: /consultancy/
@@ -21,7 +21,6 @@ lux: "Services / Consultancy"
   "provider": { "@id": "{{ site.url }}#org" },
 
   "areaServed": "Worldwide",
-  "priceRange": "GBP7500-50000",
 
   "audience": {
     "@type": "Audience",
@@ -54,7 +53,7 @@ to help keep the site fast as the business grew.
 
 <a href="mailto:csswizardry@gmail.com?subject=Consultancy%20Engagement" class="btn  btn--full">Discuss a Consultancy Project</a>
 
-Have a specific question? [Book a 90-minute consultation](#90-minute-website-performance-consultation).
+Have a specific question? [Book an Advisory Session](/advisory-sessions/).
 
 If you’re deciding where to invest engineering time, we can work through
 questions such as:
@@ -102,31 +101,13 @@ it](https://gumroad.com/l/questions-for-consultants).
 
 - - -
 
-## 90-Minute Website Performance Consultation
+<h2 id="90-minute-website-performance-consultation">Web Performance Advisory Sessions</h2>
 
-For lighter-touch guidance and advice, schedule a 90-minute consultation. We can
-answer your most pressing questions, including:
+Have questions you’d like to work through together? A 90-minute Advisory Session
+includes preparation, a live discussion, and a recording to return to
+afterwards.
 
-* What is a slow website costing your business?
-* Where should you focus your efforts first?
-* How can you troubleshoot a specific performance issue?
-
-A consultation is a great choice if:
-
-1. **You have a specific, distinct issue** that you don’t need a weeks-long
-   consultancy project to solve;
-2. **You want to start your site-speed journey more tentatively**, testing the
-   water with a smaller commitment at the beginning.
-
-If we go on to work together after the consultation, I’ll deduct its cost from
-your first consultancy invoice. Win-win, no risk!
-
-<a href="https://calendly.com/csswizardry/consultation" class="btn  btn--full">Schedule a Consultation</a>
-
-<small>A consultation is not just a call. After you schedule it, I’ll ask for
-any relevant research, homework, and tasks so I can prepare fully. Want me to
-look over some waterfall charts? You got it! Need me to debug some stuff? Send
-me a URL. Need a second opinion on your Vitals? I’m on it!</small>
+<a href="/advisory-sessions/" class="btn  btn--full">Explore Advisory Sessions</a>
 
 - - -
 

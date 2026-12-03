@@ -24,12 +24,18 @@
   url: /services/
   slug: services
   children:
+    - title: Performance Consultancy
+      url: /consultancy/
+      slug: consultancy
+    - title: Advisory Sessions
+      url: /advisory-sessions/
+      slug: advisory-sessions
     - title: Performance Audits
       url: /performance-audits/
       slug: code-reviews
-    - title: Consultancy
-      url: /consultancy/
-      slug: consultancy
+    - title: Fix It Fast
+      url: /fix-it-fast/
+      slug: fix-it-fast
     - title: Sentinel
       url: /sentinel/
       slug: sentinel

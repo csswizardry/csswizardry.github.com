@@ -106,38 +106,8 @@ Once the audit is complete, you receive:
 
 ## Fix It Fast!
 
-Sometimes, a weeks-long audit is a little more than you need. Perhaps you only
-have a very specific issue you’d like to tackle; maybe you’re not sure how much
-input you need at all? For you, we have the _Fix It Fast_ option: a quick-fire,
-tactical, and straight to the point screencast covering the most immediate
-problems you face.
+Need help with a specific performance problem? _Fix It Fast_ provides a focused
+investigation, a recorded walkthrough, and practical next steps for your
+engineers.
 
-What does that look like? Here’s an audit I did for the [Yorkshire Air
-Ambulance](https://www.yorkshireairambulance.org.uk/) service in summer 2025:
-
-<figure class="c-video" id="video">
-  <iframe class="c-video__media" src="https://www.youtube.com/embed/da7hmM4aYDg?si=R0ra0DunSlCfDNX7" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
-</figure>
-
-You tell me the issue, I run some tests, and then record myself solving it. At
-the end, you’re left with a screencast showing exactly how I went about
-troubleshooting the issue, as well as its solution.
-
-_Fix It Fast_ is a very pragmatic response to the need for short, targeted
-advice that doesn’t require a full audit engagement. It can also be used to
-triage the extent of performance issues with your site.
-
-<noscript><a href="https://calendly.com/csswizardry/fix-it-fast" class="btn  btn--full">Book your <i>Fix It Fast!</i></a></noscript>
-
-<div class="calendly-inline-widget" data-url="https://calendly.com/csswizardry/fix-it-fast?background_color=f9f9f9&text_color=333333&primary_color=f43059" style="min-width:320px;height:700px;margin-bottom:1.5rem;"></div>
-<script src="https://assets.calendly.com/assets/external/widget.js" defer fetchpriority="high"></script>
-
-<!--
-  - Warm up the DNS for the resulting Calendly embed.
-  -
-  - It looks like Chrome puts `navigate` requests into a different connection
-  - pool, meaning the TCP/TLS phase from a `preconnect` cannot be reused. This
-  - means that `dns-prefetch` is actually going to be overall faster than
-  - a wasteful `preconnect`.
-  -->
-<link rel="dns-prefetch" href="https://calendly.com">
+<a href="/fix-it-fast/" class="btn  btn--full">Explore Fix It Fast</a>
