@@ -75,6 +75,10 @@ masterclasses:
     description: "<p>Lots of things use memory, but which ones are slowing us down? Is it a memory leak? DOM size? Something else? Tooling around memory usage is pretty deep and complex, so this Masterclass helps to demystify it in order to detect and debug memory issues in our applications.</p>"
 ---
 
+<p class="c-pre-heading">Teach · Fixed price: from ${{ page.price }} {{ page.currency }}</p>
+
+**Build your team’s expertise in one focused web performance topic.**
+
 <style>
 .btn {
 

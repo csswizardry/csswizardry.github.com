@@ -7,6 +7,8 @@ permalink: /workshops/
 lux: "Services / Workshops"
 ---
 
+<p class="c-pre-heading">Teach · Bespoke</p>
+
 **Your team armed with my knowledge.**
 
 <blockquote class="pull-quote  pull-quote--context-alt" id="quote:marcus-mazur">

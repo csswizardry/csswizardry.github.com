@@ -7,6 +7,10 @@ permalink: /consultancy/
 lux: "Services / Consultancy"
 ---
 
+<p class="c-pre-heading">Advise · Bespoke</p>
+
+**Bring specialist web performance expertise into your organisation.**
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
