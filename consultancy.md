@@ -11,14 +11,13 @@ lux: "Services / Consultancy"
 {
   "@context": "https://schema.org",
 
-  "name": "CSS Wizardry Ltd.",
+  "name": "Performance Consultancy",
   "image": "https://csswizardry.com/icon.png",
-  "address": "Leeds, GB",
   "@id": "{{ site.url }}/consultancy/#service",
-  "@type": "ProfessionalService",
+  "@type": "Service",
   "serviceType": "Site-Speed & Web-Performance Consultancy",
   "url": "{{ site.url }}/consultancy/",
-  "provider": { "@id": "{{ site.url }}#org" },
+  "provider": { "@id": "{{ '/#org' | absolute_url }}" },
 
   "areaServed": "Worldwide",
 
@@ -35,10 +34,7 @@ lux: "Services / Consultancy"
 
   "availableChannel": {
     "@type": "ServiceChannel",
-    "serviceLocation": {
-      "@type": "VirtualLocation",
-      "url": "{{ site.url }}/consultancy/"
-    }
+    "serviceUrl": "{{ '/consultancy/' | absolute_url }}"
   }
 }
 </script>

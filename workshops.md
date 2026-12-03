@@ -53,8 +53,8 @@ it all, you end up with an up-skilled team and a faster website. It’s a win-wi
 
 ## Core Web Vitals on iOS
 
-Core Web Vitals are coming to Safari! But it won’t be all plain sailing. Get
-yourselves prepared before the end of the year—we don’t have long!
+Safari 26.2 added LCP and Event Timing support, enabling LCP and INP
+measurement in Safari. Safari experiences aren’t included in CrUX.
 
 <a href="/workshops/core-web-vitals-on-ios/" class="btn  btn--full">Get ready for iOS</a>
 

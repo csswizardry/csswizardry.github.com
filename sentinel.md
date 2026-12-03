@@ -65,8 +65,9 @@ alerts. Together, these help ensure you stay fast.
 
 When the monitoring detects a regression, I receive the alert and get to work.
 Your developers won’t be interrupted by monitoring emails or need to wade
-through meaningless data for useful insights. In fact, they don’t need to do
-anything at all — that’s my job.
+through meaningless data for useful insights. I handle monitoring and initial
+investigation; your team decides which changes to implement and carries out
+the work.
 
 I’ll use dashboards and performance budgets designed specifically for you to
 home in on the issue. I’ll identify the problem and report:
@@ -91,7 +92,8 @@ _Sentinel_ has three key stages: setup, monitoring, and reporting.
 
 ### 1. Set Up Monitoring
 
-First, I’ll audit your site to identify and address any current slowdowns.
+First, I’ll audit your site to identify current slowdowns and recommend
+improvements for your team to implement.
 There’s no point monitoring a slow website!
 
 Next, we choose the key metrics and pages to monitor. Want to track Largest
