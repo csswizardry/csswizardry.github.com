@@ -47,30 +47,42 @@ lux: "Services"
           {
             "@type": "ListItem",
             "position": 3,
+            "url": "{{ site.url }}/fix-it-fast/",
+            "name": "Fix It Fast"
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
             "url": "{{ site.url }}/performance-audits/",
             "name": "Performance Audits"
           },
           {
             "@type": "ListItem",
-            "position": 4,
+            "position": 5,
             "url": "{{ site.url }}/workshops/",
             "name": "Workshops and Training"
           },
           {
             "@type": "ListItem",
-            "position": 5,
+            "position": 6,
+            "url": "{{ site.url }}/consultations/",
+            "name": "Consultations"
+          },
+          {
+            "@type": "ListItem",
+            "position": 7,
             "url": "{{ site.url }}/consultancy/",
             "name": "Consultancy"
           },
           {
             "@type": "ListItem",
-            "position": 6,
+            "position": 8,
             "url": "{{ site.url }}/speaking/",
             "name": "Speaking"
           },
           {
             "@type": "ListItem",
-            "position": 7,
+            "position": 9,
             "url": "{{ site.url }}/downloads/",
             "name": "Downloads"
           }
@@ -106,9 +118,13 @@ changes which improved our user experience and overall performance
 dramatically. I recommend him wholeheartedly.</p>
 <b class="source pull-quote__source">Rich Fogarty, <a href="http://concreteplayground.com">Concrete Playground</a></b></blockquote>
 
-I help organisations **find, fix, and prevent** web performance issues. If your
-engineers need a prioritised list of fixes, start with a
-[web performance audit](/performance-audits/). If you want me to work alongside
+I help organisations **find, fix, and prevent** web performance issues. If you
+need help with a specific problem, start with [Fix It Fast](/fix-it-fast/).
+If you’d like to discuss your questions with me live, book a
+[90-minute consultation](/consultations/).
+
+For a comprehensive review and a prioritised backlog for your engineers, see
+[web performance audits](/performance-audits/). If you want me to work alongside
 your team to get those fixes into production and measure their impact, see
 [web performance consultancy](/consultancy/). I also offer team training and
 ongoing support.
@@ -140,6 +156,15 @@ ongoing support.
   </li>
 
   <li class="feature-list__item">
+    <a href="/fix-it-fast/" class="feature-list__link">
+      <h2 class="feature-list__title">
+        Fix It Fast
+        <span class="feature-list__sub">Focused performance troubleshooting</span>
+      </h2>
+    </a>
+  </li>
+
+  <li class="feature-list__item">
     <a href="/performance-audits/" class="feature-list__link">
       <h2 class="feature-list__title">
         Performance Audits
@@ -153,6 +178,15 @@ ongoing support.
       <h2 class="feature-list__title">
         Workshops and Training
         <span class="feature-list__sub">On-site training for your team</span>
+      </h2>
+    </a>
+  </li>
+
+  <li class="feature-list__item">
+    <a href="/consultations/" class="feature-list__link">
+      <h2 class="feature-list__title">
+        Consultations
+        <span class="feature-list__sub">90 minutes to work through your questions</span>
       </h2>
     </a>
   </li>
