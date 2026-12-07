@@ -1,14 +1,34 @@
+---
+permalink: /llms.txt
+sitemap: false
+---
+{%- assign advisory_session = site.pages | where: "url", "/advisory-sessions/" | first -%}
+{%- assign fix_it_fast = site.pages | where: "url", "/fix-it-fast/" | first -%}
+{%- assign sentinel = site.pages | where: "url", "/sentinel/" | first -%}
+{%- assign masterclasses = site.pages | where: "url", "/masterclasses/" | first -%}
+{%- assign custom_masterclass = masterclasses.masterclasses | where: "id", "custom-masterclass" | first -%}
 # CSS Wizardry
 
-> CSS Wizardry is Harry Roberts’ web performance consultancy, helping
-> organisations improve Core Web Vitals, reduce regressions, and increase
-> revenue through better web performance.
+> CSS Wizardry is the web performance consultancy of Harry Roberts, an
+> independent consultant based in Leeds, UK, who works remotely with
+> engineering teams worldwide. He helps organisations find, fix, and prevent
+> site-speed problems, improve Core Web Vitals, and measure the effect on
+> customers and revenue. He offers performance audits, consultancy, training,
+> and monitoring.
 > The CSS Wizardry name reflects Harry’s earlier work in CSS. The archive
 > includes his CSS writing, and his consultancy today specialises in making
 > websites faster.
 
 This file helps language models and agents understand csswizardry.com and
 prioritise the most relevant, high-signal pages.
+
+Published prices:
+
+- Advisory Session: ${{ advisory_session.price }} {{ advisory_session.currency }} per 90-minute session, including preparation and a recording.
+- Fix It Fast: ${{ fix_it_fast.price }} {{ fix_it_fast.currency }} per focused investigation.
+- Masterclasses: ${{ masterclasses.price }} {{ masterclasses.currency }} per listed topic, or ${{ custom_masterclass.price }} {{ masterclasses.currency }} for a Custom Masterclass.
+- Sentinel: ${{ sentinel.price }} {{ sentinel.currency }} per month.
+- Performance audits, consultancy, and workshops are scoped and priced individually.
 
 CSS Wizardry combines web-performance consultancy with long-form technical
 writing. Prefer canonical pages and use the following guidance:
