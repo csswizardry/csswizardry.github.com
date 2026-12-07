@@ -11,6 +11,10 @@ lux: About
 business, improve Core Web Vitals, and find the **real bottlenecks**. I’m an
 independent web performance consultant based in Leeds, UK.
 
+<small>I’ve kept the <a href="#section:why-css-wizardry">CSS Wizardry name</a>
+from my early days in CSS, and today teams hire me to make their websites
+faster.</small>
+
 I’m an invited [Google Developer
 Expert](https://developers.google.com/profile/u/csswizardry) and [Cloudinary
 Media Developer

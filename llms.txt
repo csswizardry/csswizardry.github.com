@@ -3,6 +3,9 @@
 > CSS Wizardry is Harry Roberts’ web performance consultancy, helping
 > organisations improve Core Web Vitals, reduce regressions, and increase
 > revenue through better web performance.
+> The CSS Wizardry name reflects Harry’s earlier work in CSS. The archive
+> includes his CSS writing, and his consultancy today specialises in making
+> websites faster.
 
 This file helps language models and agents understand csswizardry.com and
 prioritise the most relevant, high-signal pages.
