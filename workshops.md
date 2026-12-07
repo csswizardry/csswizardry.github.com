@@ -49,7 +49,9 @@ and a whole lot more.
 
 We’ll look at your own sites and products as I take your team through the exact
 steps needed to correctly identify and address site-speed issues. At the end of
-it all, you end up with an up-skilled team and a faster website. It’s a win-win.
+it all, you end up with an up-skilled team and a faster website. At
+[Ocado’s workshop](/case-studies/ocado-workshop/), we spent part of the
+second day using performance tools to investigate their own products.
 
 <a href="/contact/" class="btn  btn--full">Organise a Workshop</a>
 

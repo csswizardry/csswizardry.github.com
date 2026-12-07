@@ -220,3 +220,7 @@ a neat addition.
 Although Cloudinary didn’t hire me directly, I love these kind of collaborative
 efforts to make far reaching improvements. At Cloudinary’s scale, that’s a lot
 of people!
+
+If your team is losing cache hits and you’d like a hand tracing the problem
+through the browser and CDN, I can [work through it with your
+engineers](/consultancy/).

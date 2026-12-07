@@ -200,3 +200,7 @@ companies as large as the NHS can work quickly and adaptively, in a modern,
 agile way, that doesn’t cost millions of pounds. It was a fantastic product to
 be a part of, and I hope Jason manages to fan out this way of working further
 across the NHS’ departments.
+
+If you’re building a new product and need someone to work on performance
+alongside your engineers, that’s part of my [web performance
+consultancy](/consultancy/).

@@ -81,15 +81,17 @@ engagement will combine some or all of the following:
 
 * **Analysis:** You can’t fix what you can’t measure. We’ll establish how
   site-speed affects your business and what web performance means for you. With
-  that evidence, we can make meaningful improvements.
+  that evidence, we can make meaningful improvements. For a worked example,
+  see [how I investigated caching at Cloudinary](/case-studies/cloudinary/)
+  after spotting a problem on a client’s site.
 * **Audits:** I’m a technical consultant at heart, with forensic knowledge of
   networks and web browsers. My audits are famed for being extensive and
   detailed while remaining highly actionable. They uncover everything working
   against us.
-* **Implementation:** Performance sprints are a highly effective way to realise
-  returns _fast_. I’ll work alongside your engineering team to ship
-  customer-facing site-speed improvements that earn you money. I won’t just
-  find the problems — I’ll fix them.
+* **Implementation:** I’ll work alongside your engineering team to ship
+  improvements. On the [NHS eLearning platform](/case-studies/nhs-nhsx-elearning-platform/),
+  I spent 21 development days working remotely with the team, building the UI
+  toolkit and integrating it into the product with their engineers.
 * **Culture:** You should never need to call pest control twice. I’ll leave your
   team able to tackle these issues without me. Together, we’ll build a
   performance culture that considers site-speed from the start of every

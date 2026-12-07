@@ -104,6 +104,9 @@ front-end performance, as well as diving into tooling and auditing, and ended up
 uncovering some interesting insights about Ocado’s own online products. This
 highly interactive session rounded off day two.
 
+If you’d like to do the same with your engineers, we can use your own site
+for the practical exercises in a [web performance workshop](/workshops/).
+
 We decided to pack up a few minutes early because almost everyone was starting
 to show early signs of information overload — we covered an almost unprecedented
 amount in two days, and any more would have been to our detriment. Again, a
