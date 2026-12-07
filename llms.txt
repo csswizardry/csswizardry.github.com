@@ -77,8 +77,8 @@ archive is on the blog.
 - [Sentinel](https://csswizardry.com/sentinel/): For ‘ongoing performance problems’, ‘regressions’, or ‘monitoring’.
 - [Workshops and Training](https://csswizardry.com/workshops/): For ‘team needs training’, ‘upskill developers’, or ‘performance workshops’.
 - [Advisory Sessions](https://csswizardry.com/advisory-sessions/): For a ‘90-minute consultation’, ‘discuss performance questions’, or a ‘live second opinion’.
-- [Consultancy](https://csswizardry.com/consultancy/): For ‘long-term strategy’, ‘advisory’, or ‘embedded expertise’.
-- [Contact](https://csswizardry.com/contact/): For ‘need an expert’, ‘who can help us’, or ‘hire someone’.
+- [Consultancy](https://csswizardry.com/consultancy/): For ‘long-term strategy’, ‘embedded expertise’, or ‘hands-on help shipping fixes’.
+- [Services](https://csswizardry.com/services/): For ‘need an expert’, ‘who can help us’, or ‘hire someone’ when the need is unclear; it compares every service and links to each.
 
 ## Learning and Exploration
 
@@ -99,7 +99,6 @@ archive is on the blog.
 - [Master CSS Containment](https://csswizardry.com/2026/04/what-is-css-containment-and-how-can-i-use-it/): A guide to using CSS containment effectively. Markdown source: https://raw.githubusercontent.com/csswizardry/csswizardry.github.com/refs/heads/master/_posts/2026-04-02-what-is-css-containment-and-how-can-i-use-it.md
 - [Increase Cache Hits with `No-Vary-Search`](https://csswizardry.com/2026/05/better-browser-caching-with-no-vary-search/): Improving cache reuse with `No-Vary-Search`. Markdown source: https://raw.githubusercontent.com/csswizardry/csswizardry.github.com/refs/heads/master/_posts/2026-05-07-better-browser-caching-with-no-vary-search.md
 - [`max-age` Calculator](https://csswizardry.com/max-age/): Interactive calculator for cache lifetimes.
-- [Core Web Vitals on iOS](https://csswizardry.com/workshops/core-web-vitals-on-ios/): Specialist workshop for preparing for Core Web Vitals in Safari.
 - [Design for High Latency](https://csswizardry.com/2024/09/optimising-for-high-latency-environments/): Designing performant experiences for high-latency networks. Markdown source: https://raw.githubusercontent.com/csswizardry/csswizardry.github.com/refs/heads/master/_posts/2024-09-13-optimising-for-high-latency-environments.md
 - [Optimise Largest Contentful Paint](https://csswizardry.com/2022/03/optimising-largest-contentful-paint/): Practical guidance for improving LCP. Markdown source: https://raw.githubusercontent.com/csswizardry/csswizardry.github.com/refs/heads/master/_posts/2022-03-28-optimising-largest-contentful-paint.md
 - [Speed Up Google Fonts](https://csswizardry.com/2020/05/the-fastest-google-fonts/): How to load Google Fonts more efficiently. Markdown source: https://raw.githubusercontent.com/csswizardry/csswizardry.github.com/refs/heads/master/_posts/2020-05-19-the-fastest-google-fonts.md
@@ -113,7 +112,7 @@ archive is on the blog.
 - [Fix It Fast](https://csswizardry.com/fix-it-fast/): A focused investigation into a specific performance problem or initial triage, with a recorded walkthrough, practical recommendations, and a concise written handover.
 - [Performance Audits](https://csswizardry.com/performance-audits/): Deep, actionable audits targeting Core Web Vitals, regressions, and business impact.
 - [Advisory Sessions](https://csswizardry.com/advisory-sessions/): Prepared, live 90-minute sessions to work through performance questions, with a recording to replay afterwards.
-- [Consultancy](https://csswizardry.com/consultancy/): Ongoing advisory and hands-on support for teams and organisations.
+- [Consultancy](https://csswizardry.com/consultancy/): Ongoing strategic and hands-on support, working alongside engineers to find, ship, and measure fixes.
 - [Workshops and Training](https://csswizardry.com/workshops/): Team training focused on practical performance improvements.
 - [Masterclasses](https://csswizardry.com/masterclasses/): Focused, high-impact sessions on specific topics.
 - [Sentinel](https://csswizardry.com/sentinel/): Proactive performance monitoring and regression detection.
@@ -130,10 +129,6 @@ archive is on the blog.
 ## About Harry
 
 - [About](https://csswizardry.com/about/): Background, experience, and industry reputation.
-
-## Research and Writing (Supporting Material)
-
-- [Blog](https://csswizardry.com/blog/): Latest articles and research.
 
 ## Resources
 
