@@ -266,6 +266,11 @@ almost definitely going to be longer than four seconds. While that does terrify
 me, it does guarantee we don’t paint anything _too_ soon. No more race
 conditions, but a potentially longer render-blocked period.
 
+If your team runs experiments, try recording the same page with and without
+the anti-flicker snippet. If the difference looks anything like the filmstrip
+above, I can [work with your engineers](/consultancy/) to bring that first
+paint forward while keeping the original variant out of sight.
+
 As I said at the top of the article, most of us won’t need `blocking=render`,
 and those of us who do will know that we do.
 

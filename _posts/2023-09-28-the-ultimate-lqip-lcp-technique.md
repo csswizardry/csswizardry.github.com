@@ -576,6 +576,11 @@ In this particular instance, I bumped the quality up to 10, which came in at
 <img src="/wp-content/uploads/2023/09/just-right.jpg" width="760" height="577" alt="" loading="lazy">
 </figure>
 
+If your own product images are slow to appear, a [web performance
+audit](/performance-audits/) can tell you how much of the wait is spent
+downloading the image and how much has already elapsed before the request
+even starts.
+
 ## <ins datetime="2025-09-05">Verifying It Works</ins>
 
 You can use the [Element Timing

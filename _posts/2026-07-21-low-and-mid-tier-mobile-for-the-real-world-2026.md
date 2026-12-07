@@ -90,6 +90,10 @@ proxy. In fact, in three notable projects since last year’s piece, I found
 myself using — and getting markedly different results on — a physical device than
 I do in DevTools.
 
+If your customers report a sluggish interaction that feels fine on your
+desktop, we can use a [web performance audit](/performance-audits/) to trace
+it on the kind of phone they actually use.
+
 ## Real Low- and Mid-Tier Mobile Devices for 2026
 
 <figure>
