@@ -80,7 +80,8 @@ CSS</cite>](https://www.youtube.com/watch?v=ldx4ZFxMEeo&hd=1).
 After my tenure at Sky, during which I’d worked on instilling a performance-led
 approach to design; better CSS architectures for their products, and a
 rationalised design process, I decided that I wanted to go it alone and do the
-same kinds of things for clients all over the world.
+same kinds of things for clients all over the world. That work became my
+[web performance consultancy](/consultancy/).
 
 In total, I had a direct impact on all of Sky Betting & Gaming’s digital
 products, be that through direct development and engineering work, through

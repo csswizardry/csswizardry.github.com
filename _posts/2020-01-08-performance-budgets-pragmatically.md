@@ -73,6 +73,10 @@ outliers.</ins>
 75th percentile (P75), this would likely mean looking at the 90th percentile of
 your daily P75 data, though your mileage may vary.</ins>
 
+If you’re choosing a budget for your own site, bring a few weeks of data to a
+[90-minute advisory session](/advisory-sessions/) and we can work through
+which threshold makes sense for your team.
+
 <ins>To make like easier, I have created <a
 href="https://docs.google.com/spreadsheets/d/1cxLuF1TKxPd_32xbF4IUfmMUDytOFcLYInxr-kCE7b8/edit?usp=sharing">a
 simple Google Sheet template</a> into which you paste time series data for your

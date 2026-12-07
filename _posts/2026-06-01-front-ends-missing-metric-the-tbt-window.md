@@ -340,6 +340,10 @@ party:
 <figcaption>This is the other side of the diagnostic: when the TBT Window is stable, a TBT spike is much more likely to be real blocking work.</figcaption>
 </figure>
 
+If you have a spike like this and can’t pin down the cause, I can
+[investigate it through Fix It Fast](/fix-it-fast/) and send you a recorded
+walkthrough of what I find.
+
 In dashboards, I would probably expose this as TBT and TBT Window. Tracking
 changes across both metrics in tandem can highlight genuine regressions versus
 a larger surface area.

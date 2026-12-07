@@ -182,6 +182,10 @@ identify what their performance issues are, and helping them to define
 a strategy for fixing them, or helping the business decide sensible and
 relevant metrics to track.
 
+For teams who want me to keep an eye on those metrics and investigate
+regressions as they happen, I offer [ongoing performance monitoring with
+Sentinel](/sentinel/).
+
 * **Who:** Engineers, Product Owners, Marketing
 * **When:** Constantly in live environments
 * **Why:** Awareness of current or historic performance issues in live

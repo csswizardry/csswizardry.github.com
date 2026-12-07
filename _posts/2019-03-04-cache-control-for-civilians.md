@@ -645,6 +645,9 @@ Cache rules everything.
 
 ## Resources and Related Reading
 
+If you’d like to work through these decisions with your team, I teach a live
+[Caching Strategies for Everyone masterclass](/masterclasses/#masterclass-caching).
+
 * [<cite>Caching best practices & max-age
   gotchas</cite>](https://jakearchibald.com/2016/caching-best-practices/)
   – [Jake Archibald](https://twitter.com/jaffathecake), 2016

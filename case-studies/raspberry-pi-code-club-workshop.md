@@ -77,6 +77,9 @@ We rounded off the session by looking at some performance topics, mainly
 CSS/runtime/rendering performance: how to measure it, how to debug it, and how
 to improve it.
 
+If your team wants to practise debugging rendering performance, we can use
+your own site in a [web performance workshop](/workshops/).
+
 By the time the day wound down, heads were beginning to spin. In just a short
 amount of time, we covered a _lot_ of ground. We’d worked out the most suitable
 architecture for a multi-platform UI toolkit; we decided how best to package,

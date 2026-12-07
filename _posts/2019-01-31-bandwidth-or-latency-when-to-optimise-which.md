@@ -49,7 +49,7 @@ latency is the bigger bottleneck[^3], it still pays to be aware of whether it is
 latency or indeed bandwidth that is slowing down a particular file.
 
 In this quick post, I want to share a little DevTools tip that I go through in
-my performance workshops: a simple way to quickly and roughly work out whether
+my [performance workshops](/workshops/): a simple way to quickly and roughly work out whether
 your assets would benefit most from an increase in bandwidth or a reduction in
 latency, which actually brings me onto my first point:
 
