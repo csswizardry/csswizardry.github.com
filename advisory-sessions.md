@@ -1,8 +1,9 @@
 ---
 layout: page
 title: Web Performance Advisory Sessions
+seo_title: 90-Minute Website Performance Consultation
 page-class: page--services  page--advisory-sessions
-meta: "Get independent, expert web performance advice from Harry Roberts. A 90-minute advisory session includes preparation, technical guidance, and a recording."
+meta: "Book a 90-minute website performance consultation with Harry Roberts. I’ll review your questions beforehand, help you decide what to do next, and send you the recording."
 permalink: /advisory-sessions/
 lux: "Services / Consultations"
 price: 750
