@@ -11,6 +11,10 @@ indexable: false
 sitemap: false
 ---
 
+<p class="c-pre-heading">Investigate · Bespoke</p>
+
+**Understand what’s slowing your website down and what to tackle first.**
+
 I’ll audit your website and give your engineers a prioritised backlog of fixes.
 You’ll also get an executive summary to share with the business. We’ll spend
 half a day working through the findings together, and I’ll check back in one to
