@@ -22,27 +22,24 @@ to 2 seconds.
 
 <a href="mailto:csswizardry@gmail.com?subject=Performance%20Audit" class="btn  btn--full">Arrange an Audit</a>
 
-{% include promo-fix-it-fast.md %}
-
 ## How It Works
 
-All it takes is five straightforward steps to turn your site around:
+When you enquire, tell me which pages or customer journeys matter most, what
+your team has already tried, and any deadline you’re working towards. If the
+problem occurs on staging or behind a login, we’ll agree how I can reproduce
+it. I price each audit individually once we’ve agreed what it will cover.
 
 <blockquote class="pull-quote  pull-quote--context-alt" id="quote:peter-gibb">
 <p>Harry’s performance audit gave comprehensive, forensic insight across the full delivery pipeline. Clearly highlighted priorities brought rapid benefits and a plan for continued improvement. Genius.</p>
 <b class="source  pull-quote__source">Peter Gibb, <a href="https://www.icaew.com/">ICAEW</a></b>
 </blockquote>
 
-1. **Survey:** To begin, I need to know a lot about your organisation, the
-   problems you feel you face, and what we need to concentrate on. I’ll send
-   a series of very focused questions that will help me to understand the
-   business’ needs immediately.
-2. **Audit:** Remotely, I roll up my sleeves and dig in! With an encyclopaedic
-   knowledge of all things web-performance, nothing will evade me. From
-   infrastructure and the network, to assets and payloads; from CSS and fonts,
-   to runtime and rendering (and everything in between), we have a lot to pay
-   attention to. I’ll spend at least five days looking through everything I can
-   get my hands on.
+1. **Survey:** I’ll send a short set of questions about your organisation, the
+   problem your customers experience, and where your engineers need answers.
+2. **Audit:** I spend at least five days investigating remotely. Depending on
+   where the slowdown happens, I might trace a request through your CDN, look
+   at how the browser loads your fonts, or profile an interaction that leaves
+   customers waiting.
 3. **Report:** Once I’ve uncovered everything, I’ll put together a full report
    outlining all of the issues and problems that exist, as well as preemptive
    optimisations we could make in order to be even faster. The report will

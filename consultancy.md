@@ -43,9 +43,10 @@ lux: "Services / Consultancy"
 }
 </script>
 
-I’m Harry Roberts, an independent web performance consultant. I work alongside
-your engineers to find what’s slowing your website down, ship the fixes, and
-measure the difference for your customers.
+I’m Harry Roberts, an independent web performance consultant based in Leeds,
+UK. I work remotely with engineering teams worldwide to find what’s slowing
+their websites down, ship the fixes, and measure the difference for their
+customers.
 
 At Coingaming, [CEO Tim Heath reports](/testimonials/#testimonial:tim-heath)
 that we cut global load times from 18 seconds to six. The team brought me back
@@ -84,10 +85,9 @@ engagement will combine some or all of the following:
   that evidence, we can make meaningful improvements. For a worked example,
   see [how I investigated caching at Cloudinary](/case-studies/cloudinary/)
   after spotting a problem on a client’s site.
-* **Audits:** I’m a technical consultant at heart, with forensic knowledge of
-  networks and web browsers. My audits are famed for being extensive and
-  detailed while remaining highly actionable. They uncover everything working
-  against us.
+* **Audits:** If you need to decide what to fix first, a [web performance
+  audit](/performance-audits/) gives your engineers a prioritised backlog.
+  We’ll work through the findings together at handover.
 * **Implementation:** I’ll work alongside your engineering team to ship
   improvements. On the [NHS eLearning platform](/case-studies/nhs-nhsx-elearning-platform/),
   I spent 21 development days working remotely with the team, building the UI
