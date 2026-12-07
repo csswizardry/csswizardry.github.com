@@ -197,7 +197,7 @@ exhaustive list.
 
 ## Resources
 
-* [Web Performance: Back to Front](https://csswizardry.com/web-performance-back-to-front/):
+* [Web Performance: Back to Front](https://csswizardry.com/workshops/web-performance-back-to-front/):
   Training resource.
 
 ## Optional
