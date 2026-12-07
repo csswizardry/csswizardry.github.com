@@ -2,7 +2,7 @@
 layout: page
 title: "Fix It Fast: Expert Web Performance Troubleshooting"
 page-class: page--services  page--fix-it-fast
-meta: "Get specialist help with a stubborn web performance problem. Harry Roberts investigates, records his findings, and recommends practical next steps. No call required."
+meta: "Get Harry Roberts’ help with a stubborn web performance problem. No call required. You’ll get a recorded walkthrough and practical next steps."
 permalink: /fix-it-fast/
 lux: "Services / Fix It Fast"
 price: "1,500"
