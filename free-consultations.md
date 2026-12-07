@@ -5,6 +5,7 @@ page-class: page--services  page--free-consultations
 meta: "Free, zero-obligation performance consultations!"
 permalink: /free-consultations/
 indexable: false
+sitemap: false
 main: "https://csswizardry.com/img/content/consultations/cwv-overview.png"
 lux: "Services / Free Consultations"
 ---
