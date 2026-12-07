@@ -16,12 +16,18 @@ lux: "Services / Consultancy"
   "@context": "https://schema.org",
 
   "name": "Performance Consultancy",
+  "description": {{ page.meta | jsonify }},
   "image": "https://csswizardry.com/icon.png",
   "@id": "{{ site.url }}/consultancy/#service",
   "@type": "Service",
   "serviceType": "Site-Speed & Web-Performance Consultancy",
   "url": "{{ site.url }}/consultancy/",
-  "provider": { "@id": "{{ '/#org' | absolute_url }}" },
+  "provider": {
+    "@id": {{ '/#org' | absolute_url | jsonify }},
+    "@type": "Organization",
+    "name": "CSS Wizardry Ltd",
+    "url": {{ '/' | absolute_url | jsonify }}
+  },
 
   "areaServed": "Worldwide",
 

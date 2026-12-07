@@ -12,6 +12,24 @@ lux: "Services / Audits"
 
 **Understand what’s slowing your website down and what to tackle first.**
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": {{ page.url | absolute_url | append: '#service' | jsonify }},
+  "name": {{ page.title | jsonify }},
+  "serviceType": "Web Performance Audit",
+  "description": {{ page.meta | jsonify }},
+  "url": {{ page.url | absolute_url | jsonify }},
+  "provider": {
+    "@id": {{ '/#org' | absolute_url | jsonify }},
+    "@type": "Organization",
+    "name": "CSS Wizardry Ltd",
+    "url": {{ '/' | absolute_url | jsonify }}
+  }
+}
+</script>
+
 I’ll audit your website and give your engineers a prioritised backlog of fixes.
 You’ll also get an executive summary to share with the business. We’ll spend
 half a day working through the findings together, and I’ll check back in one to
