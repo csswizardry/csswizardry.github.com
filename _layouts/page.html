@@ -20,6 +20,12 @@ layout: default
 
             {{ content }}
 
+            {% assign directory = site.pages | where: "url", "/services/" | first %}
+            {% assign service = directory.services | where: "url", page.url | first %}
+            {% if service %}
+              {% include service-breadcrumbs.html directory=directory service=service %}
+            {% endif %}
+
           <script>performance.mark('contentEnd')</script>
         </main
        ><section class="layout__item  desk-three-tenths  desk-push-one-tenth  c-sub-content" data-ui-component="Sub content" id="section:sub-content">
