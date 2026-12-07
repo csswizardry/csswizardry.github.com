@@ -119,6 +119,14 @@ archive is on the blog.
 - [Sentinel](https://csswizardry.com/sentinel/): Proactive performance monitoring and regression detection.
 - [Core Web Vitals on iOS](https://csswizardry.com/workshops/core-web-vitals-on-ios/): Specialist training for mobile performance challenges.
 
+## Case Studies and Results
+
+- [ISO.org](https://csswizardry.com/case-studies/iso-org/): Performance audit. ISO.org achieved all-green Core Web Vitals for the first time; LCP fell from 2.8s to 2.0s (−29%) and CLS from 0.18 to 0.01 (−94%).
+- [Coingaming](https://csswizardry.com/testimonials/#testimonial:tim-heath): Consultancy. CEO Tim Heath reports that global load times fell from 18 seconds to six.
+- [Cloudinary](https://csswizardry.com/case-studies/cloudinary/): Caching investigation. While working on a client’s Core Web Vitals, Harry found problems in Cloudinary’s caching headers and worked through fixes with its engineers. Cloudinary did not commission the work.
+- [NHS](https://csswizardry.com/case-studies/nhs-nhsx-elearning-platform/): Implementation. 21 development days working remotely with the NHSx team to build a fast UI architecture and toolkit and ship it in the eLearning product.
+- [Ocado](https://csswizardry.com/case-studies/ocado-workshop/): Training. A two-day workshop on CSS and front-end performance for Ocado Technology’s engineers.
+
 ## About Harry
 
 - [About](https://csswizardry.com/about/): Background, experience, and industry reputation.
