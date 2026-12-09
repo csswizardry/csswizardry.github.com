@@ -1,6 +1,7 @@
 ### More Web-Perf Wednesdays
 
 <ol reversed>
+  <li><a href="/2026/12/web-perf-wednesday-021-cruxs-lcp-improvement-needs-an-explanation/">Web-Perf Wednesday 021 – CrUX’s LCP Improvement Needs an Explanation</a></li>
   <li><a href="/2026/12/web-perf-wednesday-020-prebid-cuts-repeated-auction-work/">Web-Perf Wednesday 020 – Prebid Cuts Repeated Auction Work</a></li>
   <li><a href="/2026/11/web-perf-wednesday-019-firefox-ships-dictionary-compression/">Web-Perf Wednesday 019 – Firefox Ships Dictionary Compression</a></li>
   <li><a href="/2026/11/web-perf-wednesday-018-soft-navigations-lift-the-crux-pass-rate/">Web-Perf Wednesday 018 – Soft Navigations Lift the CrUX Pass Rate</a></li>
