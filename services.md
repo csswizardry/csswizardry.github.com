@@ -94,9 +94,10 @@ teams and business leaders make better performance decisions, solve complex
 technical problems, and improve the speed and commercial performance of their
 websites.
 
-I’ve worked with organisations including [Google](/testimonials/#testimonial:addy-osmani),
-the [United Nations](/about/#how-i-help-teams), and the
-[Financial Times](/case-studies/financial-times/). Whatever the scope of your
+I’ve advised the [United Nations](/about/#how-i-help-teams), audited
+[ISO.org](/case-studies/iso-org/), and trained teams at
+[Google](/testimonials/#testimonial:addy-osmani) and the [<cite>Financial
+Times</cite>](/case-studies/financial-times/). Whatever the scope of your
 project, you work directly with me.
 
 <p><a href="/contact/" class="btn  btn--positive">Discuss Your Project</a></p>

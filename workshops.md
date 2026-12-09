@@ -21,8 +21,10 @@ lux: "Services / Workshops"
   </b>
 </blockquote>
 
-As a consultant, it is my job to inform and educate. One of the most effective
-ways to do that is through practical, focused workshops.
+I’ve trained teams at **Adobe**, **Etsy**, and the
+[**BBC**](/case-studies/bbc-workshop/). At **Ocado**, we spent part of the
+second day using performance tools to investigate the team’s own products. [Read
+the Ocado workshop case study](/case-studies/ocado-workshop/).
 
 With a 99% approval rating, my workshops are not your typical corporate training
 session. They’re intense, intensive, and packed with real-world, practical
@@ -49,9 +51,7 @@ and a whole lot more.
 
 We’ll look at your own sites and products as I take your team through the exact
 steps needed to correctly identify and address site-speed issues. At the end of
-it all, you end up with an up-skilled team and a faster website. At
-[Ocado’s workshop](/case-studies/ocado-workshop/), we spent part of the
-second day using performance tools to investigate their own products.
+it all, you end up with an up-skilled team and a faster website.
 
 <a href="/contact/" class="btn  btn--full">Organise a Workshop</a>
 

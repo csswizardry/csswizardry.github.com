@@ -54,6 +54,9 @@ UK. I work remotely with engineering teams worldwide to find what’s slowing
 their websites down, ship the fixes, and measure the difference for their
 customers.
 
+My consultancy clients include the **United Nations**, **Unilever**, and
+**Trainline**.
+
 At Coingaming, [CEO Tim Heath reports](/testimonials/#testimonial:tim-heath)
 that we cut global load times from 18 seconds to six. The team brought me back
 to help keep the site fast as the business grew.

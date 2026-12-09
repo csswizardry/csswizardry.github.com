@@ -85,10 +85,13 @@ workshops are renowned.
 
 ## Invite to Speak
 
-I would absolutely love to speak at your conference! To make the process simpler
-and more transparent for everyone, please [email
-me](/contact/#so-you-want-to-send-me-an-email) with as many of the answers below
-as possible.
+Alongside conferences, I’ve given internal talks for **Roche**, **Shopify**, and
+**Booking.com**. I’ve also given guest lectures at **Manchester Metropolitan
+University**, the **University of York**, and the **University of Edinburgh**.
+
+If you’d like me to speak at your event, I’d love to hear from you. Please
+[email me](mailto:csswizardry@gmail.com?subject=Speaking%20Request) with as many of the
+answers below as possible.
 
 Don’t worry if you can’t answer everything yet. This is a rough starting point,
 not a test, and **there is no right or wrong answer**.

@@ -37,10 +37,14 @@ You’ll also get an executive summary to share with the business. We’ll spend
 half a day working through the findings together, and I’ll check back in one to
 three months later to review what’s shipped.
 
-For [ISO.org](/case-studies/iso-org/), the team started shipping fixes while
-the audit was still under way. Largest Contentful Paint fell from 2.8 seconds
-to 2 seconds, Cumulative Layout Shift fell from 0.18 to 0.01, and ISO.org
-passed all three Core Web Vitals for the first time.
+At ISO.org, the team started shipping fixes while the audit was still under
+way. Largest Contentful Paint fell from 2.8 seconds to 2 seconds, Cumulative
+Layout Shift fell from 0.18 to 0.01, and ISO.org passed all three Core Web
+Vitals for the first time. [Read the ISO.org performance audit case
+study](/case-studies/iso-org/).
+
+I’ve also carried out performance audits for **<cite>The Economist</cite>**,
+**Rapha**, and **UEFA Euro 2016**.
 
 <a href="mailto:csswizardry@gmail.com?subject=Performance%20Audit" class="btn  btn--full">Arrange an Audit</a>
 
