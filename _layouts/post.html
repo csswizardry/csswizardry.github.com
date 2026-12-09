@@ -16,7 +16,9 @@ lux: Post
         <script>performance.mark('contentStart')</script>
 
         <p class=post__date>
-          <time class=jsLocalDate datetime="{{ page.date | date_to_xmlschema }}" itemprop=datePublished>{{ page.date | date: "%-d %B, %Y" }}</time>
+          {% if page.date %}
+          <time class=jsLocalDate datetime="{{ page.date | date_to_xmlschema }}" itemprop=datePublished>{{ page.date | date: "%-d" }} <a href="{{ page.date | date: '/%Y/%m/' | relative_url }}" data-date-part="month" style="text-decoration: underline; font-weight: inherit; color: inherit;">{{ page.date | date: "%B" }}</a>, <a href="{{ page.date | date: '/%Y/' | relative_url }}" data-date-part="year" style="text-decoration: underline; font-weight: inherit; color: inherit;">{{ page.date | date: "%Y" }}</a></time>
+          {% endif %}
 
           {% if page.last_modified_at %}
             <ins>(last updated on <time class=jsLocalDate datetime="{{ page.last_modified_at | date_to_xmlschema }}" itemprop=dateModified>{{ page.last_modified_at | date: "%-d %B, %Y" }}</time>)</ins>
@@ -68,11 +70,22 @@ lux: Post
                 const date = new Date(time.dateTime);
 
                 if (!Number.isNaN(date.valueOf())) {
-                  time.textContent = new Intl.DateTimeFormat(undefined, {
+                  const parts = new Intl.DateTimeFormat(undefined, {
                     day: 'numeric',
                     month: 'long',
                     year: 'numeric'
-                  }).format(date);
+                  }).formatToParts(date);
+
+                  time.replaceChildren(...parts.map(({ type, value }) => {
+                    const link = time.querySelector(`[data-date-part="${type}"]`);
+
+                    if (link) {
+                      link.textContent = value;
+                      return link;
+                    }
+
+                    return value;
+                  }));
                 }
 
               }
