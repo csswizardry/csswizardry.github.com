@@ -379,6 +379,11 @@ identical:
 This means that HTTP/3’s worst-case model mimics TLS 1.3+0⁠-⁠RTT’s best case. If
 you have access to HTTP/3, I would recommend switching it on.
 
+To check whether your site supports and advertises HTTP/3, try [Max
+Inden](https://max-inden.de/)’s [Save a Round
+Trip](https://savearoundtrip.com/?d=csswizardry.com). I’ve linked to an analysis
+of `csswizardry.com` as an example; enter your own domain to check your setup.
+
 #### QUIC 0⁠-⁠RTT
 
 Not to be confused with, but because of, TLS 1.3+0⁠-⁠RTT, QUIC also has its own
