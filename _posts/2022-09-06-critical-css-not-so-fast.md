@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Critical CSS? Not So Fast!"
+seo_title: "Critical CSS: When It Helps and When It Doesn’t"
 date: 2022-09-06 16:00:00
 categories:
   - Web Performance

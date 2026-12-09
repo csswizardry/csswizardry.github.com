@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "The Ultimate Low-Quality Image Placeholder Technique"
+seo_title: "Low-Quality Image Placeholders (LQIP) and LCP"
 date: 2023-09-28 18:59:20
 last_modified_at: 2025-09-05
 categories:
