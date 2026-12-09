@@ -1,10 +1,9 @@
 User-agent: *
-Allow: /
 Disallow: /demos/
 
 # llms.txt: https://csswizardry.com/llms.txt
 
-# Block AI bots from accessing articles for training purposes.
+# Restrict access to articles by AI training and dataset crawlers.
 #
 # This is a little brittle, but it works on the basis that all my blog posts
 # were published at some point in the 21st century.
@@ -12,48 +11,24 @@ Disallow: /demos/
 # TODO: Update when I’m 109.
 
 User-agent: GPTBot
-Disallow: /20*
-
 User-agent: ClaudeBot
-Disallow: /20*
-
 User-agent: CCBot
-Disallow: /20*
-
 User-agent: cohere-ai
-Disallow: /20*
-
 User-agent: AI2Bot
-Disallow: /20*
-
 User-agent: Diffbot
-Disallow: /20*
-
 User-agent: Bytespider
-Disallow: /20*
-
 User-agent: Google-Extended
-Disallow: /20*
-
 User-agent: Applebot-Extended
-Disallow: /20*
+User-agent: Amazonbot
+User-agent: Meta-ExternalAgent
+User-agent: DeepSeekBot
+User-agent: xAI-Bot
+Disallow: /20
+Disallow: /demos/
 
-# Allow search and user-request bots that can surface and cite content without
-# using it for model training.
-
-User-agent: OAI-SearchBot
-Allow: /
-
-User-agent: ChatGPT-User
-Allow: /
-
-User-agent: Claude-SearchBot
-Allow: /
-
-User-agent: Claude-User
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
+# AI search crawlers and user-request agents remain permitted under the
+# default policy, including OAI-SearchBot, ChatGPT-User, Claude-SearchBot,
+# Claude-User, PerplexityBot, Perplexity-User, Amzn-SearchBot, Amzn-User,
+# Meta-WebIndexer, and Meta-ExternalFetcher.
 
 Sitemap: https://csswizardry.com/sitemap.xml
