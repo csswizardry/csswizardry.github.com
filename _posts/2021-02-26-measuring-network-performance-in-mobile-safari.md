@@ -255,6 +255,9 @@ you’re fast on, say, a Moto G4, you’ll be blazing fast on an iPhone. But sti
 given the sheer prevalence of iOS, it’s wise to be aware of what might currently
 be a total blind-spot.
 
+Need help finding what’s slowing your site down on iOS? A [performance
+audit](/performance-audits/) can help you decide what to tackle first.
+
 While it’s unlikely to become your default process, it’s important to know how
 to do it. And now you do.
 

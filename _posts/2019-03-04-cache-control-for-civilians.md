@@ -413,6 +413,9 @@ be normalised to just “`style.css`” when serving from the cache.</q>), or
 defensively (the query string might contain information specific to one
 particular response).
 
+For query parameters that don’t change the response, see [better browser
+caching with `No-Vary-Search`](/2026/05/better-browser-caching-with-no-vary-search/).
+
 ### Fingerprint – `style.ae3f66.css`
 
 Fingerprinting is by far the preferred method for cache busting a file. By

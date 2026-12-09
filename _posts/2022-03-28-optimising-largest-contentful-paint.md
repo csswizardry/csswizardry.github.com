@@ -394,6 +394,9 @@ Alright! Now we know which are the best candidates, is there anything else can
 do (or avoid doing) to make sure we aren’t running slowly? It turns out there
 are plenty of things that folks do which inadvertently hold back LCP scores.
 
+If you’re using placeholders, see my guide to [LQIPs and
+LCP](/2023/09/the-ultimate-lqip-lcp-technique/) for the caveats to watch out for.
+
 ### Don’t Lazy-Load Your LCP
 
 Every time I see this, my heart sinks a little. Lazy-loading your LCP is

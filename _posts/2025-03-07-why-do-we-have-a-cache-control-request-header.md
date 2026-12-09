@@ -271,6 +271,10 @@ While `only-if-cached` might not be useful for most web pages, it can be handy
 for offline-first applications, such as PWAs or news readers that prefer using
 stored content rather than attempting a network request that might fail.
 
+If your cache is being fragmented by irrelevant URL parameters, see [better
+browser caching with
+`No-Vary-Search`](/2026/05/better-browser-caching-with-no-vary-search/).
+
 ## Final Takeaways
 
 * Browsers automatically send a mix `Cache-Control`, `Pragma`, or revalidation
