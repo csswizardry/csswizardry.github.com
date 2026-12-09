@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "What Is the Maximum max-age?"
+seo_title: "What Is the Maximum Cache-Control max-age?"
 date: 2023-10-16 14:18:39
 last_modified_at: 2025-06-04
 categories:
