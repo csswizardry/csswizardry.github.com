@@ -81,8 +81,9 @@ can sit inside the ordinary spread of a noisy test.
 
 That stability has already exposed useful browser work. Enabling Happy Eyeballs
 v3 produced 5–6% improvements on several site scores by letting queued requests
-reuse the first HTTP/2 connection sooner, and Mozilla says the fix is in
-Firefox 163.
+[reuse the first HTTP/2 connection
+sooner](/2024/09/optimising-for-high-latency-environments/#upgrade-to-http2), and
+Mozilla says the fix is in Firefox 163.
 These are controlled replay results, not promised field gains, but the method
 is worth borrowing: make the journey representative, reduce test noise, and
 profile the change before declaring victory. A [repeatable performance
