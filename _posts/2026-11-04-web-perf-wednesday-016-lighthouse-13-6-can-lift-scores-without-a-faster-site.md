@@ -80,7 +80,7 @@ Read-only does not make the data consequence-free. The connected agent sees
 what its Calibre user can see, so give it the narrowest useful account, review
 which service receives the results, and keep a human between a suggested fix
 and production. Used carefully, it could shorten the journey from an odd graph
-to a useful trace. [Ongoing technical guidance](/mentoring/) can help a team
+to a useful trace. [Ongoing technical guidance](/consultancy/) can help a team
 turn that convenience into a repeatable investigation rather than a faster way
 to accept a plausible answer.
 

@@ -92,7 +92,7 @@ That is operationally useful. A winning bid followed by a broken renderer is
 not the same as no demand, yet a dashboard may make both look like an empty ad
 slot unless the failure is recorded. Feed those events into existing telemetry,
 separate network and render errors, and watch the rate through the upgrade.
-[Ongoing technical guidance](/mentoring/) can help turn that signal into an
+[Ongoing technical guidance](/consultancy/) can help turn that signal into an
 owner, a threshold, and a response rather than one more event nobody checks.
 
 ## Safari Makes Idle Work Less Likely to Miss a Frame
