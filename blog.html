@@ -27,12 +27,12 @@ lux: Archive
   <hr>
 
   <ol reversed class="o-list-inline  c-list-tags">
-    <li style="--delimiter: ':'; font-weight: bold;"><b>Jump to year</b></li>
+    <li style="--delimiter: ':'; font-weight: bold;"><b>Browse by year</b></li>
     {% assign seenYears = "" %}
     {% for post in site.posts %}
       {% assign currentYear = post.date | date: "%Y" %}
       {% unless seenYears contains currentYear %}
-        <li><a href="#year-{{ currentYear }}">{{ currentYear }}</a></li>
+        <li><a href="{{ '/' | append: currentYear | append: '/' | relative_url }}">{{ currentYear }}</a></li>
         {% assign seenYears = seenYears | append: currentYear | append: "," %}
       {% endunless %}
     {% endfor %}
@@ -43,7 +43,7 @@ lux: Archive
     {% if currentDate != myDate %}
       {% unless forloop.first %}</ol>{% endunless %}
       <hr />
-      <h2 id=year-{{ currentDate }}>{{ currentDate }}</h2>
+      <h2 id=year-{{ currentDate }}><a href="{{ '/' | append: currentDate | append: '/' | relative_url }}">{{ currentDate }}</a></h2>
       <ol reversed>
       {% assign myDate = currentDate %}
     {% endif %}
