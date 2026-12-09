@@ -30,56 +30,21 @@ lux: "Services / Audits"
 }
 </script>
 
-I’ll audit your website and give your engineers a prioritised backlog of fixes.
+A website performance audit tells you what’s slowing your site down for your
+customers, and what to fix first. I’ll audit your website remotely, wherever
+your team is based, and give your engineers a prioritised backlog of fixes.
 You’ll also get an executive summary to share with the business. We’ll spend
 half a day working through the findings together, and I’ll check back in one to
 three months later to review what’s shipped.
 
 For [ISO.org](/case-studies/iso-org/), the team started shipping fixes while
 the audit was still under way. Largest Contentful Paint fell from 2.8 seconds
-to 2 seconds.
+to 2 seconds, Cumulative Layout Shift fell from 0.18 to 0.01, and ISO.org
+passed all three Core Web Vitals for the first time.
 
 <a href="mailto:csswizardry@gmail.com?subject=Performance%20Audit" class="btn  btn--full">Arrange an Audit</a>
 
-## How It Works
-
-When you enquire, tell me which pages or customer journeys matter most, what
-your team has already tried, and any deadline you’re working towards. If the
-problem occurs on staging or behind a login, we’ll agree how I can reproduce
-it. I price each audit individually once we’ve agreed what it will cover.
-
-<blockquote class="pull-quote  pull-quote--context-alt" id="quote:peter-gibb">
-<p>Harry’s performance audit gave comprehensive, forensic insight across the full delivery pipeline. Clearly highlighted priorities brought rapid benefits and a plan for continued improvement. Genius.</p>
-<b class="source  pull-quote__source">Peter Gibb, <a href="https://www.icaew.com/">ICAEW</a></b>
-</blockquote>
-
-1. **Survey:** I’ll send a short set of questions about your organisation, the
-   problem your customers experience, and where your engineers need answers.
-2. **Audit:** I spend at least five days investigating remotely. Depending on
-   where the slowdown happens, I might trace a request through your CDN, look
-   at how the browser loads your fonts, or profile an interaction that leaves
-   customers waiting.
-3. **Report:** Once I’ve uncovered everything, I’ll put together a full report
-   outlining all of the issues and problems that exist, as well as preemptive
-   optimisations we could make in order to be even faster. The report will
-   contain actionable and prioritised tasks that you and your engineers can
-   begin to implement in a sensible and considered order.
-4. **Handover:** Once you and your team have had chance to read and digest the
-   report, you’ll likely have some questions or comments. We’ll hold a formal
-   handover session to ensure that you fully understand the entirety of the audit
-   document and know what you need to do next.
-5. **Reconvene:** One to three months later—depending on what would be most
-   helpful for you—I’ll drop back in and conduct a brief re-audit against the
-   backlog that I left you with. This phase ensures you’re accountable, as
-   well as shows me where any regressions may have happened or what you may have
-   struggled to overcome.
-
-<figure>
-<img src="{{ site.cloudinary }}/img/content/audit-trello.png" alt="" loading="lazy" width="750" height="476" />
-<figcaption>A full Trello board forms the basis of your Performance Sprint.</figcaption>
-</figure>
-
-## Existing Issues and Opportunistic Optimisations
+## What I Look At
 
 <blockquote class="pull-quote  pull-quote--context-alt" id="quote:rich-fogarty">
 <p>Harry’s focused, practical approach allowed us to implement significant
@@ -88,38 +53,132 @@ dramatically. I recommend him wholeheartedly.</p>
 <b class="source  pull-quote__source">Rich Fogarty, <a href="http://concreteplayground.com">Concrete Playground</a></b>
 </blockquote>
 
-As well as uncovering existing issues that are impacting site performance, I’ll
-also be sure to make recommendations where opportunistic optimisations are
-concerned: are there any new web platform features we can utilise? Different
-approaches we could be taking? Bleeding edge features that we can begin to
-introduce? **Instead of just making your site better, let’s make it
+Every audit starts from the problems your customers experience, so the focus
+changes from site to site. Across most audits, I’ll look at:
+
+* **Core Web Vitals:** where [Largest Contentful
+  Paint](/2022/03/optimising-largest-contentful-paint/), Interaction to Next
+Paint, and Cumulative Layout Shift fall short, which pages and devices are
+affected, and why.
+* **Server response and CDN:** how long your server and CDN take to start
+  sending each page, or its [Time to First
+Byte](/2019/08/time-to-first-byte-what-it-is-and-why-it-matters/), including
+redirects and cache misses at the edge.
+* **Caching:** whether your [`Cache-Control`
+  headers](/2019/03/cache-control-for-civilians/) let returning visitors reuse
+what they’ve already downloaded.
+* **Render-blocking resources:** the CSS, synchronous JavaScript, and fonts that
+  hold up the first paint.
+* **Images and fonts:** how early the browser finds your most important images,
+  and how your [web fonts](/2020/05/the-fastest-google-fonts/) load.
+* **Third parties:** what your [tag manager, analytics, and other third-party
+  scripts](/2018/05/identifying-auditing-discussing-third-parties/) cost your
+customers.
+* **JavaScript and interactions:** the [long
+  tasks](/2026/06/front-ends-missing-metric-the-tbt-window/) that leave
+customers waiting after they tap or click.
+* **Measurement and monitoring:** whether the data you collect from real users
+  tells you where to look.
+* **Much, much more:** No stone is left unturned.
+
+As well as fixing what’s already slowing you down, I’ll recommend newer web
+platform features and different approaches that could make your site faster
+still. **Instead of just making your site better, let’s make it
 a class-leader.**
+
+## How It Works
+
+<blockquote class="pull-quote  pull-quote--context" id="quote:peter-gibb">
+<p>Harry’s performance audit gave comprehensive, forensic insight across the full delivery pipeline. Clearly highlighted priorities brought rapid benefits and a plan for continued improvement. Genius.</p>
+<b class="source  pull-quote__source">Peter Gibb, <a href="https://www.icaew.com/">ICAEW</a></b>
+</blockquote>
+
+When you enquire, tell me which pages or customer journeys matter most, what
+your team has already tried, and any deadline you’re working towards. If the
+problem occurs on staging or behind a login, we’ll agree how I can reproduce
+it. I price each audit individually once we’ve agreed what it will cover.
+
+1. **Survey:** I’ll send a short set of questions about your organisation, the
+   problem your customers experience, and where your engineers need answers.
+2. **Audit:** I spend at least five days investigating remotely. Depending on
+   where the slowdown happens, I might trace a request through your CDN, look
+   at how the browser loads your fonts, or profile an interaction that leaves
+   customers waiting.
+3. **Report:** I’ll deliver an executive summary and a prioritised backlog
+   covering everything I’ve found, from existing problems to optimisations that
+   would make you faster still. Your engineers can start on it straight away.
+4. **Handover:** Once your team has had a chance to read the findings, we’ll
+   spend half a day together on a call. Your engineers can ask questions, I’ll
+   explain anything that needs it, and we can discuss longer-term strategy.
+5. **Check-In:** One to three months later — depending on what would be most
+   helpful — I’ll drop back in and re-audit against the backlog. We’ll see
+   what’s shipped and stayed shipped, spot any regressions, and work through
+   anything your team has struggled with.
+
+<figure>
+<img src="{{ site.cloudinary }}/img/content/audit-trello.png" alt="" loading="lazy" width="750" height="476" />
+<figcaption>A full Trello board forms the basis of your Performance Sprint.</figcaption>
+</figure>
 
 ## Deliverables
 
-Once the audit is complete, you receive:
+Once the audit is complete, you’ll receive:
 
-* **Executive Summary:** A high-level, non-technical Keynote highlighting the
-  biggest findings and their implications, as well as immediate- and short-term
-  strategic advice for fixing the issues in question. This document is designed
-  to orientate and align everyone with a shared understanding of the task at
-  hand.
-* **Performance Backlog:** A Trello board that I populate as I review the site
-  will be made available to your team. Cards have clear checklists covering
-  everything from common pitfalls to long-term optimisations. Key tasks are
-  created and loosely prioritised in order for your team to hit the ground
-  running.
-* **Half-Day Handover:** Scheduled for some time after delivery of the report,
-  we’ll set aside a half-day for a call in which your engineers can ask
-  questions about my findings, I can explain anything that requires it, we can
-  look to discuss longer-term strategies, and generally close up the project
-  with a formal handover session.
-* **Check-In:** Rather than simply leaving you to get on with things unassisted,
-  I will check back in within one to three months to see what progress has been
-  made—and maintained!—as well as to see what outstanding issues or unresolved
-  problems there might be.
+* **Executive Summary:** a non-technical Keynote covering the biggest findings,
+  what they mean for the business, and immediate and short-term advice on
+  fixing them. It gives everyone a shared understanding of the work ahead.
+* **Performance Backlog:** a Trello board that I populate as I review your
+  site. Each card has a clear checklist, covering everything from common
+  pitfalls to long-term optimisations, and key tasks are loosely prioritised so
+  your team can hit the ground running.
 
 <a href="mailto:csswizardry@gmail.com?subject=Performance%20Audit" class="btn  btn--full">Arrange an Audit</a>
+
+- - -
+
+## Questions About Audits?
+
+{%- assign fix_it_fast = site.pages | where: "url", "/fix-it-fast/" | first %}
+
+<details open>
+
+  <summary>How much does a performance audit cost?</summary>
+
+  <p>I price each audit individually once we’ve agreed what it will cover,
+  usually the pages and customer journeys that matter most to you. If you have
+  one specific problem, <a href="/fix-it-fast/">Fix It Fast</a> is
+  a fixed-price alternative at ${{ fix_it_fast.price }} {{ fix_it_fast.currency }}.</p>
+
+</details>
+
+<details>
+
+  <summary>How long does an audit take?</summary>
+
+  <p>I spend at least five days investigating. Once I’ve delivered the
+  findings, we’ll hold the half-day handover when your team has had time to
+  read them, and I’ll check in again one to three months later.</p>
+
+</details>
+
+<details>
+
+  <summary>Do you work with teams outside the UK?</summary>
+
+  <p>Yes. I’m based in Leeds, UK, and I audit websites remotely for teams
+  worldwide.</p>
+
+</details>
+
+<details>
+
+  <summary>Will you fix the problems you find?</summary>
+
+  <p>The audit gives your engineers a prioritised backlog and the context they
+  need to work through it. If you’d like me to work alongside them while they
+  ship the fixes, take a look at <a href="/consultancy/">consultancy</a>.</p>
+
+</details>
 
 - - -
 
