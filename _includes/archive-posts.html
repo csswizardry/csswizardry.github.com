@@ -1,0 +1,9 @@
+<ol reversed>
+  {% for post in include.posts %}
+    <li>
+      <b><time datetime="{{ post.date | date: "%Y-%m-%d" }}">{{ post.date | date: "%B %d" }}</time></b>
+      <br>
+      <a href="{{ post.url | relative_url }}" style="view-transition-name: x-{{ post.date | date: '%Y-%m-%d' }}">{{ post.title }}</a>
+    </li>
+  {% endfor %}
+</ol>

@@ -1,0 +1,73 @@
+---
+layout: page
+---
+
+{% assign archive_posts = page.archive_posts %}
+{% if page.archive_scope == 'all' %}
+  {% assign archive_groups = archive_posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+  {% assign heading_format = '%Y' %}
+  {% assign group_url_format = '/%Y/' %}
+{% else %}
+  {% assign archive_groups = archive_posts | group_by_exp: "post", "post.date | date: '%Y-%m'" %}
+  {% assign heading_format = '%B' %}
+  {% assign group_url_format = '/%Y/%m/' %}
+{% endif %}
+
+<section class="posts">
+
+  <ul class="c-nav-secondary">
+    <li class="c-nav-secondary__item"><a href="{{ '/blog/' | relative_url }}" class="c-nav-secondary__link{% if page.archive_scope == 'all' %}  is-current{% endif %}"{% if page.archive_scope == 'all' %} style="view-transition-name: nav-secondary"{% endif %}>All</a></li>
+    <li class="c-nav-secondary__item"><a href="{{ '/blog/category/' | relative_url }}" class="c-nav-secondary__link">Categories</a></li>
+    <li class="c-nav-secondary__item"><a href="{{ '/blog/tags/' | relative_url }}" class="c-nav-secondary__link">Tags</a></li>
+  </ul>
+
+  {% if page.archive_scope == 'all' %}
+    {{ content }}
+
+    {% if archive_posts.size > 0 %}
+      <hr>
+      <ol reversed class="o-list-inline  c-list-tags">
+        <li style="--delimiter: ':'; font-weight: bold;"><b>Browse by year</b></li>
+        {% for group in archive_groups %}
+          <li><a href="{{ '/' | append: group.name | append: '/' | relative_url }}">{{ group.name }}</a></li>
+        {% endfor %}
+      </ol>
+    {% endif %}
+  {% else %}
+    <p><a href="{{ '/blog/' | relative_url }}">« All articles</a>{% if page.archive_scope == 'month' %}
+      · <a href="{{ '/' | append: page.archive_year | append: '/' | relative_url }}">All articles from {{ page.archive_year }}</a>{% endif %}</p>
+
+    {% if page.archive_scope == 'year' %}
+      <hr>
+      <ol class="o-list-inline  c-list-tags">
+        <li style="--delimiter: ':'; font-weight: bold;"><b>Browse by month</b></li>
+        {% for month in (1..12) %}
+          {% assign month_number = month | prepend: '0' | slice: -2, 2 %}
+          {% assign month_url = '/' | append: page.archive_year | append: '/' | append: month_number | append: '/' %}
+          {% assign month_date = page.archive_year | append: '-' | append: month_number | append: '-01' %}
+          <li><a href="{{ month_url | relative_url }}">{{ month_date | date: "%B" }}</a></li>
+        {% endfor %}
+      </ol>
+    {% endif %}
+
+    {% if archive_posts.size > 0 %}
+      <p><b>{{ archive_posts | size }}</b> {% if archive_posts.size == 1 %}article{% else %}articles{% endif %} published in {{ page.archive_period }}.</p>
+    {% else %}
+      <p>No articles were published in {{ page.archive_period }}. Browse the
+        <a href="{{ '/blog/' | relative_url }}">full archive</a> to find something to read.</p>
+    {% endif %}
+  {% endif %}
+
+  {% for group in archive_groups %}
+    {% assign group_post = group.items | first %}
+    {% assign group_url = group_post.date | date: group_url_format %}
+    <hr>
+    {% unless page.archive_scope == 'month' %}
+      <h2{% if page.archive_scope == 'all' %} id="year-{{ group.name }}"{% endif %}><a href="{{ group_url | relative_url }}">{{ group_post.date | date: heading_format }}</a></h2>
+    {% endunless %}
+    {% include archive-posts.html posts=group.items %}
+  {% endfor %}
+
+  {% include archive-rich-data.html posts=archive_posts %}
+
+</section>

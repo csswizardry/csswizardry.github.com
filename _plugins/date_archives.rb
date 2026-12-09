@@ -7,6 +7,13 @@ module DateArchives
     def generate(site)
       # Jekyll has already applied its published, future, and draft settings.
       posts = site.posts.docs.sort_by(&:date).reverse
+      site.pages.each do |page|
+        next unless page.data["layout"] == "archive" && page.data["archive_scope"] == "all"
+
+        page.data["archive_posts"] = posts
+        page.data["regenerate"] = true
+      end
+
       first_year = posts.last&.date&.year || site.time.year
       last_year = [site.time.year, posts.first&.date&.year || site.time.year].max
       years = posts.group_by { |post| post.date.year }
@@ -30,7 +37,8 @@ module DateArchives
     def add_page(site, directory, period, posts, year, month = nil)
       page = Jekyll::PageWithoutAFile.new(site, site.source, directory, "index.html")
       page.data.merge!(
-        "layout" => "date-archive",
+        "layout" => "archive",
+        "archive_scope" => month ? "month" : "year",
         "title" => "Blog Archives: #{period}",
         "meta" => "CSS Wizardry articles published in #{period}.",
         "page-class" => "page--blog",

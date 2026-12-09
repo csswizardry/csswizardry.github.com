@@ -1,0 +1,12 @@
+{% if page.archive_posts.size > 0 %}
+  {% assign random = site.time | date: "%s%N" | modulo: page.archive_posts.size %}
+
+  <p>This is the full archive of everything I’ve published here:
+  <b>{{ page.archive_posts | size }}</b> articles on web performance, site-speed,
+  Core Web Vitals, caching, browser behaviour, and the occasional older CSS
+  piece. Try <a href="{{ page.archive_posts[random].url | relative_url }}"><cite>{{ page.archive_posts[random].title }}</cite></a>
+  <small>(<time>{{ page.archive_posts[random].date | date: "%Y" }}</time>)</small>
+  at random.</p>
+{% else %}
+  <p>No articles have been published yet.</p>
+{% endif %}

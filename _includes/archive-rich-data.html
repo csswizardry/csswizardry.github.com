@@ -1,0 +1,79 @@
+{% assign archive_url = page.url | absolute_url %}
+{% assign archive_url = page.canonical | default: archive_url %}
+{% assign archive_year_url = '/' | append: page.archive_year | append: '/' %}
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [{
+    "@type": "CollectionPage",
+    "@id": {{ archive_url | append: '#webpage' | jsonify }},
+    "url": {{ archive_url | jsonify }},
+    "name": {{ page.title | jsonify }},
+    "description": {{ page.meta | jsonify }},
+    "isPartOf": {
+      "@type": "WebSite",
+      "@id": {{ '/' | absolute_url | append: '#website' | jsonify }},
+      "url": {{ '/' | absolute_url | jsonify }},
+      "name": "CSS Wizardry"
+    },
+    "about": [{
+      "@type": "Organization",
+      "@id": {{ '/' | absolute_url | append: '#org' | jsonify }},
+      "name": "CSS Wizardry Ltd",
+      "url": {{ '/' | absolute_url | jsonify }}
+    }, {
+      "@type": "Person",
+      "@id": {{ '/' | absolute_url | append: '#person' | jsonify }},
+      "name": "Harry Roberts",
+      "url": {{ '/about/' | absolute_url | jsonify }}
+    }],
+    "mainEntity": {
+      "@type": "ItemList",
+      "@id": {{ archive_url | append: '#posts' | jsonify }},
+      "name": "Archived articles",
+      "numberOfItems": {{ include.posts | size }},
+      "itemListOrder": "https://schema.org/ItemListOrderDescending",
+      "itemListElement": [
+        {% for post in include.posts %}
+        {
+          "@type": "ListItem",
+          "position": {{ forloop.index }},
+          "url": {{ post.url | absolute_url | jsonify }},
+          "name": {{ post.title | jsonify }}
+        }{% unless forloop.last %},{% endunless %}
+        {% endfor %}
+      ]
+    }
+  }]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": {{ archive_url | append: '#breadcrumb' | jsonify }},
+  "itemListElement": [{
+    "@type": "ListItem",
+    "position": 1,
+    "name": "CSS Wizardry",
+    "item": {{ '/' | absolute_url | jsonify }}
+  }, {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "blog",
+    "item": {{ '/blog/' | absolute_url | jsonify }}
+  }{% unless page.archive_scope == 'all' %}, {
+    "@type": "ListItem",
+    "position": 3,
+    "name": {{ page.archive_year | append: '' | jsonify }},
+    "item": {{ archive_year_url | absolute_url | jsonify }}
+  }{% if page.archive_scope == 'month' %}, {
+    "@type": "ListItem",
+    "position": 4,
+    "name": {{ page.archive_period | split: ' ' | first | jsonify }},
+    "item": {{ archive_url | jsonify }}
+  }{% endif %}{% endunless %}]
+}
+</script>
