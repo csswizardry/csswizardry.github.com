@@ -8,6 +8,8 @@ permalink: /speaking/
 lux: "Speaking"
 ---
 
+<p class="c-pre-heading">Teach · Bespoke</p>
+
 **Practical insights, delivered.**
 
 I’ve spoken at [over one-hundred conferences](#section:past-events). Sharing
@@ -72,6 +74,11 @@ workshops are renowned.
 <ol class="list-ui  mb">
 
   {% include speaking.html %}
+
+  <li>
+    <h4 class="list-ui__title">Talk</h4>
+    <img src="/img/icons/en.png" alt width="16" height="11" loading="lazy" /> <a href="https://pixelpioneers.co/events/bristol-2019">Pixel Pioneers</a>: Bristol (England), June 2027
+  </li>
 
 </ol>
 
@@ -150,6 +157,11 @@ standard](/2016/06/speakers-checklist-before-and-after-your-talk/).
 ### 2026
 
 <ol class="list-ui  mb" reversed>
+
+  <li>
+    <h4 class="list-ui__title">Talk</h4>
+    <img src="/img/icons/nl.png" alt width="16" height="11" loading="lazy" /> <a href="https://perfnow.nl/">performance.now()</a>: Amsterdam (Netherlands), November 2026
+  </li>
 
   <li>
     <h4 class="list-ui__title">Talk</h4>
