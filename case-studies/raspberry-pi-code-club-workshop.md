@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-07T17:21:49+00:00
 title: "Raspberry Pi and Code Club: Workshop"
 meta: "A full day workshop to help solve the Raspberry Pi’s upcoming CSS conundrums"
 permalink: /case-studies/raspberry-pi-code-club-workshop/

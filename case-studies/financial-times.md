@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-11-30T18:50:53+00:00
 title: "Financial Times: Workshop and Consultancy"
 meta: "An intense day of workshop-style Q&A with the Financial Times"
 permalink: /case-studies/financial-times/

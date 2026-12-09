@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-07T17:21:49+00:00
 title: "BSkyB: Senior UI Developer"
 meta: "Almost three years of full-time employment as Senior UI Developer at Sky"
 permalink: /case-studies/bskyb/

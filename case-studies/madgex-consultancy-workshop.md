@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-11-30T17:31:33+00:00
 title: "Madgex: Consultancy and Workshop"
 meta: "A full-day workshop with a team of ambitious designers and developers"
 permalink: /case-studies/madgex-consultancy-workshop/

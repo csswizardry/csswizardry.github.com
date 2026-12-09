@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-11-30T18:50:53+00:00
 title: "CSS Wizardry: MVP Design and Development"
 meta: "Redesigning and redeveloping my own website to serve a new purpose over a long weekend"
 permalink: /case-studies/css-wizardry/

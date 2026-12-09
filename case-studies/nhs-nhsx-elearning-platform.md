@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-07T16:24:09+00:00
 title: "NHS: NHSx eLearning Platform"
 meta: "Working in intense sprints to help build an eLearning platform for the NHS"
 permalink: /case-studies/nhs-nhsx-elearning-platform/

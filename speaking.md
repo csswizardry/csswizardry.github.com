@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-09T14:50:04+00:00
 layout: page
 title: Public Speaking and Conferences
 page-class: page--speaking

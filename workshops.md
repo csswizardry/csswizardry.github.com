@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-09T14:58:05+00:00
 layout: page
 title: Web Performance Workshops & Team Training
 page-class: page--services  page--workshops

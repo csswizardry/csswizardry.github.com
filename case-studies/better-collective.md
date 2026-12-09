@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-11-30T18:50:53+00:00
 title: "Better Collective: Workshops and UI Architecture"
 meta: "An intensive, week of workshop, hacking, and laying foundations"
 permalink: /case-studies/better-collective/

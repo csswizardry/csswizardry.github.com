@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-03T19:19:57+00:00
 layout: page
 title: Core Web Vitals on iOS
 page-class: page--services page--workshops
