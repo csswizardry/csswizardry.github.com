@@ -21,8 +21,9 @@ lux: "Services / Workshops"
   </b>
 </blockquote>
 
-I’ve trained teams at **Adobe**, **Etsy**, and the
-[**BBC**](/case-studies/bbc-workshop/). At **Ocado**, we spent part of the
+I’ve trained teams at [**Adobe**](/testimonials/#testimonial:jackie-balzer),
+**Etsy**, and the [**BBC**](/case-studies/bbc-workshop/). At **Ocado**, we
+spent part of the
 second day using performance tools to investigate the team’s own products. [Read
 the Ocado workshop case study](/case-studies/ocado-workshop/).
 
