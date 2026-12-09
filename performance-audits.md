@@ -44,7 +44,7 @@ Vitals for the first time. [Read the ISO.org performance audit case
 study](/case-studies/iso-org/).
 
 I’ve also carried out performance audits for **<cite>The Economist</cite>**,
-**Rapha**, and **UEFA Euro 2016**.
+**Rapha**, and **UEFA**.
 
 <a href="mailto:csswizardry@gmail.com?subject=Performance%20Audit" class="btn  btn--full">Arrange an Audit</a>
 
