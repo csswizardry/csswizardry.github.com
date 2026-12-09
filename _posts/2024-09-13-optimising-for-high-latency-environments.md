@@ -2,6 +2,7 @@
 layout: post
 title: "Optimising for High Latency Environments"
 date: 2024-09-16 11:01:48
+last_modified_at: 2026-12-09
 categories:
   - Web Performance
 tags:
