@@ -1,5 +1,5 @@
 ---
-last_modified_at: 2026-12-09T14:58:16+00:00
+last_modified_at: 2026-12-10T15:12:06+00:00
 layout: page
 title: Web Performance Audits for Engineering Teams
 page-class: page--services  page--code-reviews
@@ -71,7 +71,8 @@ Byte](/2019/08/time-to-first-byte-what-it-is-and-why-it-matters/), including
 redirects and cache misses at the edge.
 * **Caching:** whether your [`Cache-Control`
   headers](/2019/03/cache-control-for-civilians/) let returning visitors reuse
-what they’ve already downloaded.
+what they’ve already downloaded. On one client’s site, I found that
+[Cloudinary was marking unversioned images as `immutable`](/case-studies/cloudinary/).
 * **Render-blocking resources:** the CSS, synchronous JavaScript, and fonts that
   hold up the first paint.
 * **Images and fonts:** how early the browser finds your most important images,

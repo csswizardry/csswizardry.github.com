@@ -1,5 +1,5 @@
 ---
-last_modified_at: 2026-12-09T14:58:05+00:00
+last_modified_at: 2026-12-10T15:12:06+00:00
 layout: page
 title: Web Performance Workshops & Team Training
 page-class: page--services  page--workshops
@@ -54,6 +54,11 @@ and a whole lot more.
 We’ll look at your own sites and products as I take your team through the exact
 steps needed to correctly identify and address site-speed issues. At the end of
 it all, you end up with an up-skilled team and a faster website.
+
+In a workshop with **OpenTable**, we looked at what happened when someone
+opened the language switcher in the mobile menu. Applying CSS containment to
+the drawer [cut the browser’s layout work from 11.21ms to
+1.89ms](/2026/04/what-is-css-containment-and-how-can-i-use-it/#opentables-mobile-drawer).
 
 <a href="/contact/" class="btn  btn--full">Organise a Workshop</a>
 
