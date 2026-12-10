@@ -7,6 +7,9 @@
     "@id": {{ page.url | absolute_url | jsonify }}
   },
   "headline": {{ page.title | jsonify }},
+  {% if page.last_modified_at %}
+  "dateModified": {{ page.last_modified_at | date_to_xmlschema | jsonify }},
+  {% endif %}
   "description": {{ page.meta | jsonify }},
   "author": {
     "@type": "Person",

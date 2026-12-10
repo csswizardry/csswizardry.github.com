@@ -159,6 +159,18 @@ requestAnimationFrame((timestamp) => {
 <link rel=icon href=/icon.png>
 <link rel=apple-touch-icon href=/icon.png>
 <meta name=apple-mobile-web-app-title content=csswizardry>
+{% if page.last_modified_at and page.layout != 'post' and page.layout != 'case-study' %}
+  {% unless paginator.page > 1 %}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "@id": {{ page.url | replace: 'index.html', '' | absolute_url | append: '#webpage' | jsonify }},
+      "dateModified": {{ page.last_modified_at | date_to_xmlschema | jsonify }}
+    }
+  </script>
+  {% endunless %}
+{% endif %}
 {% if page.meta %}
   <meta name=description content="{{ page.meta }}">
 {% endif %}
