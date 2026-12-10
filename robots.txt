@@ -1,4 +1,5 @@
 User-agent: *
+Content-Signal: ai-train=no, search=yes, ai-input=yes
 Disallow: /demos/
 
 # llms.txt: https://csswizardry.com/llms.txt
@@ -23,6 +24,7 @@ User-agent: Amazonbot
 User-agent: Meta-ExternalAgent
 User-agent: DeepSeekBot
 User-agent: xAI-Bot
+Content-Signal: ai-train=no, search=yes, ai-input=yes
 Disallow: /20
 Disallow: /demos/
 
