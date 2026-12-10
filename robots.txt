@@ -13,6 +13,7 @@ Disallow: /demos/
 
 User-agent: GPTBot
 User-agent: ClaudeBot
+User-agent: anthropic-ai
 User-agent: CCBot
 User-agent: cohere-ai
 User-agent: AI2Bot
