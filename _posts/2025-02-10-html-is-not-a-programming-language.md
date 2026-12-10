@@ -8,7 +8,7 @@ tags:
   - HTML
   - Web Platform
 show_taxonomy: true
-meta: "Is HTML a programming language? In this short post, I explore why HTML is powerful, fundamental, and essential — but not a programming language."
+meta: "Is HTML a programming language? Harry Roberts explains why he finds the label unhelpful and why knowing HTML well has been so valuable in his performance work."
 toc: false
 ---
 

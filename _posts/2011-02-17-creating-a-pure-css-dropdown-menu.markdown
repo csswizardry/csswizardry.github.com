@@ -11,6 +11,7 @@ tags:
   - CSS
   - HTML
 show_taxonomy: true
+meta: "Build a hover-based dropdown menu with nested HTML lists and CSS. Follow the demo to see how the parent link stays highlighted as you move into its submenu."
 ---
 
 In redeveloping the Venturelab site we became increasingly aware that there was

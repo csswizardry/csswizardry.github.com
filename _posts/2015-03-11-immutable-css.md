@@ -8,7 +8,7 @@ tags:
   - CSS
   - Code Quality
 show_taxonomy: true
-meta: "Treating CSS rules as being immutable"
+meta: "Changing a shared CSS object can affect every component that uses it. Use namespaces to identify those rules and BEM modifiers to extend them more safely."
 ---
 
 In my recent article, [<cite>More Transparent UI Code with

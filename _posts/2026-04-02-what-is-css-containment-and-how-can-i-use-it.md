@@ -7,7 +7,7 @@ categories:
 tags:
   - CSS
 show_taxonomy: true
-meta: "CSS containment lets you isolate layout and paint work to self-contained ‘islands’. Here’s what each contain value does and how to use it safely."
+meta: "Learn what each CSS contain value does, where it can cause clipping, and how containment cut layout time in OpenTable’s mobile drawer from 11.21ms to 1.89ms."
 reading-time: 13
 faq:
   - question: "What is CSS containment?"

@@ -12,6 +12,7 @@ tags:
   - Code Quality
   - HTML
 show_taxonomy: true
+meta: "Apply the single responsibility principle to CSS classes. An error message example shows how to separate spacing from colour and reuse both styles elsewhere."
 ---
 
 Having just spoken at [the Front-Trends conference in Warsaw](http://2012.front-trends.com/), I’ve decided to expand on something which my talk mentioned a lot: classes.

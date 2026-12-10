@@ -9,7 +9,7 @@ tags:
   - Core Web Vitals
   - SEO
 show_taxonomy: true
-meta: "There’s still a lot of misunderstanding about CWV for SEO. Let’s work it out together."
+meta: "How do Core Web Vitals affect Google rankings? Learn how to read field data in Search Console, why Lighthouse scores differ, and how to gauge the impact on SEO."
 reading-time: 23
 faq:
   - question: "Do Core Web Vitals affect SEO?"

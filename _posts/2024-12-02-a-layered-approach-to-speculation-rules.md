@@ -9,7 +9,7 @@ tags:
   - Browser APIs
   - Resource Loading
 show_taxonomy: true
-meta: "The new Speculation Rules API is incredibly powerful, but we can do so much more! By taking a layered approach, we can add more progressive functionality."
+meta: "Use the Speculation Rules API to prefetch likely destinations and prerender selected pages. See how to opt links in and keep actions such as log out excluded."
 reading-time: 6
 faq:
   - question: "What are Speculation Rules?"

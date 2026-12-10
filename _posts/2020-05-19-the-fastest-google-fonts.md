@@ -8,7 +8,7 @@ tags:
   - Fonts
   - Resource Loading
 show_taxonomy: true
-meta: "Google Fonts is fast. Now it’s faster. Much faster."
+meta: "Compare Google Fonts loading strategies in WebPageTest, from font-display to preconnect and preload. Get the async snippet and see when visitors first see text."
 reading-time: 15
 faq:
   - question: "What is the fastest way to load Google Fonts?"

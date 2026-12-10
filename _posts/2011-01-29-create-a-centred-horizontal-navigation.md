@@ -10,7 +10,7 @@ categories:
   - Web Development
 tags:
   - CSS
-meta: "2025 refresh: build a perfectly centred horizontal nav with just two Flexbox rules — `display:flex` and `justify-content:center`. Demo included!"
+meta: "Centre a row of navigation links with Flexbox. The HTML, CSS, and working demo show how justify-content centres the menu and how gap spaces the links apart."
 show_taxonomy: true
 ---
 

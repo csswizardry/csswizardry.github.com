@@ -10,7 +10,7 @@ tags:
   - Resource Loading
 show_taxonomy: true
 main: "https://res.cloudinary.com/csswizardry/image/fetch/f_auto,q_auto/https://csswizardry.com/wp-content/uploads/2022/09/critical-filmstrip-03.png"
-meta: "Critical CSS promises faster loading, but is it worth the complexity? Learn when Critical CSS actually boosts performance or when it might slow you down."
+meta: "Before inlining critical CSS, check whether the stylesheet is actually holding up rendering. Learn how to spot the bottleneck and debug a slow first paint."
 faq:
   - question: "Is Critical CSS worth implementing?"
     answer: "Critical CSS can improve site speed, but only if CSS is genuinely your biggest performance bottleneck and it is maintained properly. Otherwise, the complexity may not justify the performance gains."

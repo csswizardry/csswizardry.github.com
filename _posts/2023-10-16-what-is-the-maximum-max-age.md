@@ -9,7 +9,7 @@ categories:
 tags:
   - Caching
 show_taxonomy: true
-meta: "How long?! RFC9111 lets max-age reach 68 years — far beyond the usual one that developers set. Here are the raw numbers, the spec, and when to use it."
+meta: "Why do sites set Cache-Control max-age to one year? Compare that convention with the 68-year value in the HTTP RFC and see when long cache lifetimes make sense."
 reading-time: 4
 faq:
   - question: "What is the maximum value for cache-control’s max-age?"

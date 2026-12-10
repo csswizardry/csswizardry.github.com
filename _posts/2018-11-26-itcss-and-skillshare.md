@@ -8,7 +8,7 @@ tags:
   - CSS
 show_taxonomy: true
 toc: false
-meta: "The official introduction to ITCSS on Skillshare"
+meta: "Harry Roberts introduces his 40-minute Skillshare class on Inverted Triangle CSS (ITCSS) and explains why he opened up material once taught in client workshops."
 ---
 
 Back in February 2018, Scott Sullivan, Partnerships Team Lead at
