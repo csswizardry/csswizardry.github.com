@@ -4,6 +4,7 @@ date: 2010-02-04 15:44:17
 layout: post
 slug: upside-down-domainsregistering-an-international-domain-name
 title: Upside down domains — registering an international domain name
+seo_title: "How to Register an Upside-Down Domain Name"
 wordpress_id: 672
 categories:
   - Web Development

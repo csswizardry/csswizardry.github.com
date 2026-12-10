@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Improving Perceived Performance with Multiple Background Images"
+seo_title: "Using CSS Gradients as Image Placeholders"
 date: 2016-10-23 22:53:18
 categories:
   - Web Performance

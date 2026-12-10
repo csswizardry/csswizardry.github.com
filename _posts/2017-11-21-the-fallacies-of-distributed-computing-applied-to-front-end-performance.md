@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "The Fallacies of Distributed Computing (Applied to Front-End Performance)"
+seo_title: "Distributed Computing Fallacies for the Web"
 date: 2017-11-21 09:51:11
 categories:
   - Web Performance

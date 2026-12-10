@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Web-Perf Wednesday 011 – SpeedCurve’s INP Observer Missed Its Threshold"
+seo_title: "The INP Threshold Bug in SpeedCurve’s lux.js"
 date: 2026-09-30 12:00:00 +0100
 categories:
   - Web Performance

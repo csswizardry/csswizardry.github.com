@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Performance and Resilience: Stress-Testing Third Parties"
+seo_title: "Stress-Testing the Third Parties on Your Site"
 date: 2017-07-31 16:10:13
 categories:
   - Web Performance

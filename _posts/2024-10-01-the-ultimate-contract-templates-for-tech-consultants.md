@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "The Ultimate Contract Templates for Tech Consultants: Protect Your Business and Get Paid"
+seo_title: "Contract Templates for Technology Consultants"
 date: 2024-10-01 19:25:46
 categories:
   - Business

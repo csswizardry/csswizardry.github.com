@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Web-Perf Wednesday 010 – Safari Keeps Scrolled Content in Place"
+seo_title: "How Scroll Anchoring Prevents Jumps in Safari"
 date: 2026-09-23 12:00:00 +0100
 categories:
   - Web Performance

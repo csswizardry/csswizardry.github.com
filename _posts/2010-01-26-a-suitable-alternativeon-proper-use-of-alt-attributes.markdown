@@ -4,6 +4,7 @@ date: 2010-01-26 16:03:03
 layout: post
 slug: a-suitable-alternativeon-proper-use-of-alt-attributes
 title: A suitable alternative — on proper use of alt attributes
+seo_title: "How to Write Useful Alt Text for HTML Images"
 wordpress_id: 318
 categories:
   - Web Development

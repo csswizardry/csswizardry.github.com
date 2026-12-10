@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Core Web Vitals for Search Engine Optimisation: What Do We Need to Know?"
+seo_title: "What Do Core Web Vitals Mean for SEO?"
 date: 2023-07-24 00:00:00
 categories:
   - Web Performance

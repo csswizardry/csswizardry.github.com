@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Contextual Styling: UI Components, Nesting, and Implementation Detail"
+seo_title: "Styling Nested UI Components in Context"
 date: 2015-06-13 16:54:34
 categories:
   - Web Development

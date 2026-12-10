@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Web-Perf Wednesday 003 – Native SPA Metrics Have Arrived"
+seo_title: "Measuring SPA Navigations with web-vitals v6"
 date: 2026-08-05 02:00:00 +0000
 categories:
   - Web Performance

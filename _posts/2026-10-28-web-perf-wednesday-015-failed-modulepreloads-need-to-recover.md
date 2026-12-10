@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Web-Perf Wednesday 015 – Failed Modulepreloads Need to Recover"
+seo_title: "How WebKit Handles Failed Module Preloads"
 date: 2026-10-28 12:00:00 +0000
 categories:
   - Web Performance

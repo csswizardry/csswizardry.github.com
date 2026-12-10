@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Web-Perf Wednesday 005 – RUM Needs More Than a Percentile"
+seo_title: "What RUM Percentiles Miss about Page Speed"
 date: 2026-08-19 12:00:00 +0100
 categories:
   - Web Performance

@@ -4,6 +4,7 @@ date: 2011-03-14 15:52:30
 layout: post
 slug: link-technical-web-typography-guidelines-and-techniques
 title: 'Link: Technical Web Typography: Guidelines and Techniques'
+seo_title: "Technical Web Typography at Smashing Magazine"
 wordpress_id: 2620
 categories:
   - Web Development

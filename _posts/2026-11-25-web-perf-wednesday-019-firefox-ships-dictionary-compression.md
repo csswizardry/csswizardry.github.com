@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Web-Perf Wednesday 019 – Firefox Ships Dictionary Compression"
+seo_title: "Firefox Adds Compression Dictionary Transport"
 date: 2026-11-25 12:00:00 +0000
 categories:
   - Web Performance

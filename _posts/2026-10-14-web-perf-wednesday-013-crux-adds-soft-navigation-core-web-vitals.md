@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Web-Perf Wednesday 013 – CrUX Adds Soft-Navigation Core Web Vitals"
+seo_title: "CrUX Adds Core Web Vitals for SPA Navigations"
 date: 2026-10-14 12:00:00 +0100
 categories:
   - Web Performance

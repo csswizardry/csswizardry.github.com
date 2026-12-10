@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Web-Perf Wednesday 021 – CrUX’s LCP Improvement Needs an Explanation"
+seo_title: "CrUX Reports an Unexplained LCP Improvement"
 date: 2026-12-09 12:00:00 +0000
 categories:
   - Web Performance

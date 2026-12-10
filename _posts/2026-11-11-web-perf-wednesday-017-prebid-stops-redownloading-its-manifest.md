@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Web-Perf Wednesday 017 – Prebid Stops Re-downloading Its Manifest"
+seo_title: "How Prebid Avoids Repeat Manifest Downloads"
 date: 2026-11-11 12:00:00 +0000
 categories:
   - Web Performance

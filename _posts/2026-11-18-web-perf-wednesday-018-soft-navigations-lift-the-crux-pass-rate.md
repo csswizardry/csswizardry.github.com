@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Web-Perf Wednesday 018 – Soft Navigations Lift the CrUX Pass Rate"
+seo_title: "Why Soft Navigations Lift CrUX Pass Rates"
 date: 2026-11-18 12:00:00 +0000
 categories:
   - Web Performance

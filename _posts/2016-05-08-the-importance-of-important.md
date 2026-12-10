@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "The Importance of !important: Forcing Immutability in CSS"
+seo_title: "Using !important for Immutable CSS Utilities"
 date: 2016-05-08 23:35:38
 categories:
   - Web Development

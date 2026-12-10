@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Web-Perf Wednesday 007 – Chrome Makes Busy Workers Measurable"
+seo_title: "Measuring Busy Web Workers in Chrome 153"
 date: 2026-09-02 12:00:00 +0100
 categories:
   - Web Performance

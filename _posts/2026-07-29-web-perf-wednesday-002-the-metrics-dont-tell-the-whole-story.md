@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Web-Perf Wednesday 002 – The Metrics Don’t Tell the Whole Story"
+seo_title: "Reading Seasonal Changes in CrUX Field Data"
 date: 2026-07-29 02:00:00 +0000
 categories:
   - Web Performance

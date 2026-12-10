@@ -4,6 +4,7 @@ date: 2013-01-20 10:33:00
 layout: post
 slug: front-end-performance-for-web-designers-and-front-end-developers
 title: Front-end performance for web designers and front-end developers
+seo_title: "A Front-End Performance Primer for Web Teams"
 categories:
   - Web Performance
 tags:

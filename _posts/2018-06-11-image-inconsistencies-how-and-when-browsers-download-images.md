@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Image Inconsistencies: How and When Browsers Download Images"
+seo_title: "When Browsers Fetch HTML and CSS Images"
 date: 2018-06-11 19:02:54
 categories:
   - Web Performance

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Web-Perf Wednesday 020 – Prebid Cuts Repeated Auction Work"
+seo_title: "How Prebid 11.55 Cuts Repeated Auction Work"
 date: 2026-12-02 12:00:00 +0000
 categories:
   - Web Performance

@@ -4,6 +4,7 @@ date: 2011-01-23 16:55:38
 layout: post
 slug: link-recreating-the-lukes-beard-social-icons-with-css3
 title: 'Link: Recreating the Luke''s Beard social icons with CSS3'
+seo_title: "Luke’s Beard Social Icons Recreated in CSS3"
 wordpress_id: 2258
 categories:
   - Web Development

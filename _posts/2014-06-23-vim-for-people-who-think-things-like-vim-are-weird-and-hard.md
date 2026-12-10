@@ -4,6 +4,7 @@ date: 2014-06-23 19:41:12
 layout: post
 slug: vim-for-people-who-think-things-like-vim-are-weird-and-hard
 title: Vim for People Who Think Things Like Vim Are Weird and Hard
+seo_title: "Getting Started with Vim as Your Text Editor"
 categories:
   - Tools
 show_taxonomy: true

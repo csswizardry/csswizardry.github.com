@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Web-Perf Wednesday 016 – Lighthouse 13.6 Can Lift Scores Without a Faster Site"
+seo_title: "Why Lighthouse 13.6 Can Give Higher Scores"
 date: 2026-11-04 12:00:00 +0000
 categories:
   - Web Performance

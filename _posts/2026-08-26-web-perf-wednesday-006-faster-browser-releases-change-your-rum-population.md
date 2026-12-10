@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Web-Perf Wednesday 006 – Faster Browser Releases Change Your RUM Population"
+seo_title: "How Faster Browser Releases Affect RUM Data"
 date: 2026-08-26 12:00:00 +0100
 categories:
   - Web Performance

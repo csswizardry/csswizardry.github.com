@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Why Do We Have a Cache-Control Request Header?"
-seo_title: "Cache-Control Request Headers and Browser Refresh Behaviour"
+seo_title: "Cache-Control Request Headers on Reload"
 date: 2025-03-07 15:55:04
 last_modified_at: 2025-06-04
 categories:

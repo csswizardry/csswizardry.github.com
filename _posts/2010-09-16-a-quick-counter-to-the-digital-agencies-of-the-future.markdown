@@ -4,6 +4,7 @@ date: 2010-09-16 11:36:01
 layout: post
 slug: a-quick-counter-to-the-digital-agencies-of-the-future
 title: A quick counter to 'The Digital Agencies of the Future!'
+seo_title: "Why Some Agency Sites Weren’t Mobile in 2010"
 wordpress_id: 1378
 categories:
   - Business

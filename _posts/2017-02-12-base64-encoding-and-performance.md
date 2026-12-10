@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Base64 Encoding & Performance, Part 1: What’s Up with Base64?"
+seo_title: "Base64 in CSS, Part 1: The Performance Cost"
 date: 2017-02-12 12:11:13
 categories:
   - Web Performance

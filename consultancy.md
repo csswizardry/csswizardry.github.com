@@ -2,6 +2,7 @@
 last_modified_at: 2026-12-09T14:45:54+00:00
 layout: page
 title: Web Performance and Site Speed Consultant – Harry Roberts
+seo_title: "Web Performance Consultant – Harry Roberts"
 page-class: page--services  page--consultancy
 meta: "Hire Harry Roberts to work alongside your engineers, find what’s slowing your website down, ship the fixes, and measure the difference for your customers."
 permalink: /consultancy/

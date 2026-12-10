@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Web-Perf Wednesday 014 – Performance Budgets Need a Representative Worst"
+seo_title: "Using Percentiles to Set Performance Budgets"
 date: 2026-10-21 12:00:00 +0100
 categories:
   - Web Performance

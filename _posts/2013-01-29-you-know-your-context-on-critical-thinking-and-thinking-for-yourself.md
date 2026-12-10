@@ -4,6 +4,7 @@ date: 2013-01-29 19:54:13
 layout: post
 slug: you-know-your-context-on-critical-thinking-and-thinking-for-yourself
 title: You know your context – on critical thinking and thinking for yourself
+seo_title: "Critical Thinking for Front-End Developers"
 categories:
   - Web Development
 tags:

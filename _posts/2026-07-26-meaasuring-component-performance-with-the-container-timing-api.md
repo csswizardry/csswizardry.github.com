@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Measuring Component Performance with the Container Timing API"
+seo_title: "Component Paints and the Container Timing API"
 date: 2026-07-26 13:51:29
 categories:
   - Web Performance

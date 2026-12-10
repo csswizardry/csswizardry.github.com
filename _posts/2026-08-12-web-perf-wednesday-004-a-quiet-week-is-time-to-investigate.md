@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Web-Perf Wednesday 004 – A Quiet Week Is Time to Investigate"
+seo_title: "A Quiet Week to Investigate Web Performance"
 date: 2026-08-12 12:00:00 +0100
 categories:
   - Web Performance

@@ -1,4 +1,5 @@
 ---
+seo_title: "Building an Accessible Checkout Progress Bar"
 comments: true
 date: 2010-11-17 18:27:32
 layout: post
