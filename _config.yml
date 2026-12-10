@@ -25,6 +25,7 @@ defaults:
     lux: "Case Study"
     regenerate: true
 exclude:
+- AGENTS.md
 - watch
 - css/watch
 - css/node_modules
