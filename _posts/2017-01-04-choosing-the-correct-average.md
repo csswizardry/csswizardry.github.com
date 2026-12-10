@@ -8,7 +8,7 @@ tags:
   - Measurement
   - RUM
 show_taxonomy: true
-meta: "A look at which average works best for representing certain types of data"
+meta: "The mean, median, and mode can tell quite different stories about the same measurements. Work through examples and pick the average that fits your data."
 ---
 
 More and more frequently I’m finding myself presenting data to clients. Wether

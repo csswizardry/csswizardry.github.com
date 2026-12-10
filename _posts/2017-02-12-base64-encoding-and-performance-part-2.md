@@ -8,7 +8,7 @@ tags:
   - Resource Loading
   - Images
 show_taxonomy: true
-meta: "Statistics, tests, and numbers looking at the performance costs of Base64"
+meta: "In my mobile test, First Paint took nearly eight seconds with a Base64 image in CSS. Compare the same image as a separate file and see what preloading changes."
 ---
 
 **This is the second in a two-part post. [Read Part

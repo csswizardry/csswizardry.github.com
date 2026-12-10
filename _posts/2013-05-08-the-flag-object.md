@@ -8,7 +8,7 @@ categories:
   - Web Development
 tags:
   - CSS
-meta: A new OOCSS abstraction
+meta: "Build a reusable CSS layout for an image beside a block of text. The flag object adds vertical alignment where the classic media object layout falls short."
 show_taxonomy: true
 ---
 

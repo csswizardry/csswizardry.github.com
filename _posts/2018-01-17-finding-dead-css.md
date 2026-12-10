@@ -10,7 +10,7 @@ tags:
   - RUM
 show_taxonomy: true
 toc: false
-meta: "Finding dead or unused CSS on a live website"
+meta: "Before deleting CSS for a retired feature, use a background image request and server logs to find out whether anyone still renders the component in production."
 ---
 
 During a performance workshop I was running this week, I was reminded of

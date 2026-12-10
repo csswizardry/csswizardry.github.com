@@ -10,7 +10,7 @@ tags:
   - Resource Loading
   - Caching
 show_taxonomy: true
-meta: "We can’t do much to change latency, so how can we work around it?"
+meta: "Use CrUX round-trip time data to understand network latency, then explore how DNS, CDNs, TLS, and fewer round trips can help people on slower connections."
 reading-time: 18
 faq:
   - question: "What is high latency in web performance?"

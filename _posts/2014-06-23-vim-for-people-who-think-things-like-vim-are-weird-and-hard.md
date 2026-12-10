@@ -10,7 +10,7 @@ categories:
 show_taxonomy: true
 tags:
   - Vim
-meta: "An introduction to the whats and the whys of using Vim as your text editor"
+meta: "A practising Vim user’s introduction to modes, motions, and composable commands. See how a handful of editing habits can make an unfamiliar editor feel natural."
 ---
 
 I’ve been quite an avid and exclusive user of [Vim](http://www.vim.org/) for a

@@ -11,7 +11,7 @@ tags:
   - Core Web Vitals
   - Resource Loading
 show_taxonomy: true
-meta: "Can Low-Quality Image Placeholders and LCP play nicely together?"
+meta: "Use the LQIP calculator to size a low-quality image placeholder that qualifies for Largest Contentful Paint while the full-resolution image downloads."
 reading-time: 12
 faq:
   - question: "Can low-quality image placeholders hurt LCP?"

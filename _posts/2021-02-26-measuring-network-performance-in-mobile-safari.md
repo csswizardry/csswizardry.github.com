@@ -9,7 +9,7 @@ tags:
   - Mobile
   - Measurement
 show_taxonomy: true
-meta: "How often do you test your site in iOS Safari? Do you even know how?!"
+meta: "Test network performance on a real iPhone using Safari Web Inspector on your Mac. Set up the device, throttle its connection, and compare WebPageTest results."
 reading-time: 6
 faq:
   - question: "How can I test web performance in iOS Safari?"

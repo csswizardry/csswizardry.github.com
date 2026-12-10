@@ -9,7 +9,7 @@ tags:
   - Measurement
 show_taxonomy: true
 main: "/wp-content/uploads/2026/07/galaxy-a56.jpg"
-meta: "The 2026 update to my real-world device testing recommendations paints a clearer picture than ever…"
+meta: "Why I chose the Samsung Galaxy A17 5G and A56 5G for low- and mid-tier performance testing in 2026, and how to choose a device that represents your own users."
 ---
 
 Last year, I set out to find [one representative low-tier and one representative

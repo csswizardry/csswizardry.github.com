@@ -9,8 +9,7 @@ tags:
   - Networking
   - Resource Loading
 show_taxonomy: true
-meta: "How can CSS impact network and resource-loading performance? Can things
-be that serious?"
+meta: "See how the order of stylesheets, scripts, and @import rules changes a network waterfall, and how to keep CSS from delaying other resources a page needs."
 reading-time: 12
 faq:
   - question: "Can CSS affect network performance?"

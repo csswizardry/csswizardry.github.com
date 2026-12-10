@@ -9,7 +9,7 @@ tags:
   - Images
   - Resource Loading
 show_taxonomy: true
-meta: "Let’s look at some more technical and non-obvious aspects of optimising Largest Contentful Paint"
+meta: "Find out when the browser discovers your Largest Contentful Paint image, how element choice affects its priority, and why lazy-loading it can delay LCP."
 reading-time: 11
 faq:
   - question: "What is Largest Contentful Paint?"

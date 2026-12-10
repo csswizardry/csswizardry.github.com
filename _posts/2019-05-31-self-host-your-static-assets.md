@@ -10,7 +10,7 @@ tags:
   - Resource Loading
   - Third Parties
 show_taxonomy: true
-meta: "Why is it so much better to self-host your static assets?"
+meta: "Should you serve fonts, scripts, and styles from a third-party CDN? Weigh connection setup, caching, outages, and security against hosting those files yourself."
 last_modified_at: 2025-01-09
 ---
 

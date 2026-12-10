@@ -8,7 +8,7 @@ categories:
 tags:
   - Caching
 show_taxonomy: true
-meta: "What does Cache-Control really do? In basic terms? Let’s find out!"
+meta: "See what Cache-Control tells browsers and shared caches to do. Examples cover revalidation, cache busting, and the difference between no-cache and no-store."
 reading-time: 17
 faq:
   - question: "What does Cache-Control do?"

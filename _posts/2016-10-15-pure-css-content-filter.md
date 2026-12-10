@@ -8,7 +8,7 @@ tags:
   - CSS
   - HTML
 show_taxonomy: true
-meta: "Experiment: Making a content filter using CSS"
+meta: "Build a content filter with CSS and URL fragments. Use :target to show matching entries and mark the active filter, then see where the technique falls short."
 ---
 
 What started off as [a <s>drunken</s> excitable, 2am

@@ -1,7 +1,7 @@
 ---
 last_modified_at: 2026-12-07T16:24:09+00:00
 title: "Cloudinary: Improving Caching at Scale"
-meta: "Cache in the cloud: fixing caching at Cloudinary"
+meta: "While investigating a client’s site, I found missed caching opportunities at Cloudinary. Read my report on ETags, revalidation, and the team’s response."
 permalink: /case-studies/cloudinary/
 client: "Cloudinary"
 services: "Consultancy"

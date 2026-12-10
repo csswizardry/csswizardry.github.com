@@ -10,7 +10,7 @@ show_taxonomy: true
 tags:
   - CSS
   - Code Quality
-meta: "A way of giving complex, OOCSS-built components more meaningful names"
+meta: "How do you name a component built from several reusable CSS objects? Compare Sass @extend and HTML data attributes for making its purpose clear in the markup."
 ---
 
 One of the biggest — if not most common — complaints about OOCSS is its use of

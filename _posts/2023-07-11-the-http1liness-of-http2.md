@@ -9,7 +9,7 @@ tags:
   - Resource Loading
 show_taxonomy: true
 main: "https://csswizardry.com/wp-content/uploads/2023/07/cards-round-robin.png"
-meta: "If HTTP/2 is so much better, why does it look so similar to HTTP/1?!"
+meta: "Why can an HTTP/2 waterfall look sequential when requests can run in parallel? Follow a browser as it prioritises downloads and lines up work for execution."
 toc: false
 ---
 

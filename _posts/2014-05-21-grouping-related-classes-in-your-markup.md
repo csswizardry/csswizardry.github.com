@@ -10,7 +10,7 @@ show_taxonomy: true
 tags:
   - CSS
   - HTML
-meta: "An interesting way of visually and ‘physically’ grouping multiple class attributes"
+meta: "Group related CSS classes inside an HTML class attribute with square brackets. See how the convention affects readability, editing in Vim, and JavaScript."
 ---
 
 **N.B. 2016-02-23** I no longer advise this technique — it proved far too

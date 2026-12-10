@@ -1,7 +1,7 @@
 ---
 last_modified_at: 2026-12-07T17:21:49+00:00
 title: "BSkyB: Senior UI Developer"
-meta: "Almost three years of full-time employment as Senior UI Developer at Sky"
+meta: "How I rebuilt Sky Bet’s front end, developed the Aluminium UI toolkit for Sky’s engineers, and tackled mobile performance as a Senior UI Developer at BSkyB."
 permalink: /case-studies/bskyb/
 client: "BSkyB"
 services: "Development, Product, Workshop"

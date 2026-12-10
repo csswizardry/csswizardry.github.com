@@ -9,7 +9,7 @@ categories:
 show_taxonomy: true
 tags:
   - Project Management
-meta: "How I manage development projects using Trello"
+meta: "Follow a development task through my Trello board, from product backlog to acceptance testing and release. See how columns and labels help me track the work."
 ---
 
 I’m a huge fan and proponent of working agile and the various schools of

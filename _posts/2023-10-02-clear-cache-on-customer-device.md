@@ -10,7 +10,7 @@ tags:
   - Browser APIs
 show_taxonomy: true
 main: "https://csswizardry.com/wp-content/uploads/2023/10/clear-site-data.png?1"
-meta: "There’s a super quick and easy way to clear cache on your customers’ devices. Are you using it yet?"
+meta: "Use the Clear-Site-Data response header to clear cached files on a customer’s device. See how to trigger it deliberately and guard against an unwanted clear."
 faq:
   - question: "How can I clear my customer’s cache?"
     answer: 'You can use the Clear-Site-Data HTTP header, e.g. Clear-Site-Data: "cache".'

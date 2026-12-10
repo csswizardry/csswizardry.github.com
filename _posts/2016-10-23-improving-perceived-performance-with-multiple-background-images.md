@@ -10,7 +10,7 @@ tags:
   - Images
   - Resource Loading
 show_taxonomy: true
-meta: "Using CSS gradients and multiple backgrounds to improve resilience and perceived performance"
+meta: "Layer a CSS gradient behind a background image so visitors see an approximation while it downloads. Follow the worked example to build the effect yourself."
 ---
 
 I’m on a train right now, which means the wifi is awful. A lot of sites are

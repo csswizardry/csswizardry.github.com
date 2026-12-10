@@ -3,7 +3,7 @@ last_modified_at: 2026-12-03T19:37:17+00:00
 layout: page
 title: "Sentinel: Your Web-Performance Watchman"
 page-class: page--services  page--sentinel
-meta: "I keep an eye on site-speed so you don’t have to"
+meta: "Sentinel is Harry Roberts’ site-speed monitoring service. Get an initial performance audit, monitoring, monthly reports, and quarterly competitor benchmarks."
 main: "https://csswizardry.com/img/content/sentinel/speedcurve-003.png"
 permalink: /sentinel/
 lux: "Services / Sentinel"

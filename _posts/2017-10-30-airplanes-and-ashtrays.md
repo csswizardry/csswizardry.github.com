@@ -8,7 +8,7 @@ tags:
   - Code Quality
 show_taxonomy: true
 toc: false
-meta: "Sometimes you need to make it possible to do the wrong thing…"
+meta: "Why do aircraft still have ashtrays? The same reasoning can help you design CSS frameworks with an escape hatch for teams that sometimes need to break a rule."
 ---
 
 On 11 July 1973, 123 passengers lost their lives when their Varig 820 flight

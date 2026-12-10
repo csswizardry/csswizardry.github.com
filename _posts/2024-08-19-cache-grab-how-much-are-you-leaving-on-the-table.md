@@ -10,7 +10,7 @@ tags:
   - RUM
 show_taxonomy: true
 main: "https://csswizardry.com/wp-content/uploads/2024/08/devtools.png"
-meta: "Quantifying the importance of caching just got a lot easier"
+meta: "Use CrUX navigation data to see how often visitors reload, return from the back–forward cache, or get a prerendered page, and where caching could do more."
 ---
 
 For the longest time now, I have been _obsessed_ with caching. I think every

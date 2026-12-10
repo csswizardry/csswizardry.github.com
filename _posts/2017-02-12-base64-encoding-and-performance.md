@@ -9,7 +9,7 @@ tags:
   - Resource Loading
   - Images
 show_taxonomy: true
-meta: "A look at the many huge disadvantages of Base64 encoding assets into your CSS"
+meta: "Inlining images and fonts as Base64 saves a request. See what it costs in CSS download time, rendering, and caching, even when gzip cuts the payload down."
 faq:
   - question: "What is Base64 encoding?"
     answer: "Base64 is a way of representing binary data as text so that assets such as images or fonts can be embedded directly inside files like CSS or HTML."

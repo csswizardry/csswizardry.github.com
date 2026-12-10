@@ -8,7 +8,7 @@ tags:
   - CSS
   - Code Quality
 show_taxonomy: true
-meta: "Adding further meaning and information to the BEM naming convention"
+meta: "BEMIT extends BEM with namespaces and responsive suffixes. Read a CSS class name and tell what it does, where it belongs, and at which breakpoint it applies."
 ---
 
 Anybody who’s followed me or my work for any length of time will no doubt know

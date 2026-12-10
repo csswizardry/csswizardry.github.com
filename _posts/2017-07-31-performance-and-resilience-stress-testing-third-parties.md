@@ -10,7 +10,7 @@ tags:
   - Networking
   - Third Parties
 show_taxonomy: true
-meta: "Assessing the fragility and resilience of third party resources"
+meta: "Find out what happens to your site when a third-party script stalls or fails. Compare DevTools request blocking, Charles Proxy, and a blackhole server."
 ---
 
 When building almost any website of any reasonable size, we’re highly likely to

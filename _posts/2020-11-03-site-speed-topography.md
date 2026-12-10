@@ -9,7 +9,7 @@ tags:
   - Core Web Vitals
 show_taxonomy: true
 main: "https://res.cloudinary.com/csswizardry/image/fetch/f_auto,q_auto/https://csswizardry.com/wp-content/uploads/2020/10/milestones-chart.png"
-meta: "Learning the lay of the land"
+meta: "Map performance across the different page types on a site. Compare timings and visual metrics to find the templates and user journeys worth investigating first."
 ---
 
 <p class="c-highlight"><strong>N.B.</strong> On 6 June, 2023, I published an

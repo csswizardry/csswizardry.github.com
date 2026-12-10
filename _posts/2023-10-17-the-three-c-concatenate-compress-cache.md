@@ -9,7 +9,7 @@ tags:
   - Caching
   - Networking
 show_taxonomy: true
-meta: "We know we should do it, but do we know how?"
+meta: "How should you split, compress, and cache JavaScript and CSS? Compare bundle sizes and cache reuse against the cost of getting code to different devices."
 reading-time: 13
 faq:
   - question: "What are the three Cs of front-end performance?"

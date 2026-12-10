@@ -8,7 +8,7 @@ tags:
   - Measurement
   - Networking
 show_taxonomy: true
-meta: "Just how much does TTFB matter when it comes to front-end performance?"
+meta: "What goes into Time to First Byte? Separate server work from network delays and use the Server-Timing header to understand why a browser waits for a response."
 reading-time: 6
 faq:
   - question: "What is Time to First Byte?"

@@ -8,7 +8,7 @@ tags:
   - Code Quality
   - Git
 show_taxonomy: true
-meta: "Even the most inexperienced developers can write great looking code"
+meta: "Make a shared codebase easier to read with whitespace, comments, and visible indentation. Use EditorConfig and Git to keep those habits consistent across teams."
 ---
 
 My friend [Tom](https://twitter.com/TomNomNom) recently gave an excellent talk

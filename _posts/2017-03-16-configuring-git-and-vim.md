@@ -8,7 +8,7 @@ tags:
   - Git
   - Vim
 show_taxonomy: true
-meta: "Both amazing tools in their own rights, how can we get both playing nicely together?"
+meta: "Set up Git and Vim to write clearer commit messages. Start with a commit template, highlight the 50-character subject limit, and keep the body to 72 columns."
 ---
 
 Two of my absolute all time favourite development tools have to be Git and Vim.

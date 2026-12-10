@@ -9,7 +9,7 @@ categories:
 tags:
   - CSS
   - Code Quality
-meta: The full version of the .net magazine shame.css interview
+meta: "The full .net magazine interview about shame.css. Why teams need somewhere to put a CSS hack, what to document, and how to keep temporary fixes in sight."
 show_taxonomy: true
 ---
 

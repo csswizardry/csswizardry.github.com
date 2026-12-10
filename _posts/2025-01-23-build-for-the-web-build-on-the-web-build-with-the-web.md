@@ -8,7 +8,7 @@ tags:
   - Web Platform
   - JavaScript
 show_taxonomy: true
-meta: "What is the real, long-term cost of adopting a JavaScript framework?"
+meta: "What will your JavaScript framework cost the next team that owns it? A case for building on the web platform and thinking beyond the first implementation."
 toc: false
 ---
 

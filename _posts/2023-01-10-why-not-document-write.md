@@ -9,7 +9,7 @@ tags:
   - Resource Loading
 show_taxonomy: true
 main: "https://csswizardry.com/wp-content/uploads/2023/01/lighthouse.png"
-meta: "We’re often told not to use document.write(), but… why?!"
+meta: "See what happens to the browser’s preload scanner when a script calls document.write(), and why the timing of that call can change the cost of a page load."
 faq:
   - question: "Why is document.write() bad for performance?"
     answer: "document.write() forces scripts to block DOM construction during their download by hiding them from the Preload Scanner. This means that scripts injected with document.write() are always fully synchronous."

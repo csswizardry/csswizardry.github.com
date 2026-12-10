@@ -4,7 +4,7 @@ layout: feature
 title: Web Performance Case Studies
 page-class: page--case-studies
 permalink: /case-studies/
-meta: "Real-world performance wins: how I drove gains for ISO.org, Cloudinary, the BBC, and more."
+meta: "Explore Harry Roberts’ client case studies, from a Core Web Vitals audit for ISO.org and caching work with Cloudinary to hands-on training for the BBC."
 lux: "Case Studies"
 regenerate: true
 ---

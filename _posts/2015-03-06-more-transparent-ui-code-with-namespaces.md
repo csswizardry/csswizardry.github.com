@@ -8,7 +8,7 @@ tags:
   - CSS
   - Code Quality
 show_taxonomy: true
-meta: "Employing a suite of namespaces to make your UI code more readable and transparent"
+meta: "Read a component’s HTML and see which classes control layout, state, styling, or JavaScript. A practical guide to CSS namespaces and the problems they expose."
 ---
 
 When we work at scale, we often find that we spend a large amount of our time

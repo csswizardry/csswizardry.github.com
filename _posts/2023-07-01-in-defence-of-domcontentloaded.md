@@ -9,7 +9,7 @@ tags:
   - Browser APIs
   - RUM
 show_taxonomy: true
-meta: "Is there any reason to still measure the DOMContentLoaded event? Perhaps…"
+meta: "DOMContentLoaded still tells us something useful about a slow page. Use Navigation Timing to narrow down what the browser was doing before the event fired."
 reading-time: 10
 faq:
   - question: "What is DOMContentLoaded?"

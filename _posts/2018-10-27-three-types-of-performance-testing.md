@@ -8,7 +8,7 @@ tags:
   - Measurement
   - RUM
 show_taxonomy: true
-meta: "How can we make it easier for businesses to understand when and what to measure?"
+meta: "When should a team test site speed? Use proactive, reactive, and passive performance testing to plan changes, diagnose regressions, and monitor what users see."
 faq:
   - question: "What are the three types of performance testing?"
     answer: "This article frames them as proactive, reactive, and passive testing: work done before problems happen, work done in response to issues, and ongoing monitoring that watches performance continuously."

@@ -8,7 +8,7 @@ tags:
   - CSS
   - Measurement
 show_taxonomy: true
-meta: "The Specificity Graph as a model for visualising specificity issues in your code"
+meta: "Plot CSS selector specificity in source order to see where the cascade gets harder to manage. Learn to read the spikes and what a healthier graph looks like."
 ---
 
 As we all (should) probably know by now,

@@ -9,7 +9,7 @@ tags:
   - Networking
   - Resource Loading
 show_taxonomy: true
-meta: "How effective is Brotli, really?"
+meta: "How much time does Brotli actually save over gzip? Compare transfer sizes, TCP round trips, and page-load tests to see when smaller files make a site faster."
 ---
 
 One of the more fundamental rules of building fast websites is to optimise your

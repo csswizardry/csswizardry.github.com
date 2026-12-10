@@ -3,7 +3,7 @@ last_modified_at: 2026-12-03T19:37:17+00:00
 layout: page
 title: "Web Performance Masterclasses"
 page-class: page--services  page--masterclasses
-meta: "Short, targeted masterclasses covering a range of performance topics"
+meta: "Book a live web performance masterclass with Harry Roberts. Spend 90–180 minutes on one topic, from debugging Core Web Vitals to testing in mobile Safari."
 main: "/img/content/masterclass/custom.jpg"
 permalink: /masterclasses/
 lux: "Services / Masterclasses"

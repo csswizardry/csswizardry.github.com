@@ -9,7 +9,7 @@ tags:
   - Resource Loading
 show_taxonomy: true
 main: "https://csswizardry.com/wp-content/uploads/2023/12/bbc-news-waterfall-initial.png"
-meta: "We’re probably familiar with preconnect, but are we getting it right?"
+meta: "Decide which origins deserve a preconnect hint, when to add crossorigin, and how to spot a connection the browser opens but never uses for the real request."
 faq:
   - question: "What does preconnect do?"
     answer: "preconnect tells the browser to set up the connection to another origin early by performing DNS lookup, TCP connection setup, and usually TLS negotiation before the resource itself is requested."

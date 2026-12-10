@@ -8,7 +8,7 @@ tags:
   - CSS
   - Code Quality
 show_taxonomy: true
-meta: "A couple of quick hacks and tricks for manipulating specificity"
+meta: "Two ways to change a CSS selector’s specificity without changing the HTML: select an ID as an attribute, or repeat a class when an override needs more weight."
 ---
 
 As we’re all probably well aware by now, specificity is one of the quickest ways
