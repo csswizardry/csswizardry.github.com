@@ -125,7 +125,7 @@ and organisational enablement.
 
 - - -
 
-<h2 id="90-minute-website-performance-consultation">Web Performance Advisory Sessions</h2>
+## Web Performance Advisory Sessions
 
 Have questions you’d like to work through together? A 90-minute Advisory Session
 includes preparation, a live discussion, and a recording to return to
