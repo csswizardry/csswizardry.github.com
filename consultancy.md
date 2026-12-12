@@ -112,6 +112,17 @@ I pride myself on working with organisations, not merely for them. I care about
 this so much that [I wrote a book about
 it](https://gumroad.com/l/questions-for-consultants).
 
+## Ongoing Consultancy Support
+
+I work with organisations on both discrete projects and longer-term engagements,
+including ongoing advisory arrangements, retained consultancy, and fractional
+web performance leadership.
+
+For organisations looking to establish web performance as a sustainable
+engineering discipline, I can work across teams and initiatives over several
+months or years, providing technical direction, strategic guidance, mentoring,
+and organisational enablement.
+
 - - -
 
 <h2 id="90-minute-website-performance-consultation">Web Performance Advisory Sessions</h2>
