@@ -78,6 +78,11 @@ workshops are renowned.
 
   <li>
     <h4 class="list-ui__title">Talk</h4>
+    <img src="/img/icons/nl.png" alt width="16" height="11" loading="lazy" /> <a href="http://cssday.nl/">CSS Day</a>: Amsterdam (Netherlands), June 2027
+  </li>
+
+  <li>
+    <h4 class="list-ui__title">Talk</h4>
     <img src="/img/icons/en.png" alt width="16" height="11" loading="lazy" /> <a href="https://pixelpioneers.co/events/bristol-2019">Pixel Pioneers</a>: Bristol (England), June 2027
   </li>
 
