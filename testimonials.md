@@ -114,7 +114,7 @@ If you want to join them, [get in touch](/contact/).
   <p>— <a href="https://twitter.com/marcthiele">Marc Thiele</a>, beyond tellerrand Events</p>
 </article>
 
-<article class="c-card c-filter__item" data-tag="client  training  consultancy">
+<article class="c-card c-filter__item" data-tag="client  training  performance">
   <h2><img src="{{ site.cloudinary }}/img/content/testimonials/box-uk.png" width="101" height="72" alt="Box UK" /></h2>
 
   <blockquote class="pull-quote" id="testimonial:tom-houdmont">
