@@ -115,7 +115,7 @@ If you want to join them, [get in touch](/contact/).
 </article>
 
 <article class="c-card c-filter__item" data-tag="client  training  consultancy">
-  <h2><img src="/img/content/testimonials/box-uk.png" width="101" height="72" alt="Box UK" /></h2>
+  <h2><img src="{{ site.cloudinary }}/img/content/testimonials/box-uk.png" width="101" height="72" alt="Box UK" /></h2>
 
   <blockquote class="pull-quote" id="testimonial:tom-houdmont">
     <p>I can’t thank you enough — it’s been brilliant and we’ve learnt a lot (to
@@ -132,6 +132,8 @@ If you want to join them, [get in touch](/contact/).
   <b class="pull-quote__source"></b>
   </blockquote>
   <p>— <a href="https://www.linkedin.com/in/hayley-macleod-a55750188/">Hayley Macleod</a>, Chief Operations and People Officer, Box UK</p>
+
+  <p><a href="/case-studies/box-uk/" class="btn">Read the Box UK case study…</a></p>
 
 </article>
 
@@ -188,6 +190,9 @@ If you want to join them, [get in touch](/contact/).
     <p>Working with Harry made us confident that what we are building will last and be a pleasure for us to work with, and for the next person joining the project. So far, we are still enforcing the rules and methods, we learned from Harry and we are loving it!</p>
   </blockquote>
   <p>— <a href="https://twitter.com/thealette">Alette Holmberg-Nielsen</a>, Better Collective</p>
+
+  <p><a href="/case-studies/better-collective/" class="btn">Read the Better Collective case study…</a></p>
+
 </article>
 
 <article class="c-card  c-filter__item" data-tag="peer  css" id="testimonial:josh-nesbitt">
