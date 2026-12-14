@@ -1,5 +1,5 @@
 ---
-last_modified_at: 2025-10-22T19:34:05+00:00
+last_modified_at: 2026-12-14T16:48:06+00:00
 layout: page
 title: Web Performance Testimonials
 page-class: page--case-studies  page--testimonials
@@ -40,7 +40,7 @@ If you want to join them, [get in touch](/contact/).
     <a href="#tag:consultancy" class="c-filter__link">Consultancy</a>
     <a href="#tag:css" class="c-filter__link">CSS</a>
     <a href="#tag:peer" class="c-filter__link">Peer</a>
-    <a href="#tag:performance" class="c-filter__link">Performance</a>
+    <a href="#tag:performance" class="c-filter__link">Web Performance</a>
     <a href="#tag:training" class="c-filter__link">Training</a>
   </nav>
 
@@ -112,6 +112,27 @@ If you want to join them, [get in touch](/contact/).
     <p>But most importantly over the last nearly-ten years, Harry became a close friend of mine and I am always happy and looking forward to seeing him!</p>
   </blockquote>
   <p>— <a href="https://twitter.com/marcthiele">Marc Thiele</a>, beyond tellerrand Events</p>
+</article>
+
+<article class="c-card c-filter__item" data-tag="client  training  consultancy">
+  <h2><img src="/img/content/testimonials/box-uk.png" width="101" height="72" alt="Box UK" /></h2>
+
+  <blockquote class="pull-quote" id="testimonial:tom-houdmont">
+    <p>I can’t thank you enough — it’s been brilliant and we’ve learnt a lot (to
+    say the least)!</p>
+    <p>You never quite realise how little you know about a subject until you meet
+    a real expert, so we’re really grateful for your time.</p>
+  </blockquote>
+  <p>— <a href="https://www.linkedin.com/in/houdmont/">Tom Houdmont</a>, Chief Technology Officer, Box UK</p>
+
+  <blockquote class="pull-quote" id="testimonial:hayley-macleod">
+    <p>The team thoroughly enjoyed the workshops and gave excellent feedback so
+    thank you! It’s been great from a developmental perspective for the team and
+    we also feel it will add value to our business going forward.</p>
+  <b class="pull-quote__source"></b>
+  </blockquote>
+  <p>— <a href="https://www.linkedin.com/in/hayley-macleod-a55750188/">Hayley Macleod</a>, Chief Operations and People Officer, Box UK</p>
+
 </article>
 
 <article class="c-card c-filter__item" data-tag="performance  attendee  training" id="testimonial:zach-miller">
@@ -341,6 +362,38 @@ follow along, it was well prepared, and made the deep-dive feel really easy.</p>
         "name": "Marc Thiele"
       },
       "reviewBody": "I could start and say how great it is to work with Harry on projects, but I assume many other people before me did this already. Therefore I’d like to mention the many reasons why it is great to have Harry Roberts be a part of your events. Harry is a reliable and well prepared speaker who finds the right balance between giving a technical talk and still entertaining the audience. He’s never let me down and always come in on time. Next to the things I mentioned and which are obvious, it is important for an event organiser like me to have speakers at your events that engage with the audience and do not hide backstage, for example. For the delegates, one of the best things at such events is when speakers are accessible, and when they can ask questions and exchange after a talk is done. This is what Harry also is excellent at and never disappoints. But most importantly over the last nearly-ten years, Harry became a close friend of mine and I am always happy and looking forward to seeing him!",
+      "publisher": {
+        "@type": "Organization",
+        "name": "CSS Wizardry Ltd"
+      }
+    },
+    {
+      "@type": "Review",
+      "itemReviewed": {
+        "@type": "Organization",
+        "name": "CSS Wizardry Ltd"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Tom Houdmont"
+      },
+      "reviewBody": "I can’t thank you enough — it’s been brilliant and we’ve learnt a lot (to say the least)! You never quite realise how little you know about a subject until you meet a real expert, so we’re really grateful for your time.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "CSS Wizardry Ltd"
+      }
+    },
+    {
+      "@type": "Review",
+      "itemReviewed": {
+        "@type": "Organization",
+        "name": "CSS Wizardry Ltd"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Hayley Macleod"
+      },
+      "reviewBody": "The team thoroughly enjoyed the workshops and gave excellent feedback so thank you! It’s been great from a developmental perspective for the team and we also feel it will add value to our business going forward.",
       "publisher": {
         "@type": "Organization",
         "name": "CSS Wizardry Ltd"
