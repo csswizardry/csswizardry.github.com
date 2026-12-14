@@ -125,6 +125,7 @@ archive is on the blog.
 - [Cloudinary](https://csswizardry.com/case-studies/cloudinary/): Caching investigation. While working on a client’s Core Web Vitals, Harry found problems in Cloudinary’s caching headers and worked through fixes with its engineers. Cloudinary did not commission the work.
 - [NHS](https://csswizardry.com/case-studies/nhs-nhsx-elearning-platform/): Implementation. 21 development days working remotely with the NHSx team to build a fast UI architecture and toolkit and ship it in the eLearning product.
 - [Ocado](https://csswizardry.com/case-studies/ocado-workshop/): Training. A two-day workshop on CSS and front-end performance for Ocado Technology’s engineers.
+- [Box UK](https://csswizardry.com/case-studies/box-uk/): Training and consultancy. In October 2020, Harry taught Box UK’s engineers how to investigate performance issues and report findings to their own clients.
 
 ## About Harry
 

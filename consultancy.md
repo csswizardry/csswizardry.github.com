@@ -107,6 +107,8 @@ engagement will combine some or all of the following:
   team able to tackle these issues without me. Together, we’ll build a
   performance culture that considers site-speed from the start of every
   project. We’ll make it easy to do the right thing.
+  At [Box UK](/case-studies/box-uk/), I taught the engineers how to carry out
+  performance audits for clients of their own.
 
 I pride myself on working with organisations, not merely for them. I care about
 this so much that [I wrote a book about

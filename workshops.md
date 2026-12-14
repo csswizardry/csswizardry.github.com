@@ -60,6 +60,10 @@ opened the language switcher in the mobile menu. Applying CSS containment to
 the drawer [cut the browser’s layout work from 11.21ms to
 1.89ms](/2026/04/what-is-css-containment-and-how-can-i-use-it/#opentables-mobile-drawer).
 
+At [**Box UK**](/case-studies/box-uk/), I trained the engineers who’d be teaching
+the rest of the team how to audit their clients’ websites. I even sent them
+one of my own executive summaries.
+
 <a href="/contact/" class="btn  btn--full">Organise a Workshop</a>
 
 ## Core Web Vitals on iOS

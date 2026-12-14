@@ -22,6 +22,8 @@ right into the browser.
   <b class="source pull-quote__source">Tom Houdmont, Solution Architect, Box UK</b>
 </blockquote>
 
+[Read about the week I spent with Tom and the team at Box UK](/case-studies/box-uk/).
+
 <cite>Web Performance Back to Front</cite> is designed to take a look at all
 aspects of the site-speed spectrum. Starting with a look at everything that is
 happening on the server and CDN, everything across the network, all that takes
