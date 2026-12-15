@@ -1,5 +1,5 @@
 ---
-last_modified_at: 2026-12-14T16:48:06+00:00
+last_modified_at: 2026-12-15T18:39:32+00:00
 layout: page
 title: Web Performance Testimonials
 page-class: page--case-studies  page--testimonials
@@ -43,6 +43,16 @@ If you want to join them, [get in touch](/contact/).
     <a href="#tag:performance" class="c-filter__link">Web Performance</a>
     <a href="#tag:training" class="c-filter__link">Training</a>
   </nav>
+
+<article class="c-card c-filter__item" data-tag="client  performance  consultancy" id="testimonial:iris-wezenberg">
+  <h2><img src="/img/content/testimonials/anwb.png" width="91" height="48" alt="ANWB" /></h2>
+  <blockquote class="pull-quote">
+    <p>I’ve worked closely with Harry on web performance at ANWB since 2024. While I’ve been delivering web performance programmes throughout the organisation, Harry has been instrumental as a technical expert and trusted adviser. His work has spanned everything from hands-on workshops and internal talks to code reviews, paired work, monitoring, and business analysis.</p>
+    <p>With Harry’s help, ANWB has gone from being an organisation aware of web performance to one that lives and breathes it: our understanding of web performance now informs our business strategy and is a key part of our product development process. We now know why and how much to care about site speed.</p>
+    <p>Harry has the ability not only to make an organisation understand web performance, but to get people actively excited about it.</p>
+  </blockquote>
+  <p>— <a href="https://www.linkedin.com/in/iris-wezenberg-4774b534/">Iris Wezenberg</a>, Web Performance Project Lead, ANWB</p>
+</article>
 
 <article class="c-card c-filter__item" data-tag="client  performance  consultancy" id="testimonial:jamie-warburton">
   <h2><img src="{{ site.cloudinary }}/img/content/testimonials/hex.png" width="123" height="48" alt="Hex" /></h2>
@@ -244,6 +254,27 @@ follow along, it was well prepared, and made the deep-dive feel really easy.</p>
 {
   "@context": "https://schema.org",
   "@graph": [
+    {
+      "@type": "Review",
+      "itemReviewed": {
+        "@type": "Organization",
+        "name": "CSS Wizardry Ltd"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Iris Wezenberg",
+        "jobTitle": "Web Performance Project Lead",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "ANWB"
+        }
+      },
+      "reviewBody": "I’ve worked closely with Harry on web performance at ANWB since 2024. While I’ve been delivering web performance programmes throughout the organisation, Harry has been instrumental as a technical expert and trusted adviser. His work has spanned everything from hands-on workshops and internal talks to code reviews, paired work, monitoring, and business analysis. With Harry’s help, ANWB has gone from being an organisation aware of web performance to one that lives and breathes it: our understanding of web performance now informs our business strategy and is a key part of our product development process. We now know why and how much to care about site speed. Harry has the ability not only to make an organisation understand web performance, but to get people actively excited about it.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "CSS Wizardry Ltd"
+      }
+    },
     {
       "@type": "Review",
       "itemReviewed": {
