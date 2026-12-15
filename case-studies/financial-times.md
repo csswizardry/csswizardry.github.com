@@ -35,6 +35,8 @@ excited, and rightfully so:
      Betts</a>, Director, FT Labs</b>
 </blockquote>
 
+<a href="/workshops/" class="btn">Arrange a workshop</a>
+
 We initially weren’t sure what the extent of our working together might be, so I
 recommended we start with some on-site consultancy work to help the team get a
 handle on some of the problems they faced, and how we might be able to solve

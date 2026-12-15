@@ -32,6 +32,8 @@ because of this that I guest lecture at certain universities, and have a bit of
 a soft spot for non-traditional education resources: The Raspberry Pi Foundation
 felt like a great cause for me to get behind.
 
+<a href="/workshops/" class="btn">Arrange a workshop</a>
+
 Our working engagement was to be a single day workshop, on-site at Raspberry
 Pi’s Cambridge offices. The ‘work’ started the night before, when four of us met
 up for dinner and a few drinks. We hung out, got to know each other a little

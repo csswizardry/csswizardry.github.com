@@ -35,6 +35,8 @@ automagically optimising and formatting images on demand without having to
 reprocess your entire digital asset library — this is almost always a performance
 win. However, issues in their caching headers were causing unexpected results…
 
+<a href="/consultancy/" class="btn">Discuss performance consultancy</a>
+
 ## Reporting the Issue
 
 Being a _Media Developer Expert_, I have a good line in to Cloudinary, so

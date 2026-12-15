@@ -45,6 +45,8 @@ and that’s exactly what I did.
   </b>
 </blockquote>
 
+<a href="/workshops/" class="btn">Arrange a workshop</a>
+
 Looking back, the craziest thing for me is that these emails actually managed to
 understate just how passionate, excited, driven, committed, enthusiastic, open,
 and fun the team actually was. This led to what is probably the single most

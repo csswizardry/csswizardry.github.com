@@ -35,6 +35,8 @@ Technology](http://www.ocadotechnology.com/), a separate division within Ocado
 that tackles everything from automation, robotics, and AI, to big data, cloud,
 and IoT.
 
+<a href="/workshops/" class="btn">Arrange a workshop</a>
+
 ## Day One
 
 <blockquote class="pull-quote  pull-quote--context-alt"> <p>Everyone thoroughly

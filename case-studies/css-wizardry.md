@@ -18,6 +18,8 @@ I worked in a very intense sprint to get an MVP together, which provided me with
 a more solid foundation to present CSS Wizardry as a business, rather than as
 just a blog.
 
+<a href="/services/" class="btn">Explore my services</a>
+
 ## The project
 
 Since deciding to work for myself last year, I’d not managed to give CSS

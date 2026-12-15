@@ -27,6 +27,8 @@ been working on for three years at Sky, and with my own clients thereafter:
 * Maintaining a level of consistency across differently-branded products.
 * And all of the usual struggles that come with larger products.
 
+<a href="/workshops/" class="btn">Arrange a workshop</a>
+
 The single day on-site was broken into two halves: a morning session and an
 afternoon session.
 

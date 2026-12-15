@@ -35,6 +35,8 @@ simple: <q>improve the user experience</q>. The focus wasn’t on
 simply on improving the user experience. After all, improve UX, and all else
 follows. It’s a wise move!
 
+<a href="/performance-audits/" class="btn">Arrange a performance audit</a>
+
 We decided to benchmark against [Core Web
 Vitals](/workshops/core-web-vitals-on-ios/) as they’re arguably the most
 sensible place to start for a fledgling project. Their biggest sticking points

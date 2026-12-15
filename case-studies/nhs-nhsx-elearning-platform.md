@@ -31,6 +31,8 @@ built on Rails, HTML5, and Sass, and all run very agile (using GitHub and
   <figcaption><a href="/img/content/case-studies/nhs/01-full.png">View full size/quality (113KB).</a></figcaption>
 </figure>
 
+<a href="/services/" class="btn">Explore my services</a>
+
 ## Responsibilities and deliverables
 
 A few of my key responsibilities on this project included:

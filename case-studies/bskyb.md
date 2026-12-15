@@ -38,6 +38,8 @@ about building our UIs. This took the form of
   <figcaption>Screenshot of the Sky Bet homepage. <a href="/img/content/case-studies/bskyb/skybet.com-full.jpg">View full size/quality (672KB).</a></figcaption>
 </figure>
 
+<a href="/services/" class="btn">Explore my services</a>
+
 ## Aluminium
 
 After Sky Bet was launched, and my time was getting increasingly stretched
