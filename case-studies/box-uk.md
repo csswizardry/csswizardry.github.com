@@ -25,6 +25,8 @@ grips with what they’d mean for both Box UK and their clients.
 I was in the rather lovely position of teaching another consultancy how to do my
 job!
 
+<a href="/workshops/" class="btn">Arrange a workshop</a>
+
 ## A Week of Workshops
 
 Tom and I worked with one of Box UK’s principal developers, Pete Withers-Jones,
