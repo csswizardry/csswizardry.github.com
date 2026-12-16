@@ -1,4 +1,6 @@
 ---
+layout: page
+page-class: page--case-studies
 last_modified_at: 2026-12-07T17:21:49+00:00
 title: "BSkyB: Senior UI Developer"
 meta: "How I rebuilt Sky Bet’s front end, developed the Aluminium UI toolkit for Sky’s engineers, and tackled mobile performance as a Senior UI Developer at BSkyB."

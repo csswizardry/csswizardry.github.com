@@ -1,4 +1,6 @@
 ---
+layout: page
+page-class: page--case-studies
 last_modified_at: 2026-12-07T16:24:09+00:00
 title: "Ocado: Workshop"
 meta: "Two intensive days of CSS and front-end performance"

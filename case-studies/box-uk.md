@@ -1,4 +1,6 @@
 ---
+layout: page
+page-class: page--case-studies
 last_modified_at: 2026-12-14T15:49:59+00:00
 title: "Building Commercial Web Performance Capabilities at Box UK"
 meta: "How I trained Box UK’s engineers to carry out web performance audits for their own clients, from investigating bottlenecks to presenting their findings."

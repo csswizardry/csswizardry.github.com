@@ -1,4 +1,6 @@
 ---
+layout: page
+page-class: page--case-studies
 last_modified_at: 2026-12-07T17:21:49+00:00
 title: "Raspberry Pi and Code Club: Workshop"
 meta: "How Raspberry Pi and Code Club planned a shared UI toolkit in a one-day CSS workshop, from structuring styles with ITCSS to distributing them as npm packages."

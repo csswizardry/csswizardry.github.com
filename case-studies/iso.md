@@ -1,4 +1,6 @@
 ---
+layout: page
+page-class: page--case-studies
 last_modified_at: 2026-11-30T18:50:53+00:00
 title: "Setting a New Standard for ISO.org"
 meta: "How I helped ISO.org achieve all-green Core Web Vitals for the first time ever. LCP down 29%; CLS down 94%."
