@@ -64,6 +64,25 @@ Or book a free call:
 
 <noscript><a href="https://calendly.com/csswizardry/30min" class="btn  btn--full">Book a Free Call</a></noscript>
 
+<style>
+  .calendly-inline-widget {
+    background: linear-gradient(
+      135deg,
+      #eaeaea 25%,
+      #fdfdfd 50%,
+      #eaeaea 75%
+    );
+    background-size: 400% 400%;
+    animation: shimmer 1.5s linear infinite;
+    border-radius: var(--border-radius, 4px);
+  }
+
+  @keyframes shimmer {
+    from { background-position: 100% 100%; }
+    to   { background-position: 0% 0%; }
+  }
+</style>
+
 <div class="calendly-inline-widget" data-url="https://calendly.com/csswizardry/30min?background_color=f9f9f9&text_color=333333&primary_color=f43059" style="min-width:320px;height:700px;margin-bottom:1.5rem;"></div>
 <script src="https://assets.calendly.com/assets/external/widget.js" async fetchpriority="high"></script>
 
