@@ -1,8 +1,9 @@
 ---
 layout: post
 title: "Optimising for High Latency Environments"
+seo_title: "How to Speed Up Websites on High-Latency Networks"
 date: 2024-09-16 11:01:48
-last_modified_at: 2026-12-09
+last_modified_at: 2026-12-16T18:19:32+00:00
 categories:
   - Web Performance
 tags:

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Time to First Byte: What It Is and How to Improve It"
+seo_title: "What Is TTFB and How Can You Improve It?"
 date: 2019-08-08 02:06:56
 categories:
   - Web Performance
@@ -20,6 +21,7 @@ faq:
   - question: "How can I improve TTFB?"
     answer: "Common improvements include reducing server work, caching more effectively, cutting redirects, using a CDN, and bringing content physically closer to users."
 main: "/wp-content/uploads/2019/08/ttfb-main.png"
+last_modified_at: 2026-12-16T18:19:32+00:00
 ---
 
 <p class="c-highlight">Got gaps in your TTFB reports? That might be <a

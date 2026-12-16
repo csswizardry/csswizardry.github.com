@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "The Three Cs: 🤝 Concatenate, 🗜️ Compress, 🗳️ Cache"
+seo_title: "Should You Still Bundle JavaScript and CSS?"
 date: 2023-10-17 00:00:00
 categories:
   - Web Performance
@@ -23,6 +24,7 @@ faq:
   - question: "Can we drop our build tools yet?"
     answer: "Sometimes, but not universally. The right answer depends on what your tooling is doing for concatenation, compression, caching, and overall delivery strategy."
 main: "/wp-content/uploads/2023/10/3c-main.png"
+last_modified_at: 2026-12-16T18:19:32+00:00
 ---
 
 I began writing this article in early July 2023 but began to feel a little

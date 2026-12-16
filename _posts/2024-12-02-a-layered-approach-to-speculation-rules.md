@@ -1,8 +1,9 @@
 ---
 layout: post
 title: "A Layered Approach to Speculation Rules"
+seo_title: "Prefetch and Prerender with Speculation Rules"
 date: 2024-12-02 00:01:56
-last_modified_at: 2025-06-05
+last_modified_at: 2026-12-16T18:19:32+00:00
 categories:
   - Web Performance
 tags:

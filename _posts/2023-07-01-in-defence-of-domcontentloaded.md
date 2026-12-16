@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "In Defence of DOM­Content­Loaded"
+seo_title: "What Does DOMContentLoaded Actually Measure?"
 date: 2023-07-01 00:01:19
 categories:
   - Web Performance
@@ -17,6 +18,7 @@ faq:
   - question: "Is DOMContentLoaded useful?"
     answer: "From a user experience perspective, DOMContentLoaded isn’t a great metric to benchmark yourself on. However, from a diagnostic point of view, it can be helpful in determining when your JavaScript has finished executing."
 main: "/wp-content/uploads/2023/07/domcontentloaded-main.png"
+last_modified_at: 2026-12-16T18:19:32+00:00
 ---
 
 Honestly, I started writing this article for no real reason, and somewhat

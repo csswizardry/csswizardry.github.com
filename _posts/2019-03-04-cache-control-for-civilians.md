@@ -1,8 +1,9 @@
 ---
 layout: post
 title: "Cache-Control for Civilians"
+seo_title: "Cache-Control Directives Explained with Examples"
 date: 2019-03-04 01:21:39
-last_modified_at: 2025-06-05
+last_modified_at: 2026-12-16T18:19:32+00:00
 categories:
   - Web Performance
 tags:

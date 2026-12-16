@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Optimising Largest Contentful Paint"
+seo_title: "Optimising Largest Contentful Paint (LCP)"
 date: 2022-03-28 23:02:11
 categories:
   - Web Performance
@@ -23,6 +24,7 @@ faq:
   - question: "Are image-based LCPs always best?"
     answer: "Not necessarily. In many cases a text-based candidate is easier to prioritise and can produce a faster, more reliable LCP than a heavy image."
 main: "/wp-content/uploads/2022/03/lcp-main.png"
+last_modified_at: 2026-12-16T18:19:32+00:00
 ---
 
 <!--

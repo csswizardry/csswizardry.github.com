@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Front-End’s Missing Metric: The TBT Window"
+seo_title: "How the TBT Window Affects Total Blocking Time"
 date: 2026-06-01 11:30:00
 categories:
   - Web Performance
@@ -21,6 +22,7 @@ faq:
   - question: "Why should synthetic tools show the TBT Window?"
     answer: "Plotting TBT Window alongside TBT helps developers tell the difference between more blocking work and a larger measurement window."
 main: "/wp-content/uploads/2026/06/tbt-window-main.png"
+last_modified_at: 2026-12-16T18:19:32+00:00
 ---
 
 <p class="c-highlight">In a similar vein to TBT Window, <a

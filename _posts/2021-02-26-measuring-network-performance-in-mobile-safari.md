@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Measuring Web Performance in Mobile Safari"
+seo_title: "How to Test Web Performance on an iPhone"
 date: 2021-02-26 01:41:12
 categories:
   - Web Performance
@@ -21,6 +22,7 @@ faq:
   - question: "Why is testing on iOS important?"
     answer: "Because iOS Safari behaves differently enough that issues with rendering, networking, or performance can go unnoticed if you only test in desktop browsers or Chrome."
 main: "/wp-content/uploads/2021/02/mobile-safari-main.png"
+last_modified_at: 2026-12-16T18:19:32+00:00
 ---
 
 <p class="c-highlight"><strong>N.B.</strong> This article is no longer accurate,

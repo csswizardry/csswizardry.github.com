@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "CSS and Network Performance"
+seo_title: "How CSS Affects Page Load Performance"
 date: 2018-11-09 19:57:12
 categories:
   - Web Performance
@@ -21,6 +22,7 @@ faq:
   - question: "Where should I place my stylesheet links?"
     answer: "That depends on the constraints, but in general you want to avoid accidentally blocking more important work and you should place stylesheets deliberately rather than by habit."
 main: "/wp-content/uploads/2018/11/css-performance-main.png"
+last_modified_at: 2026-12-16T18:19:32+00:00
 ---
 
 Despite having been called <cite>CSS Wizardry</cite> for over a decade now,
