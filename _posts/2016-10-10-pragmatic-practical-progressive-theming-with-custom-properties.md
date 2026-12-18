@@ -3,6 +3,7 @@ layout: post
 title: "Pragmatic, Practical, and Progressive Theming with Custom Properties"
 seo_title: "Theming Interfaces with CSS Custom Properties"
 date: 2016-10-10 19:25:19
+last_modified_at: 2026-12-18T13:12:45+00:00
 categories:
   - Web Development
 tags:
@@ -184,11 +185,14 @@ The primary use case for being able to redefine custom property values in the
 browser is to help us with Twitter-style user customisation: that is to say,
 allowing users to choose their own colour values through some kind of UI.
 
-The most practical and pragmatic way to do this is to just drop their chosen hex
-value into a `style` block in the HTML, as we’ve done above. Of course, we could
-be nice and neat and generate a new stylesheet, save their chosen value to that,
-and keep all of our style information out of the markup, but that has a number
-of downsides:
+The most practical and pragmatic way to do this is to put their chosen colour
+into a `style` block in the HTML, as we’ve done above. Validate it on the server
+first. For this example, accept only a six-digit hex colour such as `#C0FFEE`.
+If validation fails, omit the custom property so the default colour applies.
+
+Of course, we could be nice and neat and generate a new stylesheet, save their
+chosen value to that, and keep all of our style information out of the markup,
+but that has a number of downsides:
 
 * We’d need to implement a way of taking user input, writing it into a CSS file,
   saving that file to disk, linking it up in the `head`.
@@ -196,14 +200,12 @@ of downsides:
   their mind.
 * We’d be incurring a brand new HTTP request for critical CSS.
 
-It is far more practical to simply drop that user input into a `style` block in
-the `head` of the HTML document: no writing CSS files, no extra requests.
+Putting the validated colour into a `style` block in the `head` of the document
+avoids writing CSS files and making extra requests.
 
 ### Fallbacks
 
-The `var()` function can be passed an optional fallback value that gets used in
-the event that the custom property it is calling has not been defined. That
-looks a little like this:
+The second argument to `var()` supplies an optional fallback. Here, it’s `red`.
 
 ```
 a {
@@ -215,17 +217,18 @@ Because we haven’t defined `--user-color` anywhere, this link will now render
 red: it’s dropped back to the fallback value we provided. See [a small demo of
 that in action](https://jsfiddle.net/csswizardry/0gssxvew/).
 
-In the interests of resilience, it can be a good idea to declare fallback values
-for any custom properties that may either not exist, or whose values might be
-invalid at runtime.
+If we set `--user-color: 20px`, the browser substitutes `20px`. That makes the
+`color` declaration [invalid at computed-value
+time](https://www.w3.org/TR/css-variables-1/#invalid-variables), so the link
+inherits its parent’s colour. If the parent’s colour is green, the link is green.
 
 ## `@supports`
 
-As a second layer of safety around our progressive additions, we can add a fork
-in our codebase by using `@supports`. A vastly under-utilised CSS feature,
-`@supports` has been around since Firefox 22 and Chrome 28, and is (at the time
-of writing) available in [over 80% of browsers
-worldwide](http://caniuse.com/#feat=css-featurequeries).
+When I wrote this in 2016, feature queries were available in over 80% of
+browsers in use. Both [`@supports`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@supports)
+and [custom properties](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/var)
+are widely supported now. The original example uses `@supports` to apply the
+custom theme in browsers that understand custom properties.
 
 `@supports` — also known as <i>feature queries</i> — is an at-rule that encloses a
 series of rulesets that the browser will only attempt to apply if it knows it
@@ -274,15 +277,14 @@ handling, let’s be a bit more formal.
 What we have now is:
 
 1. Our own CSS which defines global variables for theming values.
-2. Those same variables are implemented with fallbacks in case they weren’t
-   defined properly, or become invalid.
+2. We supply fallback values for when a theme leaves a custom property unset.
 3. This is only executed if we know our browser supports custom properties.
 4. If our browser doesn’t support custom properties, we fall back to our default
    theme.
 5. Users can pass their own values into our static stylesheet by redefining
    their own custom properties via a GUI.
-6. We drop those newly defined custom properties into the HTML so that they can
-   be picked up at runtime and thus reskin the UI.
+6. We validate the chosen colours on the server and write them into the HTML
+   as custom properties so the browser can apply the theme.
 
 ### Tidying It Up
 
