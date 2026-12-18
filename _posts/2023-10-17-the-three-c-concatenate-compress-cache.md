@@ -20,11 +20,11 @@ faq:
   - question: "Is compression still important on the modern web?"
     answer: "Absolutely. Compression remains one of the highest-return ways to reduce payload size and improve delivery speed."
   - question: "Why is caching one of the three Cs?"
-    answer: "Because the fastest request is often the one you do not need to make again. Good caching eliminates repeat transfers and avoids unnecessary latency."
+    answer: "Because the fastest request is often the one you do not need to make again. Fingerprinted URLs let caches reuse fresh assets, and changed assets get new URLs."
   - question: "Can we drop our build tools yet?"
     answer: "Sometimes, but not universally. The right answer depends on what your tooling is doing for concatenation, compression, caching, and overall delivery strategy."
 main: "/wp-content/uploads/2023/10/3c-main.png"
-last_modified_at: 2026-12-16T18:19:32+00:00
+last_modified_at: 2026-12-18T12:54:51+00:00
 ---
 
 I began writing this article in early July 2023 but began to feel a little
@@ -261,26 +261,19 @@ static assets we’re discussing today, we don’t need to know much other than:
 cache everything as aggressively as possible.
 
 Each of your bundles **requires** a unique fingerprint, e.g. `main.af8a22.css`.
-Once you’ve done this, caching is a simple case of storing the file forever,
-immutably:
+Once you’ve done this, you can give the response a long freshness lifetime.
 
 ```http
-Cache-Control: max-age=2147483648, immutable
+Cache-Control: max-age=31536000, immutable
 ```
 
-* **`max-age=2147483648`:** [This
-  directive](/2019/03/cache-control-for-civilians/#max-age) instructs all caches
-  to store the response for the maximum possible time. <small>We’re all used to
-  seeing `max-age=31536000`, which is one year. This is perfectly reasonable and
-  practical for almost any static content, but if the file really is immutable,
-  we might as well shoot for forever. In the 32-bit world, forever is
-  [2,147,483,648](/2023/10/what-is-the-maximum-max-age/) seconds, or 68
-  years.</small>
-* **`immutable`:** [This
-  directive](/2019/03/cache-control-for-civilians/#immutable) instructs caches
-  that the file’s content will _never_ change, and therefore to never bother
-  revalidating the file once its `max-age` is met. You can _only_ add this
-  directive to responses that are fingerprinted (e.g. `main.af8a22.css`)
+* [`max-age=31536000`](/2019/03/cache-control-for-civilians/#max-age) gives the
+  response a freshness lifetime of one year.
+* [`immutable`](/2019/03/cache-control-for-civilians/#immutable) tells caches
+  the resource won’t change during that freshness lifetime.
+
+I’ve written separately about [how high `max-age` can
+go](/2023/10/what-is-the-maximum-max-age/).
 
 All static assets — provided they _are_ fingerprinted — can safely carry such an
 aggressive `Cache-Control` header as they’re very easy to cache bust. Which
@@ -305,10 +298,9 @@ again for the sake of changing one hex code:
 ```
 
 This is the risk with monolithic bundles: discrete updates can carry a lot of
-redundancy. This is further exacerbated if you release very frequently: while
-caching for 68 years and releasing 10+ times a day is perfectly safe, it’s a lot
-of churn, and we don’t want to retransmit the same unchanged bytes over and over
-again.
+redundancy. This is further exacerbated if you release very frequently. Even
+with a year-long freshness lifetime, every release that changes the bundle’s URL
+means sending those unchanged bytes again.
 
 Therefore, the most effective bundling strategy would err on the side of
 as few bundles as possible to make the most of compression and scheduling, but
@@ -397,8 +389,7 @@ If you have everything in place, then:
 * Bundle infrequently-changing aspects of your app into fewer, larger bundles.
 * As you encounter components that appear less globally, or change more
   frequently, begin splitting out into smaller files.
-* Fingerprint all of them and [cache them
-  forever](/2023/10/what-is-the-maximum-max-age/).
+* Fingerprint all of them and give each response a long freshness lifetime.
 * Overall, err on the side of fewer bundles.
 
 For example:
@@ -429,9 +420,9 @@ For example:
 
 ## The Future Is Brighter
 
-The reason we’re erring on the side of fewer, larger bundles is that
-currently-available compression algorithms work by compressing a file against
-itself. The larger a file is, the more historical data there is to compress
+The reason we’re erring on the side of fewer, larger bundles is that ordinary
+HTTP compression works on each response separately. The larger a file is, the
+more historical data there is to compress
 subsequent chunks of the file against, and as compression favours repetition,
 the chance of recurring phrases increases the larger the file gets. It’s kind of
 self-fulfilling.
@@ -521,36 +512,30 @@ worse with many smaller bundles.
 
 There was an attempt at compressing files against predefined, external
 dictionaries so that even small files would have a much larger dataset available
-to be compressed against. _Shared Dictionary Compression for HTTP_ (SDHC) was
+to be compressed against. _Shared Dictionary Compression for HTTP_ (SDCH) was
 pioneered by Google, and it worked by:
 
 > …using pre-negotiated dictionaries to ‘warm up’ its internal state prior to
 > encoding or decoding. These may either be already stored locally, or uploaded
 > from a source and then cached.  
-> — [SDHC](https://en.wikipedia.org/wiki/SDCH)
+> — [SDCH](https://en.wikipedia.org/wiki/SDCH)
 
-Unfortunately, SDHC was [removed in Chrome 59 in
+Unfortunately, SDCH was [removed in Chrome 59 in
 2017](https://chromestatus.com/feature/5763176272494592). Had it worked out,
 we’d have been able to forgo bundling years ago.
 
 ### Compression Dictionaries
 
 Friends [Patrick Meenan](https://twitter.com/patmeenan) and [Yoav
-Weiss](https://twitter.com/yoavweiss) have restarted work on implementing
-an SDCH-like external dictionary mechanism, but with far more robust
-implementation to avoid the issues encountered with previous attempts.
+Weiss](https://twitter.com/yoavweiss) brought back the idea with [Compression
+Dictionary Transport](https://www.rfc-editor.org/rfc/rfc9842.html), published as
+RFC 9842 in 2025.
 
-While work is very much in its infancy, it is incredibly exciting. You can read
-[the explainer](https://github.com/WICG/compression-dictionary-transport), or
-[the
-Internet-Draft](https://datatracker.ietf.org/doc/draft-ietf-httpbis-compression-dictionary/00/)
-already. We can [expect Origin Trials
-as we speak](https://chromestatus.com/feature/5124977788977152).
-
-The [early
-outcomes](https://github.com/WICG/compression-dictionary-transport/blob/main/examples.md)
-of this work show great promise, so this _is_ something to look forward to, but
-widespread and ubiquitous support a way off yet…
+A browser that has an earlier version of a bundle cached as a dictionary can
+advertise it when requesting the next version. The server can then use that
+version to send a smaller Brotli- or Zstandard-compressed response. Browser
+support varies, so keep ordinary compression available. See the [MDN guide to
+Compression Dictionary Transport](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Compression_dictionary_transport).
 
 ## tl;dr
 
@@ -563,7 +548,7 @@ However, one huge bundle would limit our ability to employ an effective caching
 strategy, so begin to conservatively split out into bundles that are governed
 largely by how often they’re likely to change. Avoid resending unchanged bytes.
 
-Future platform features will pave the way for simplified build steps, but even
+Compression dictionaries can reduce how much we send between releases. Even
 the best compression in the world won’t sidestep the way HTTP’s scheduling
 mechanisms work.
 
