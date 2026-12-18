@@ -3,7 +3,7 @@ layout: post
 title: "What Is the Maximum max-age?"
 seo_title: "What Is the Maximum Cache-Control max-age?"
 date: 2023-10-16 14:18:39
-last_modified_at: 2025-06-04
+last_modified_at: 2026-12-18T13:03:08+00:00
 categories:
   - Web Performance
 tags:
@@ -13,9 +13,9 @@ meta: "Why do sites set Cache-Control max-age to one year? Compare that conventi
 reading-time: 4
 faq:
   - question: "What is the maximum value for cache-control’s max-age?"
-    answer: "Most teams stick to one year, but RFC9111 states caches MUST honour any value up to 2,147,483,648 seconds — 68 years — the largest signed 32-bit integer."
+    answer: "HTTP sets no universal maximum for max-age. A year (31536000 seconds) is a common choice. If a cache can’t represent a value or its calculation overflows, RFC 9111 requires it to use 2147483648 or the largest positive integer it can conveniently represent."
   - question: "Should I swap my 31536000s for 2147483648s?"
-    answer: "Maybe, but only for truly immutable, fingerprinted assets. HTML and API responses should keep short or revalidated lifetimes to avoid serving stale data."
+    answer: "I’d stick with 31536000 for fingerprinted assets. A year is already a long freshness lifetime, and caches can evict a stored response sooner."
 main: "/wp-content/uploads/2023/10/max-max-age-main.png"
 ---
 
@@ -29,8 +29,8 @@ header like this:
 Cache-Control: max-age=31536000
 ```
 
-This instructs any cache that it may store and reuse a response for one year (60
-seconds × 60 minutes × 24 hours × 365 days = **31,536,000 seconds**). But why
+This gives the response a one-year freshness lifetime (60 seconds × 60 minutes
+× 24 hours × 365 days = **31,536,000 seconds**). But why
 one year? Why not 10 years? Why not `max-age=forever`? Why not `max-age=∞`?!
 
 I wondered the same. Let’s find out together.
@@ -38,7 +38,10 @@ I wondered the same. Let’s find out together.
 <div data-nosnippet>
   <details>
     <summary>Like spoilers? See the answer.</summary>
-    <p>It’s <code>2147483648</code> seconds, or 68 years. To find out why, read on!</p>
+    <p>HTTP sets no universal maximum for <code>max-age</code>. A year
+    (<code>31536000</code> seconds) is a common choice. RFC 9111 gives
+    <code>2147483648</code> seconds (about 68 years) as one way for caches to
+    handle overflow.</p>
   </details>
 </div>
 
@@ -46,13 +49,11 @@ I wondered the same. Let’s find out together.
 
 ## `max-age`
 
-`max-age` is a `Cache-Control` directive that instructs a cache that it may
-store and reuse a response for <var>n</var> seconds from the point at which it
-entered the cache in question. Once that time has elapsed, the cache should
-either revalidate the file with the origin server, or do whatever any
-[additional directives may have instructed it to
-do](/2019/03/cache-control-for-civilians/). But why might we want to have
-a `max-age` that equates to forever?
+`max-age` is a [`Cache-Control`
+directive](/2019/03/cache-control-for-civilians/) that sets how long a response
+is fresh. If a response with `max-age=3600` arrives from a CDN already five
+minutes old, it has 55 minutes of freshness left. A cache can also evict the
+response sooner if it so decides.
 
 ## `immutable`
 
@@ -63,12 +64,9 @@ confident that it never _really_ changes. After all, a year is a very long time
 in internet timescales. If we have this degree of confidence that a file won’t
 change, we can cache the file <i>immutably</i>.
 
-`immutable` is a [relatively
-new](https://mailarchive.ietf.org/arch/msg/httpbisa/6gS9zGCh4tIB3hKa67wsoHdb4gY/)
-directive that effectively [makes a contract with the
-browser](/2019/03/cache-control-for-civilians/#immutable) in which we as
-developers tell the browser: <q>this file will never, ever change, _ever_;
-please don’t bother coming back to the server to check for updates</q>.
+[`immutable`](/2019/03/cache-control-for-civilians/#immutable) tells caches the
+resource won’t change during the response’s freshness lifetime, so they can skip
+revalidation entirely while it’s fresh.
 
 Let’s say we have a simple source CSS file called `button.css`. Its content is
 as follows:
@@ -100,8 +98,8 @@ Notice how the content of the original file `button.7fda1016.css` hasn’t
 changed; `button.7fda1016.css` has ceased to exist entirely, and is replaced by
 a whole new file called `button.6bb70b2a.css`.
 
-Fingerprinted files never change — **they get replaced**. This means we can safely
-cache any fingerprinted file for, well, forever.
+Fingerprinted files never change — **they get replaced**. This means we can give
+fingerprinted files a long freshness lifetime.
 
 But how long is forever?!
 
@@ -117,16 +115,15 @@ seconds, which is a year. Why a year, though? A year isn’t forever. Was
 > date approximately one year from the time the response is sent. HTTP/1.1
 > servers SHOULD NOT send `Expires` dates more than one year in the future.
 
-Historically — _very_ historically — caching was bound to <q>approximately one year
-from the time the response is sent</q>. This restriction was introduced by the
-long defunct `Expires` header, and we’re talking about `max-age`, which is
-a `Cache-Control` directive. Does `Cache-Control` say anything different?
+That’s the historical precedent for a one-year freshness lifetime. The old
+rule applied to the [`Expires` header](https://www.rfc-editor.org/rfc/rfc9111.html#section-5.3),
+which uses an absolute date. What does `Cache-Control` say about `max-age`?
 
 ## `2147483648` Seconds
 
-It turns out there is a maximum value for `max-age`, and it’s defined in [RFC
-9111’s
-`delta-seconds`](https://datatracker.ietf.org/doc/html/rfc9111#section-1.2.2):
+HTTP sets no universal maximum for `max-age`. [RFC 9111’s `delta-seconds`
+rule](https://datatracker.ietf.org/doc/html/rfc9111#section-1.2.2) explains what
+happens if a cache can’t represent a value or its calculation overflows.
 
 > A recipient parsing a delta-seconds value and converting it to binary form
 > ought to use an arithmetic type of at least 31 bits of non-negative integer
@@ -137,22 +134,15 @@ It turns out there is a maximum value for `max-age`, and it’s defined in [RFC
 
 {% include cross-sell.html %}
 
-The spec says caches should accept a maximum `max-age` value of
-whatever-it’s-been-told, falling back to 2,147,483,648 seconds (which is 68
-years), or failing that, falling back to as-long-as-it-possibly-can. This
-wording means that, technically, there isn’t a maximum as long as the cache
-understands the value you passed it. Theoretically, you could set
-a `max-age=9999999999` (that’s 317 years!) or higher. If the cache can work with
-it, that’s how long it will store it. If it can’t handle 317 years, it should
-fall back to 2,147,483,648 seconds, and if it can’t handle _that_, whatever the
-biggest value it can handle.
+A cache that can represent `max-age=9999999999` (that’s 317 years!) can use that
+as the response’s freshness lifetime. If it overflows, the rule above applies.
 
 And why 2,147,483,648 seconds?
 
-In a 32-bit system, the largest possible integer that can be represented in
-binary form is `01111111111111111111111111111111`: a zero followed by 31 ones
-(the first zero is reserved for switching between positive and negative values,
-so `11111111111111111111111111111111` would be equal to −2,147,483,648).
+The largest signed 32-bit integer is `01111111111111111111111111111111`, or
+2,147,483,647 (2<sup>31</sup> − 1). With two’s complement, all ones represent
+−1. The RFC uses the next number above the signed 32-bit maximum, 2,147,483,648
+(about 68 years in seconds), as a historical stand-in for infinity.
 
 {% include promo.html %}
 
@@ -160,14 +150,9 @@ so `11111111111111111111111111111111` would be equal to −2,147,483,648).
 
 Honestly, no.
 
-It’s unlikely that a year would ever be insufficient, and it’s also unlikely
-that any cache would store a file for that long anyway: browsers periodically
-empty their cache as part of their general housekeeping, so even files that have
-been stored for a year might not actually make it that long.
-
-This post was mostly an exercise in curiosity. But, if you wanted to, you could
-go ahead and swap all of your `31536000`s for `2147483648`s. It works in [all
-major browsers](https://cache-tests.fyi/).
+This post was mostly an exercise in curiosity. For fingerprinted assets, I’d
+stick with `31536000`. A year is already a long freshness lifetime, and a cache
+can evict the file well before then.
 
 Need a second pair of eyes on your caching strategy? Arrange a [performance
 audit](/performance-audits/)!
