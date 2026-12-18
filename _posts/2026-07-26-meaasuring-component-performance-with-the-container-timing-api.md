@@ -3,6 +3,7 @@ layout: post
 title: "Measuring Component Performance with the Container Timing API"
 seo_title: "Component Paints and the Container Timing API"
 date: 2026-07-26 13:51:29
+last_modified_at: 2026-12-18T12:38:39+00:00
 categories:
   - Web Performance
 tags:
@@ -16,11 +17,11 @@ faq:
   - question: "How does Container Timing differ from Element Timing?"
     answer: "Element Timing measures the render of an individual annotated image or piece of text. Container Timing accumulates paint information across an annotated element and its descendants, emitting updated entries as new areas receive contentful paint."
   - question: "Does Container Timing report when a component is complete?"
-    answer: "No. A browser cannot know whether a component will receive more content later, so the API emits a series of paint updates and leaves the site to define which update is meaningful for its own product."
+    answer: "No. A browser cannot know whether a component will receive more content later, so the API reports qualifying paints during initial rendering. The site decides which update is meaningful for its product."
   - question: "Does Container Timing measure interactivity?"
     answer: "No. It measures contentful paint inside a container; it does not prove that event handlers are attached, data is current, or the component is ready to accept input."
   - question: "Which browsers support Container Timing?"
-    answer: "At the time of writing, Container Timing is experimental. Chrome is running an origin trial from versions 148 to 153, and the API can also be enabled locally with Chrome’s experimental web platform features flag."
+    answer: "Container Timing is experimental. Chrome’s origin trial ran from versions 148 to 153. You can test it in Chrome with Experimental Web Platform features enabled, or in Firefox 156 and later with the dom.enable_container_timing preference enabled."
 ---
 
 The browser is very good at telling us when _a page_ looked ready. [Largest
@@ -45,10 +46,9 @@ Enter the [Container Timing
 API](https://github.com/WICG/container-timing): an experimental performance API
 that allows us to annotate a whole region of the DOM and receive entries as new,
 contentful parts of it are painted. Developed by [Bloomberg and
-Igalia](https://developer.chrome.com/blog/container-timing-origin-trial/), it is
-currently available in a [Chrome origin
-trial](https://developer.chrome.com/origintrials/) and is one of the more
-interesting additions to the performance timeline in a while.
+Igalia](https://developer.chrome.com/blog/container-timing-origin-trial/), it
+ran as an origin trial in Chrome 148 to 153 and is one of the more interesting
+additions to the performance timeline in a while.
 
 And while the syntax is very simple, the implications are far more interesting.
 
@@ -200,14 +200,11 @@ This leads to a few behaviours worth understanding:
 
 The API is also concerned with what was painted _in the viewport_. Its
 rectangles are maintained in viewport coordinates and clipped to the visual
-viewport. A below-the-fold component may therefore begin producing useful
-entries when the user scrolls it into view, rather than when its DOM was first
-constructed off-screen.
-
-That is potentially very useful for lazy-rendered interfaces, but it also means
-we need to distinguish load timing from exposure timing in our analysis. If
-a container appears at 12 seconds because the user did not scroll to it until
-then, the API has not found a 12-second network regression.
+viewport. The [current design ends reporting on the first scroll or user
+input](https://developer.mozilla.org/en-US/docs/Web/API/PerformanceContainerTiming#reporting_stops_after_scrolling_or_user_input).
+Use Container Timing to measure how visible components fill in during initial
+rendering. If you need to know when a reader reaches a component farther down
+the page, measure its visibility separately, e.g. with Intersection Observer.
 
 There is another trial-era edge case hiding in that geometry. The [painted
 region is cumulative in viewport
@@ -222,28 +219,21 @@ Here is the most important thing to understand about Container Timing:
 
 A news feed could append another story. A stock widget could receive a delayed
 market status. A product card could add a promotion after a personalisation
-request. An application could render a validation message after an interaction.
-From the browser’s point of view, there is no reliable way to know whether
-a subtree has finished forever or is merely quiet for the moment.
+request. From the browser’s point of view, there is no reliable way to know
+whether a subtree has finished forever or is merely quiet for the moment.
 
 This is why the API [emits updated entries as new areas
 paint](https://developer.chrome.com/blog/container-timing-origin-trial/#how-the-container-timing-api-works)
-rather than inventing an authoritative `completeTime`. LCP likewise produces
-a sequence of candidates as the page renders, but has defined interaction and
-visibility cut-offs for deciding when that sequence ends.
+rather than inventing an authoritative `completeTime`. Even when reporting ends,
+the last entry tells us only when the last qualifying paint occurred.
 
 I recently made a similar case in [Front-End’s Missing Metric: The TBT
 Window](/2026/06/front-ends-missing-metric-the-tbt-window/): metrics are shaped
 as much by their bookends and boundaries as by what happens between them.
-Container Timing is particularly interesting because its definition gives us
-a beginning, but deliberately no equivalent end.
-
-The difference is that Container Timing does not currently impose one universal
-cut-off. The application needs to decide which interpretation fits:
+The application still needs to decide which interpretation fits:
 
 * the first entry, for _time to first component content_;
 * the final substantial area increase during initial load;
-* the final entry before the user first interacts with the component;
 * the latest entry within a product-defined loading window; or
 * the whole sequence, so that we can study how progressively the component
   filled in.
@@ -251,9 +241,8 @@ cut-off. The application needs to decide which interpretation fits:
 This sounds less convenient than a single metric because it is. It is also more
 honest.
 
-A useful first origin-trial implementation would retain the sequence, at least
-for a small sample of sessions, rather than immediately collapsing it into one
-number:
+A useful first experiment would retain the sequence for a small sample of
+sessions, rather than immediately collapsing it into one number:
 
 ```js
 const containerPaints = new Map();
@@ -281,6 +270,10 @@ if (typeof PerformanceContainerTiming !== 'undefined') {
 }
 ```
 
+This example groups entries by identifier. If several instances share one,
+you may need to separate their paint sequences or deduplicate them before
+aggregating the results.
+
 From there, we can inspect:
 
 * **first render:** `paints[0].firstRenderTime`;
@@ -291,7 +284,7 @@ From there, we can inspect:
 
 I would not ship every raw entry from every component in every session to
 analytics indefinitely. The cardinality will become expensive and tedious. But
-during the trial, a bounded, sampled series is exactly the evidence we need in
+while testing, a bounded, sampled series is exactly the evidence we need in
 order to decide which reduction actually reflects our product.
 
 {% include cross-sell.html %}
@@ -429,18 +422,16 @@ more than a photograph before they can buy anything.
     <button>Add to basket</button>
   </div>
 
-  <aside containertiming-ignore>
+  <aside containertimingignore>
     <!-- Non-critical recommendations or an advert. -->
   </aside>
 </section>
 ```
 
 Here, Container Timing can show whether the image, commercial information, and
-call to action arrive together or in a long, awkward procession. The current
-Chromium implementation lets us exclude irrelevant descendants with
-[`containertiming-ignore`](https://chromium.googlesource.com/chromium/src/+/76d4b3fafe2bb8673115a5d322bc07af45135f80);
-the attribute’s exact design is [still open to origin-trial
-feedback](https://developer.chrome.com/blog/container-timing-origin-trial/#how-the-container-timing-api-works).
+call to action arrive together or in a long, awkward procession. Use
+[`containertimingignore`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/containertimingignore)
+to exclude the recommendations from the product summary’s paint measurements.
 
 Do not call this _Buy Box Interactive_, though. Container Timing proves that
 content painted; it does not prove that the JavaScript required to choose
@@ -495,14 +486,13 @@ package might contain a headline, standfirst, image, timestamp, live status, and
 related links, all delivered by different parts of the stack.
 
 Container Timing can measure that package as one editorial unit while
-`containertiming-ignore` excludes an ad slot, recommendation rail, or live blog
+`containertimingignore` excludes an ad slot, recommendation rail, or live blog
 that is expected to continue changing.
 
-This is also where the ‘last entry’ trap becomes obvious. An article page with
-comments, related content, ads, and lazy-loaded media may continue receiving
-new contentful paints for minutes. Container boundaries should reflect the
-reader-facing unit we actually mean to measure, not merely whichever `<main>`
-happens to wrap most of the page.
+This is also where the ‘last entry’ trap becomes obvious. If an ad paints late
+in a container that wraps the entire page, its paint can become the latest
+entry even though the lead story already rendered. Choose the container that
+matches the reader-facing unit we actually mean to measure.
 
 ### Component and Team-Level Performance
 
@@ -556,8 +546,8 @@ proof.
 
 The `size` property is not a percentage. It is the cumulative area of qualifying
 painted regions, with no authoritative denominator for what the component will
-eventually become. The container may grow, move, reveal below-the-fold content,
-or add new descendants later.
+eventually become. The container may grow, move, or add new descendants as the
+page loads.
 
 We can derive a product-specific progress model if we control the final
 geometry, but the API does not hand us ‘83% complete’.
@@ -572,45 +562,12 @@ encouraging, but it is not an invitation to annotate every `<div>`.
 Use it on a small number of important, semantic regions; sample RUM collection;
 and measure the measurement on the devices your users actually have.
 
-## Trying the Chrome Origin Trial
+## Trying Container Timing Locally
 
-At the time of writing, Container Timing is experimental and the [WICG
-explainer lists an origin trial from Chrome 148 to
-153](https://github.com/WICG/container-timing#container-timing-explainer).
-The API was developed by Bloomberg, implemented in Chromium by Igalia, and the
-trial is intended to test its instrumentation model, entry shape, buffering,
-nesting behaviour, and real-world ergonomics.
-
-That is what an origin trial is for. It is access to a proposed feature for
-field testing, not a promise that every name and behaviour is now permanent.
-
-To enable it for real visitors:
-
-1. register for Container Timing on Chrome’s [origin-trial
-   site](https://developer.chrome.com/origintrials/);
-2. add the origin-specific token to the relevant pages, either as an HTTP
-   response header:
-
-   ```http
-   Origin-Trial: TOKEN_GOES_HERE
-   ```
-
-   or in the document `<head>`:
-
-   ```html
-   <meta http-equiv=origin-trial content=TOKEN_GOES_HERE>
-   ```
-
-3. add `containertiming` to the important regions in the server-rendered HTML;
-   and
-4. feature-detect before registering the observer.
-
-Chrome’s [origin-trial
-documentation](https://developer.chrome.com/docs/web-platform/origin-trials)
-explains token scope, renewal, iframes, and how to verify enrolment in DevTools.
-
-For local development without a token, enable _Experimental Web Platform
-features_ at:
+Chrome’s [origin trial ended with version
+153](https://webperfwg.org/meetings/2026/2026-10-TPAC/index.html). To test
+Container Timing locally, enable _Experimental Web Platform features_ at the
+following address, then restart Chrome.
 
 ```text
 chrome://flags/#enable-experimental-web-platform-features
@@ -631,11 +588,6 @@ if (typeof PerformanceContainerTiming !== 'undefined') {
 }
 ```
 
-During the trial, this constructor check is preferable to relying only on
-`PerformanceObserver.supportedEntryTypes`. Chrome’s guidance warns that the
-latter is frozen on first access and can misreport if it is read before the
-origin-trial token has been processed.
-
 Finally, put the attribute in the original HTML or set it before inserting the
 element into the document. Adding it after the component has already started
 painting means those earlier paints are gone; the observer can only report
@@ -646,13 +598,11 @@ subsequent qualifying updates.
 Container Timing is not Baseline and should not yet be treated as a universally
 available production primitive.
 
-Chromium has the implementation and origin trial. Mozilla has recorded
-a [positive standards position](https://github.com/mozilla/standards-positions/issues/1155)
-and has been working on an implementation; WebKit’s [standards-position
-request](https://github.com/WebKit/standards-positions/issues/442) remains open.
-The proposal itself is still in the [Web Incubator Community
-Group](https://wicg.github.io/container-timing/), with discussion taking place
-in and around the W3C Web Performance Working Group.
+[Chrome and Firefox both have experimental
+implementations](https://developer.mozilla.org/en-US/docs/Web/API/PerformanceContainerTiming#browser_compatibility).
+In Firefox 156 and later, set `dom.enable_container_timing` to `true` in
+`about:config`. Safari has no support. The proposal is under discussion in the
+[W3C Web Performance Working Group](https://github.com/w3c/container-timing).
 
 The specification also has known gaps. Shadow DOM is out of scope for this first
 version, composite elements such as SVG and MathML are not automatically
@@ -660,9 +610,8 @@ treated as containers, and the ignore mechanism may still change.
 
 Progressive enhancement is easy enough here: unsupported browsers continue as
 normal, and our RUM receives Container Timing data only where the feature
-exists. The harder problem is analytical bias. An origin-trial dataset is
-Chromium-heavy by definition, so do not mistake its numbers for a
-browser-neutral population.
+exists. While the API is experimental, those sessions represent a selected
+sample of your traffic.
 
 {% include promo.html %}
 
@@ -681,7 +630,7 @@ I would choose one important component that:
 A product summary, search-results region, account overview, or flight-search
 result would all be good candidates.
 
-For a sampled group of Chromium sessions, I would collect:
+For a sample of sessions where the API is enabled, I would collect:
 
 * the container’s first render time;
 * every cumulative `size` and `startTime` during the initial loading window;
