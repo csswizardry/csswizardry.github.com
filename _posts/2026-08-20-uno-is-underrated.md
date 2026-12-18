@@ -2,6 +2,7 @@
 layout: post
 title: "Unattributed Navigation Overhead (UNO) Is Underrated"
 date: 2026-08-20 11:30:00
+last_modified_at: 2026-12-18T00:55:05+00:00
 categories:
   - Web Performance
 tags:
@@ -12,7 +13,7 @@ meta: "Unattributed Navigation Overhead exposes the part of Time to First Byte t
 reading-time: 8
 faq:
   - question: "What is Unattributed Navigation Overhead?"
-    answer: "Unattributed Navigation Overhead is the part of Time to First Byte left after subtracting the redirect, DNS, connection, and request-to-response phases exposed by Navigation Timing."
+    answer: "Unattributed Navigation Overhead is the part of Time to First Byte left after subtracting the visible redirect, DNS, and connection phases and the time from the request to the first response byte."
   - question: "Is Unattributed Navigation Overhead the same as redirect time?"
     answer: "No. Hidden cross-origin redirects are a common source of UNO, but it may also contain browser delays, disk or cache access, previous-page unload work, and resource contention."
   - question: "Why are cross-origin redirects missing from Navigation Timing?"
@@ -20,7 +21,7 @@ faq:
   - question: "Can CrUX report Unattributed Navigation Overhead?"
     answer: "No. CrUX reports field TTFB, but it does not expose the individual Navigation Timing phases needed to calculate UNO."
   - question: "How can I measure Unattributed Navigation Overhead?"
-    answer: "Use a real user monitoring solution to collect Navigation Timing for each page view, subtract the known TTFB phases, and store the remaining time as a first-class metric."
+    answer: "Collect Navigation Timing for each page view in your real user monitoring solution. Measure the time from startTime to requestStart, subtract the visible redirect, DNS, and connection durations, and record the remainder as UNO."
 ---
 
 I want to open this post by making very very clear that what follows is not my
@@ -54,9 +55,9 @@ turn.
 I’ve [written before that TTFB is something of a black
 box](/2019/08/time-to-first-byte-what-it-is-and-why-it-matters/). It is often
 treated as a synonym for back-end time, but it covers everything from the start
-of the navigation until the first byte of the final response reaches the
-browser. Redirects, DNS, connection setup, TLS, network latency, CDN and server
-work, and browser overhead can all sit inside it.
+of the navigation until the first response bytes arrive after any redirects.
+Redirects, DNS, connection setup, TLS, network latency, CDN and server work,
+and browser overhead can all sit inside it.
 
 The [Chrome User Experience Report
 (CrUX)](https://developer.chrome.com/docs/crux/) can tell us that field TTFB is
@@ -66,9 +67,26 @@ there.
 The [Navigation Timing
 API](https://w3c.github.io/navigation-timing/), on the other hand, exposes much
 more of the journey. It gives us timestamps for redirects, DNS lookup,
-connection setup, the request, and the arrival of the first response byte. In
-principle, that should allow us to account for TTFB as a set of smaller, more
-useful phases.
+connection setup, the request, and the arrival of the first response byte.
+On a navigation entry, TTFB is `responseStart - startTime`. In principle, that
+should allow us to account for TTFB as a set of smaller, more useful phases.
+
+With [103 Early Hints](https://web.dev/articles/ttfb#ttfb_and_early_hints),
+`responseStart` can mark the arrival of the interim `103` response. The
+[Resource Timing specification](https://w3c.github.io/resource-timing/#dom-performanceresourcetiming-finalresponseheadersstart)
+defines `finalResponseHeadersStart` as the start of the final response headers,
+for example `200 OK`. The two timestamps coincide when there’s no interim
+response.
+
+Chrome 115 through 132 used the final response for `responseStart`.
+[Chrome 133](https://chromestatus.com/feature/5158830722514944) restored the
+first-response behaviour and added `finalResponseHeadersStart` for measuring
+the final headers. [Firefox 152](https://bugzilla.mozilla.org/show_bug.cgi?id=2006340)
+and [Safari 26.4](https://webkit.org/blog/17862/webkit-features-for-safari-26-4/#resource-timing)
+also expose the separate timestamp. If it’s available, subtract `startTime`
+from `finalResponseHeadersStart` to measure the time to the final headers.
+Leave that measurement missing when the browser doesn’t provide a positive
+timestamp.
 
 In practice, those phases often don’t add back up to TTFB. There are gaps
 between the timestamps, and some timings are deliberately hidden. The browser
@@ -98,7 +116,20 @@ big a deal as actual redirects…? No. More on that later.</small>
 UNO is a residual rather than a browser-provided metric. We calculate it by
 starting with the full navigation-to-first-byte duration and subtracting the
 known phases: `UNO = TTFB − redirect − DNS − connection
-− request-to-response-start`
+− request-to-first-response`.
+
+TTFB and the request-to-first-response phase both end at `responseStart`, so
+that timestamp cancels out. What’s left is the time from `startTime` to
+`requestStart`, minus the visible redirect, DNS, and connection phases.
+
+Suppose the request starts at 100&nbsp;ms, Early Hints arrive at 150&nbsp;ms,
+and the final headers start arriving at 450&nbsp;ms. TTFB is 150&nbsp;ms and the
+request-to-first-response phase is 50&nbsp;ms. Measured to the final headers,
+the total is 450&nbsp;ms and the request phase is 350&nbsp;ms. Either way, we
+have 100&nbsp;ms left before subtracting redirects, DNS, and connection setup.
+If we use the final headers for the total and Early Hints for the request
+phase, we overstate UNO by 300&nbsp;ms. That extra time belongs to the request
+phase when we break down the time to the final headers.
 
 The connection phase already includes secure connection setup, so you don’t need
 to subtract TLS a second time. If your tooling splits TCP and TLS for display,
@@ -112,11 +143,10 @@ const navigation = performance.getEntriesByType('navigation')[0];
 const span = (end, start) => Math.max(0, end - start);
 
 const uno = Math.max(0, Math.round(
-  (navigation.responseStart - navigation.startTime) -
+  (navigation.requestStart - navigation.startTime) -
   span(navigation.redirectEnd, navigation.redirectStart) -
   span(navigation.domainLookupEnd, navigation.domainLookupStart) -
-  span(navigation.connectEnd, navigation.connectStart) -
-  span(navigation.responseStart, navigation.requestStart)
+  span(navigation.connectEnd, navigation.connectStart)
 ));
 ```
 
@@ -183,18 +213,22 @@ redirects and zero redirect time.
 Now, in the same Console, paste the UNO equivalent:
 
 ```js
-((n) => Math.max(0, Math.round(
-  (n.responseStart - n.startTime) -
-  (n.redirectEnd - n.redirectStart) -
-  (n.domainLookupEnd - n.domainLookupStart) -
-  (n.connectEnd - n.connectStart) -
-  (n.responseStart - n.requestStart)
-)))(performance.getEntriesByType('navigation')[0])
+((navigation) => {
+  const span = (end, start) => Math.max(0, end - start);
+
+  return Math.max(0, Math.round(
+    (navigation.requestStart - navigation.startTime) -
+    span(navigation.redirectEnd, navigation.redirectStart) -
+    span(navigation.domainLookupEnd, navigation.domainLookupStart) -
+    span(navigation.connectEnd, navigation.connectStart)
+  ));
+})(performance.getEntriesByType('navigation')[0]);
 ```
 
 This time you should get a non-negative number. Your result will vary with
-network, browser, cache, and device conditions, but it captures the part of
-TTFB that the named phases did not.
+network, browser, cache, and device conditions. It captures the time before
+the document request that the visible redirect, DNS, and connection phases
+leave unexplained.
 
 {% comment %}
 [ed. Add a durable HTTPS » HTTPS redirect whose every response shares one
@@ -264,8 +298,8 @@ and let us query the result rather than reducing everything to one percentile.
 
 At minimum, I want to be able to:
 
-* chart UNO alongside redirect, DNS, connection, server response, TTFB, and
-  Largest Contentful Paint (LCP);
+* chart UNO alongside redirect, DNS, connection, request-to-first-response
+  time, TTFB, and Largest Contentful Paint (LCP);
 * compare its duration and occurrence count rather than looking only at one
   percentile;
 * break it down by landing page, campaign, referrer, browser, device, and
