@@ -14,11 +14,11 @@ meta: "DOMContentLoaded still tells us something useful about a slow page. Use N
 reading-time: 10
 faq:
   - question: "What is DOMContentLoaded?"
-    answer: "DOMContentLoaded is an internal browser event that fires once all deferred JavaScript has finished running."
+    answer: "The browser fires DOMContentLoaded after it has parsed the HTML and processed the deferred scripts."
   - question: "Is DOMContentLoaded useful?"
-    answer: "From a user experience perspective, DOMContentLoaded isn’t a great metric to benchmark yourself on. However, from a diagnostic point of view, it can be helpful in determining when your JavaScript has finished executing."
+    answer: "DOMContentLoaded can help diagnose delays on pages that rely on deferred JavaScript. To find out when a feature is usable, record that milestone in the application."
 main: "/wp-content/uploads/2023/07/domcontentloaded-main.png"
-last_modified_at: 2026-12-16T18:19:32+00:00
+last_modified_at: 2026-12-18T12:17:59+00:00
 ---
 
 Honestly, I started writing this article for no real reason, and somewhat
@@ -92,8 +92,8 @@ This is particularly true in the case of `DOMContentLoaded`.
 ## What Does It Actually Mean?
 
 **[The `DOMContentLoaded`
-event](https://developer.mozilla.org/en-US/docs/Web/API/Window/DOMContentLoaded_event)
-fires once all of your `defer`red JavaScript has finished running.**
+event](https://developer.mozilla.org/en-US/docs/Web/API/Document/DOMContentLoaded_event)
+fires after the browser has parsed the HTML and processed the deferred scripts.**
 
 Therefore, anyone leaning heavily on `defer` — or frameworks that utilise
 it — should immediately see the significance of this metric.
@@ -105,14 +105,14 @@ insight in lieu of more forensic runtime data, and it’s something I look at wi
 any client that leans heavily on (frameworks that lean heavily on) `defer` or
 `type=module`.
 
-<small>More accurately, `DOMContentLoaded` signifies that _all_ blocking _and_
-`defer` _and_ `type=module` code has finished running. We don’t have any
-visibility on whether it ran successfully but it has at least finished.</small>
+<small>This includes classic scripts marked `defer` and module scripts, which
+are deferred by default. The event alone can’t tell you whether the scripts
+ran successfully or whether the application is ready.</small>
 
 ## Putting It to Use
 
-I’m working with a client at the moment who is using [Nuxt](https://nuxt.com/)
-and has their client-side JavaScript split into an eyewatering 121 `defer`red
+In 2023, I was working with a client who was using [Nuxt](https://nuxt.com/)
+and had their client-side JavaScript split into an eyewatering 121 `defer`red
 files:
 
 <figure>
@@ -121,18 +121,16 @@ files:
 </figure>
 
 Above, the vertical pink line at 12.201s signifies the `DOMContentLoaded` event.
-That’s late! This client doesn’t have any RUM or custom monitoring in place (<a
-href="/sentinel/">yet</a>), so, other than Core Web Vitals, we don’t have much
-visibility on how the site performs in the wild. Based on a 12s
-`DOMContentLoaded` event, I can’t imagine it’s doing so well.
+That’s late! The client didn’t have any [RUM](/sentinel/) or custom monitoring
+in place at the time, so beyond Core Web Vitals we didn’t have much visibility into how
+the site performed in the wild.
 
-The problem with Core Web Vitals, though, is that its only real JavaScripty
-metric, [First Input Delay](https://web.dev/fid/), only deals with user
-interaction: what I would like to know is <q>with 121 `defer`red files, when is
-there something to actually interact with?!</q> Based on the lab-based 12s
-above, I would love to know what’s happening for real users. And luckily, while
-`DOMContentLoaded` is now considered a legacy metric, we can still get field
-data for it from two pretty decent sources…
+In 2023, [First Input Delay](https://web.dev/fid/) was the Core Web Vital for
+interaction responsiveness. [Interaction to Next Paint](https://web.dev/articles/inp)
+has since replaced it. Both measure what happens when a user interacts with the
+page. My question here was <q>with 121 `defer`red files, when is there something
+to actually interact with?!</q> To see what was happening for real users, we
+had two sources of field data for `DOMContentLoaded`…
 
 ### Chrome User Experience Report (CrUX)
 
@@ -141,17 +139,15 @@ data for it from two pretty decent sources…
   <figcaption>Things got a lot worse between March and April 2023</figcaption>
 </figure>
 
-[CrUX Dashboard](https://developer.chrome.com/docs/crux/dashboard/) is one of
-very few [CrUX resources](https://developer.chrome.com/docs/crux/) that surfaces
-the `DOMContentLoaded` event to us. Above, we can see that, currently, only 11%
-of Chrome visitors experience a _Good_ `DOMContentLoaded` — almost 90% of people
-are waiting over 1.5s before the app’s key functionality is available, with
-almost half waiting over 3.5s!
+The [CrUX Dashboard](https://developer.chrome.com/docs/crux/dashboard/) showed
+`DOMContentLoaded` timings for the client’s origin. In that 2023 snapshot,
+almost 90% of Chrome visits reached `DOMContentLoaded` after 1.5s, and almost
+half took over 3.5s.
 
 <figure>
   <img src="{{ site.cloudinary }}/wp-content/uploads/2023/06/treo-dcl.png" alt="" width="1500" height="534" loading="lazy">
-  <figcaption><code>DOMContentLoaded</code> was 4.7s for 75% of Chrome visitors
-in May 2023.</figcaption>
+  <figcaption>75% of Chrome visits reached <code>DOMContentLoaded</code> within
+4.7s in May 2023.</figcaption>
 </figure>
 
 It would also seem that [Treo](https://treo.sh/) (which is a truly amazing tool)
@@ -160,11 +156,9 @@ origin](https://treo.sh/sitespeed/csswizardry.com?metrics=dcl%2Col).
 
 ### Google Analytics
 
-Until, well,
-[today](https://support.google.com/analytics/answer/11583528?hl=en), Google
-Analytics also surfaced `DOMContentLoaded` information. Only this time, we
-aren’t limited to just Chrome visits! That said, we aren’t presented with
-particularly granular data, either:
+[Universal Analytics](https://support.google.com/analytics/answer/11583528?hl=en)
+also surfaced `DOMContentLoaded` timings in 2023. This gave us data from
+outside Chrome too, although in much coarser buckets:
 
 <figure>
   <img src="{{ site.cloudinary }}/wp-content/uploads/2023/06/defer-google-analytics.png" alt="" width="1726" height="535" loading="lazy">
@@ -180,11 +174,10 @@ outliers in the field.
 
 Takeaways here are:
 
-1. **Only about 10% of Chrome visitors have what Google deem to be a Good
-   `DOMContentLoaded`.** All `defer`red JavaScript has run within 1.5s for only
-   the vast minority of visitors.
-2. **3.56% of all users waited over 10s for `DOMContentLoaded`.** This is a 10
-   second wait for key `defer`red JavaScript to run.
+1. In the CrUX snapshot, **only 11% of Chrome visits reached
+   `DOMContentLoaded` within 1.5s**.
+2. In the Universal Analytics sample, **3.56% of measured visits took over 10s
+   to reach `DOMContentLoaded`**.
 
 <small>Given that the `DOMContentLoaded` event fires after the last of our
 `defer`red files has run, there’s every possibility that key functionality from
@@ -201,40 +194,22 @@ API](https://developer.mozilla.org/en-US/docs/Web/API/Performance_API/Navigation
 which gives us access to a suite of milestone timings, many of which you may
 have heard of before.
 
-The `DOMContentLoaded` as measured and emitted by the Navigation Timing API is
-actually referred to as `domContentLoadedEventStart` — there is no bare
-`domContentLoadedEvent` in that spec. Instead, we have:
+Navigation Timing gives us two timestamps for `DOMContentLoaded`:
 
-1. **`domContentLoadedEventStart`:** This is the one we’re interested in, and is
-   equivalent to the concept we’ve been discussing in this article so far. To
-   get the metric we’ve been referring to as `DOMContentLoaded`, you need
-   `window.performance.timing.domContentLoadedEventStart`.
-   * Because `defer`red JS is guaranteed to run after synchronous JS, this event
-     also marks the point that all synchronous work is complete.
-2. **`domContentLoadedEventEnd`:** The end event captures the time at which all
-   JS wrapped in a `DOMContentLoaded` event listener has finished running:
-   ```js
-   window.addEventListener('DOMContentLoaded', (event) => {
-     // Do something
-   });
-   ```
-   * This is separate to `defer`red JavaScript and runs after our
-     `DOMContentLoaded` event — if we are running a nontrivial amount of code at
-     `DOMContentLoaded`, we’re also interested in this milestone. That’s not in
-     the scope of this article, though, so we probably won’t come back to that
-     again.
+1. **`domContentLoadedEventStart`** records when the browser starts dispatching
+   the event, after any deferred scripts it was waiting for.
+2. **`domContentLoadedEventEnd`** records when the browser finishes dispatching
+   the event, including the synchronous work done by its listeners.
 
-Very, very crudely, with no syntactic sugar whatsoever, you can get the page’s
-`DOMContentLoaded` event in milliseconds with the following:
+Run this after the page has loaded so both timestamps are available. These
+values are already in milliseconds from the start of navigation:
 
 ```js
-console.log(window.performance.timing.domContentLoadedEventStart - window.performance.timing.navigationStart);
-```
+const [navigation] = performance.getEntriesByType('navigation');
 
-…and the duration (if any) of the `DOMContentLoaded` event with:
-
-```js
-window.performance.timing.domContentLoadedEventEnd - window.performance.timing.domContentLoadedEventStart
+console.log('DOMContentLoaded:', navigation.domContentLoadedEventStart, 'ms');
+console.log('DOMContentLoaded dispatch:',
+  navigation.domContentLoadedEventEnd - navigation.domContentLoadedEventStart, 'ms');
 ```
 
 And of course, we should be very used to seeing `DOMContentLoaded` at the bottom
@@ -247,12 +222,8 @@ of DevTools’ _Network_ panel:
 
 ## Even More Insights
 
-While `DOMContentLoaded` tells us when our `defer`red code finished
-running — which is great! — it doesn’t tell us how long it took to run. We might
-have a `DOMContentLoaded` at 5s, but did the code start running at 4.8s? 2s? Who
-knows?!
-
-**We do.**
+`DOMContentLoaded` gives us the end of this part of the load. To see how much
+of the time came after parsing, there’s another marker in the waterfall.
 
 <figure>
   <img src="{{ site.cloudinary }}/wp-content/uploads/2023/06/defer-waterfall-minimal.png" alt="" width="930" height="522" loading="lazy">
@@ -262,32 +233,26 @@ knows?!
 In the above waterfall, which is the same one from earlier, only even shorter,
 we still have the vertical pink line around 12s, which is `DOMContentLoaded`,
 but we also have a vertical sort-of yellow line around 3.5s (actually, it’s at
-3.52s exactly). This is `domInteractive`. `domInteractive` is the event
-immediately before `domContentLoadedEventStart`. This is the moment the browser
-has finished parsing all synchronous DOM work: your HTML and all blocking
-scripts it encountered on the way. Basically, the browser is now at the
-`</html>` tag. The browser is ready to run your `defer`red JavaScript.
+3.52s exactly). That’s `domInteractive`, the point at which the browser has
+finished parsing the HTML and running the scripts that block the parser.
+It can now run deferred scripts as they become ready.
 
-One very important thing to note is that the `domInteractive` event fired long,
-long before the request for file 133 was even dispatched. Immediately this tells
+One very important thing to note is that the browser recorded `domInteractive`
+long before it dispatched the request for file 133. Immediately this tells
 us that the delta between `domInteractive` and `DOMContentLoaded` includes code
 execution **and any remaining fetch**.
 
-Thankfully, the browser wasn’t just idling in this time. Because `defer`red code
-runs in sequence, the browser sensibly fetches the files in order and
-immediately executes them when they arrive. This level of orchestration is very
-elegant and helps to utilise and conserve resources in the most helpful way. Not
-flooding the network with responses that can’t yet be used, and also making sure
-that the main thread is kept busy.
+The browser can fetch these files in parallel. It still runs deferred classic
+scripts in document order, so a later file can arrive first and wait its turn.
 
-This is the JavaScript we need to measure how long our `defer`red activity took:
+This measures the time between the end of parsing and the start of
+`DOMContentLoaded`:
 
 ```js
-console.log(window.performance.timing.domContentLoadedEventStart - window.performance.timing.domInteractive);
-```
+const [navigation] = performance.getEntriesByType('navigation');
 
-Now, using the Navigation Timing API, we have visibility on when our `defer`red
-finished running, and how long it took!
+console.log(navigation.domContentLoadedEventStart - navigation.domInteractive);
+```
 
 This demo below contains:
 
@@ -297,7 +262,7 @@ This demo below contains:
 
 ```html
 <!-- [1] -->
-<script src=https://slowfil.es/file?type=js&delay=2000 defer></script>
+<script src="https://slowfil.es/file?type=js&delay=2000" defer></script>
 
 <!-- [2] -->
 <script>
@@ -319,30 +284,34 @@ This demo below contains:
 
 <!-- [3] -->
 <script>
-  window.addEventListener('load', (event) => {
+  window.addEventListener('load', () => {
+    const [navigation] = performance.getEntriesByType('navigation');
+    const {
+      domInteractive,
+      domContentLoadedEventStart,
+      domContentLoadedEventEnd,
+    } = navigation;
 
-    const timings = window.performance.timing;
-    const start   = timings.navigationStart;
-
-    console.log('Ready to start running `defer`ed code: ' + (timings.domInteractive - start + 'ms'));
-    console.log('`defer`ed code finished: ' + (timings.domContentLoadedEventEnd - start + 'ms'));
-    console.log('`defer`ed code duration: ' + (timings.domContentLoadedEventStart - timings.domInteractive + 'ms'));
-    console.log('`DOMContentLoaded`-wrapped code duration: ' + (timings.domContentLoadedEventEnd - timings.domContentLoadedEventStart + 'ms'));
-
+    console.log('HTML parsed:', domInteractive, 'ms');
+    console.log('DOMContentLoaded:', domContentLoadedEventStart, 'ms');
+    console.log('From parsing to DOMContentLoaded:',
+      domContentLoadedEventStart - domInteractive, 'ms');
+    console.log('DOMContentLoaded dispatch:',
+      domContentLoadedEventEnd - domContentLoadedEventStart, 'ms');
   });
 </script>
-
-</body>
-</html>
 ```
 
-<figure>
-  <img src="{{ site.cloudinary }}/wp-content/uploads/2023/06/devtools-console.png" alt="" width="1500" height="813" loading="lazy">
-  <figcaption>The <q><code>`defer`ed code finished: 3129ms</code></q> lines up
-  with DevTools’ own reported 3.13s <code>DOMContentLoaded</code>.</figcaption>
-</figure>
+In one run, the console showed these times, rounded to the nearest millisecond:
 
-Or take a look at [the live demo on Glitch](https://deep-bow-engine.glitch.me/).
+```text
+HTML parsed: 24 ms
+DOMContentLoaded: 2201 ms
+From parsing to DOMContentLoaded: 2177 ms
+DOMContentLoaded dispatch: 1000 ms
+```
+
+The one-second wait in the listener shows up in the dispatch time.
 
 {% include promo.html %}
 
@@ -354,8 +323,8 @@ issues already:
 * `DOMContentLoaded` is a proxy for when all your `defer`red JavaScript has run,
   but it doesn’t notify you if things ran successfully, or highlight any key
   milestones as functionality is constantly becoming available for the duration.
-* `DOMContentLoaded` tells us how long everything took, but that could include
-  fetch, and there’s no way of isolating the fetch from pure runtime.
+* The gap from `domInteractive` to `DOMContentLoaded` can include fetching and
+  execution. Use the waterfall or a performance trace to see where the time went.
 * If you’re capturing these technical timings, you might as well use the User
   Timing API.
 
@@ -403,10 +372,10 @@ trickling functionality throughout the entire time between `domInteractive` and
 In my client’s case, however, the site is completely nonfunctional until the
 very last file (response 133 in the waterfall) has successfully executed. In
 fact, blocking the request for file 133 has the exact same effect as disabling
-JavaScript entirely. This means the `DOMContentLoaded` event for them is an
-almost exact measure of when the app is available. This means that **tracking
-and improving `DOMContentLoaded` will have a direct correlation to an improved
-customer experience**.
+JavaScript entirely. That made `DOMContentLoaded` a useful proxy for this app.
+Getting that last file to run sooner should make the app available sooner, and
+`DOMContentLoaded` gives us a way to track the change until we have an app-ready
+mark.
 
 ### Improving `DOMContentLoaded`
 
@@ -431,18 +400,10 @@ Almost all of that 8.7s was lost to queuing and fetching that sheer number of
 bundles. Not necessarily the size of the bundles — just the sheer quantity of
 files that need scheduling, and which each carry their own latency cost.
 
-While we haven’t worked out the sweet spot for this project, as a rule,
-a smaller number of larger bundles would usually download much faster than many
-tiny ones:
-
-<blockquote class="twitter-tweet"><p lang="en" dir="ltr">As a rule, RTT (α) stays constant while download time (𝑥) is proportional to filesize. Therefore, splitting one large bundle into 16 smaller ones goes from 1α + 𝑥 to 16α + 16(0.0625𝑥). Expect things to probably get a little slower. <a href="https://t.co/c0hEsIAwKq">pic.twitter.com/c0hEsIAwKq</a></p>&mdash; Harry Roberts (@csswizardry) <a href="https://twitter.com/csswizardry/status/1352402710688133122?ref_src=twsrc%5Etfw">21 January, 2021</a></blockquote>
-
-<script src="https://platform.twitter.com/widgets.js" defer></script>
-
 My advice in this case is to tweak their build to output maybe 8–10 bundles and
-re-test from there. It’s important to balance bundle size, number of bundles,
-and caching strategies, but it’s clear to me that the issue here is overzealous
-code-splitting.
+record the same waterfall again. That gives us a way to see whether fewer
+requests bring the last bundle forward while still balancing bundle size and
+caching.
 
 With that done, we should be able to improve `DOMContentLoaded`, thus having
 a noticeable impact on functionality and therefore customer experience.
