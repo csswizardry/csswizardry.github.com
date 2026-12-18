@@ -2,7 +2,7 @@
 layout: post
 title: "Better Browser Caching with No-Vary-Search"
 date: 2026-05-07 21:31:40
-last_modified_at: 2026-08-16
+last_modified_at: 2026-12-18T11:49:48+00:00
 categories:
   - Web Performance
 tags:
@@ -16,11 +16,11 @@ faq:
   - question: "What problem does No-Vary-Search solve?"
     answer: "It reduces cache fragmentation caused by irrelevant query parameters such as UTM tags, so materially identical URLs can reuse the same cached response."
   - question: "When should I use No-Vary-Search?"
-    answer: "Use it when some query parameters do not meaningfully change the response body, such as analytics, campaign, or other tracking parameters."
+    answer: "Use it when the same cached response can serve different query values and the origin does not need to see every request. Campaign tags read by browser-side analytics can be a good fit."
   - question: "When should I not use No-Vary-Search?"
-    answer: "Do not use it for parameters that change the HTML or otherwise alter the response in a meaningful way, such as product variants or content filters rendered on the server."
+    answer: "Keep parameters that change the response, such as a product filter or a parameter that selects a redirect. Also keep parameters the origin needs to see on every request, such as campaign tags used for server-side attribution."
   - question: "Can No-Vary-Search ignore all query parameters?"
-    answer: "Yes. The `except=()` form tells caches that no query parameters need to vary the response, which means they may all be ignored. Only use it when the response truly does not vary by query string."
+    answer: "Yes. The current IETF draft uses `except=()`. Chrome 159 uses bare `params`. Only ignore every parameter if the same cached response can safely serve every query string."
   - question: "Does No-Vary-Search affect debugging?"
     answer: "Yes. Appending a throwaway query string to try to bypass cache may no longer work if the document uses No-Vary-Search and the cache has been told those parameters do not matter."
 main: "/wp-content/uploads/2026/05/no-vary-search-main.png"
@@ -104,9 +104,10 @@ example. `No-Vary-Search` says <q>this response does _not_ depend on
 `utm_source`</q> or <q>the order of these parameters should not matter</q>, and
 so on.
 
-If you know that certain parameters are irrelevant to the response body, you can
-tell the cache to ignore them, effectively allow- or blocklisting them for cache
-key purposes.
+Ignore a parameter only if the cache can safely reuse the whole response and
+the server doesn’t need to see every request. For example, if you count
+campaign visits from origin logs, a browser cache hit can serve the right
+page without recording the visit at the origin.
 
 ## A Simple Example
 
@@ -160,17 +161,23 @@ all, sites.
 If your page genuinely does not vary by query string at all, you can be much
 broader:
 
-<ins date="2026-08-16">A further update: the <a
-href="https://httpwg.org/http-extensions/draft-ietf-httpbis-no-vary-search.html">current
-spec</a> no longer permits the boolean `params` syntax. To ignore all search
-parameters, use an empty `except` list, `except=()`. An empty `params` list,
-`params=()`, means the opposite: ignore _none_ of them, which is equivalent to
-omitting the header entirely. Browser implementations and a live Internet-Draft
-may not move in perfect lockstep, so test the exact syntax in the browsers you
-support. Thanks again to <a
-href="https://bsky.app/profile/tunetheweb.com">Barry Pollard</a> for first
-flagging the change; the corresponding work is tracked in <a
-href="https://issues.chromium.org/issues/492218542">Chromium</a>.</ins>
+The [current IETF draft](https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-no-vary-search#section-3)
+uses `except=()` to ignore every query parameter. Chrome 159 still uses the
+earlier syntax for its HTTP cache. Here’s how the examples translate:
+
+| What you want | Current IETF draft | Chrome 159 |
+| --- | --- | --- |
+| Ignore every parameter | `except=()` | `params` |
+| Keep `colour` and `size` significant | `except=("colour" "size")` | `params, except=("colour" "size")` |
+| Also ignore the order of the keys | `key-order, except=("colour" "size")` | `key-order, params, except=("colour" "size")` |
+
+The `except` examples below use the draft syntax. The earlier
+`params=("utm_source")` example works in Chrome 159 and follows the draft.
+An empty `params=()` list leaves every parameter significant.
+
+Thanks again to [Barry Pollard](https://bsky.app/profile/tunetheweb.com) for
+first flagging the change. The corresponding work is tracked in
+[Chromium](https://issues.chromium.org/issues/492218542).
 
 ```http
 No-Vary-Search: except=()
@@ -234,8 +241,9 @@ parameters arrived, only in a different order.
 
 ### Combining `No-Vary-Search` Rules
 
-You can combine `key-order` with either `params` or `except`, but `params` and
-`except` are mutually exclusive and cannot appear in the same header value:
+In the current IETF draft, you can combine `key-order` with either `params`
+or `except`, but `params` and `except` are mutually exclusive and cannot appear
+in the same header value:
 
 ```http
 No-Vary-Search: key-order, except=("colour" "size")
@@ -352,7 +360,8 @@ This means `No-Vary-Search` is best suited to parameters that are:
 * purely presentational on the client side, or;
 * otherwise irrelevant to the server-rendered response.
 
-If a parameter affects the HTML, do not ignore it.
+Keep a parameter in the cache key if it changes the response or if your server
+needs to process it on every request.
 
 It’s also worth noting that, at the time of writing, this is still an
 experimental feature and support is not yet universal, so I would treat it as
