@@ -3,26 +3,26 @@ layout: post
 title: "A Layered Approach to Speculation Rules"
 seo_title: "Prefetch and Prerender with Speculation Rules"
 date: 2024-12-02 00:01:56
-last_modified_at: 2026-12-16T18:19:32+00:00
+last_modified_at: 2026-12-18T12:01:45+00:00
 categories:
   - Web Performance
 tags:
   - Browser APIs
   - Resource Loading
 show_taxonomy: true
-meta: "Use the Speculation Rules API to prefetch likely destinations and prerender selected pages. See how to opt links in and keep actions such as log out excluded."
+meta: "Use the Speculation Rules API to prefetch likely destinations and prerender selected pages. See how to opt links in and exclude known URLs from the catch-all prefetch rule."
 reading-time: 6
 faq:
   - question: "What are Speculation Rules?"
-    answer: "Speculation Rules are browser instructions that let you prefetch or prerender likely future navigations so the next page can load much faster."
+    answer: "Speculation Rules are hints that make likely future navigations eligible for prefetching or prerendering. The browser decides which speculations to run based on its settings and resource limits."
   - question: "What is the difference between prefetch and prerender?"
-    answer: "Prefetch fetches resources ahead of time, while prerender goes much further and prepares the destination page in advance so navigation can feel almost instant."
+    answer: "Prefetch fetches the destination document ahead of time. Prerender also renders the destination page in advance so navigation can feel almost instant."
   - question: "Why use a layered approach to Speculation Rules?"
     answer: "A layered approach lets you start with safer, cheaper behaviour and progressively add more aggressive speculation where the payoff is higher and the risks are acceptable."
   - question: "Should every link be prerendered?"
-    answer: "No. Prerendering everything is usually too expensive and too risky, so you should choose targets carefully and apply clear opt-in or opt-out rules."
+    answer: "Choose prerender targets carefully because preparing a full page uses more resources than prefetching. Use link attributes to opt in or out, and exclude known-unsafe URLs from broad rules."
   - question: "How can I clear Speculation Rules cache?"
-    answer: "One option is Clear-Site-Data, which can be used to explicitly wipe prefetched or prerendered state when you need a hard reset."
+    answer: "From Chrome 138, the Clear-Site-Data response header supports prefetchCache and prerenderCache for clearing prefetched and prerendered pages."
 main: "/wp-content/uploads/2024/12/speculation-rules-main.png"
 ---
 
@@ -106,8 +106,8 @@ looking around other parts of the site?
 
 With this in mind, I recently expanded my Speculation Rules to:
 
-1. `immediate`ly `prefetch` any internal links on the page, and;
-2. `moderate`ly `prerender` any other internal links on hover.
+1. Request an `immediate` prefetch for internal links on the page.
+2. Request a `moderate` prerender for those links on hover.
 
 This fairly indiscriminate approach casts a much wider net than listed URLs, and
 instead looks out for _any_ internal links on the page:
@@ -135,10 +135,9 @@ instead looks out for _any_ internal links on the page:
 </script>
 ```
 
-This slightly layered approach allows us to `immediate`ly pay the TTFB cost for
-all internal links on the page, and pay the LCP cost for any internal link that
-we hover (`moderate`). These are quite broad rules as they apply to any `href`
-on the page that matches `/*` — so any root-relative link at all.
+This makes links matching `/*` eligible for prefetch as soon as the browser
+processes the rules, and for prerender on hover. The browser decides which
+speculations to run based on its settings and resource limits.
 
 This approach works well for me as my site is entirely [statically
 generated](https://jekyllrb.com/) and served from
@@ -281,10 +280,8 @@ to subtly and effectively layer this up to add further disclosed functionality
 without any additional configuration. What could I do to _really_ maximise the
 benefit of Speculation Rules with just these two attributes?
 
-My thinking was that if we’re explicitly marking `data-prefetch` and
-`data-prefetch=prerender`, could we upgrade the former to the later on-demand?
-When the page loads, the browser immediately fulfils its prefetches and
-prerenders, but when someone hovers a prefetched link, expand it to a full
+My thinking was that if we’re explicitly requesting an immediate prefetch
+with `data-prefetch`, could hovering that link make it eligible for a full
 prerender?
 
 Easy.
@@ -297,7 +294,7 @@ Also easy!
 Working from most- to least-aggressive, and keeping in mind our two truisms, the
 best way to think about what we’re achieving is that we:
 
-0. **immediately pay LCP** costs for any matching link we’ve opted into:
+0. **Request a prerender immediately** for links marked `data-prefetch=prerender`:
    ```json
    "prerender": [
      {
@@ -309,7 +306,7 @@ best way to think about what we’re achieving is that we:
      ...
    ]
    ```
-0. **immediately pay TTFB** costs for any matching link we’ve opted into:
+0. **Request a prefetch immediately** for links marked `data-prefetch`:
    ```json
    "prefetch": [
      {
@@ -321,7 +318,7 @@ best way to think about what we’re achieving is that we:
      ...
    ],
    ```
-0. **on demand, pay LCP** costs for any link we’ve already paid TTFB costs for:
+0. **Request a prerender on demand** for links marked `data-prefetch`:
    ```json
    "prerender": [
      ...
@@ -333,7 +330,7 @@ best way to think about what we’re achieving is that we:
      }
    ]
    ```
-0. **on demand, pay TTFB** costs for any other internal links:
+0. **Request a prefetch on demand** for internal links the catch-all rule matches:
    ```json
    "prefetch": [
      ...
@@ -341,15 +338,17 @@ best way to think about what we’re achieving is that we:
        "where": {
          "and": [
            { "href_matches": "/*" },
-           { "not": { "selector_matches": "[data-prefetch=false]" } }
+           { "not": { "selector_matches": "[data-prefetch=false]" } },
+           { "not": { "href_matches": ["/log-out", "/log-out/*"] } }
          ]
        },
        "eagerness": "moderate"
      }
    ],
    ```
-   Note that here is where we prefetch any internal link _except those
-   explicitly opted out_.
+   You can add another layer of safety to the catch-all by listing known-unsafe
+   destinations in an `href_matches` exclusion. Here, it excludes
+   `/log-out` and `/log-out/*` alongside links marked `data-prefetch=false`.
 
 Now, the client has the ability to prerender highly likely or encouraged
 navigations with the `data-prefetch=prerender` attributes (e.g. on their
@@ -358,12 +357,9 @@ top-level navigation or their homepage calls-to-action).
 Things that are less likely but still reasonable candidates for warm-up (e.g.
 items in the sub-navigation) can simply carry `data-prefetch`.
 
-All other internal links (`"href_matches": "/*"`) — except the already-maxed out
-`data-prefetch=prerender` or opted-out `data-prefetch=false` — get upgraded to the
-next category on demand.
+The catch-all makes matching internal links eligible for prefetch on demand.
 
-Putting them all together in the format and order required, our Speculation
-Rules look like this:
+Putting the rules together, we get:
 
 ```html
 <!--! Content by Harry Roberts, csswizardry.com, available under the MIT license. -->
@@ -381,7 +377,8 @@ Rules look like this:
         "where": {
           "and": [
             { "href_matches": "/*" },
-            { "not": { "selector_matches": "[data-prefetch=false]" } }
+            { "not": { "selector_matches": "[data-prefetch=false]" } },
+            { "not": { "href_matches": ["/log-out", "/log-out/*"] } }
           ]
         },
         "eagerness": "moderate"
@@ -460,12 +457,13 @@ We could apply these against this example page:
 {% include cross-sell.html %}
 
 * Top-level navigation items with `data-prefetch=prerender` (e.g. the _About_
-  page) are immediately prerendered.
+  page) are eligible for immediate prerendering.
 * Sub-level navigation items with `data-prefetch` (e.g. the _Solutions_ page)
-  are immediately prefetched but prerendered on demand.
-* All other links (e.g. the _Sitemap_ page) are dormant until they get
-  prefetched on demand.
-* Any links with `data-prefetch=false` are skipped entirely.
+  are eligible for immediate prefetching and on-demand prerendering.
+* Other matching links (e.g. the _Sitemap_ page) are eligible for prefetching
+  on demand.
+* The catch-all skips links with `data-prefetch=false` and URLs that match
+  the log-out patterns.
 
 I can’t publish any names or numbers or facts or figures, but we ran an
 experiment for a week and the outcomes we’re incredibly compelling.
@@ -476,13 +474,11 @@ I’m taking on [new clients for 2025](/services/).
 
 ## <ins datetime="2025-06-05">Clearing Speculation Rules’ Cache With `Clear-Site-Data`</ins>
 
-In the [upcoming Chrome 138
-release](https://developer.chrome.com/blog/chrome-138-beta#speculation_rules_add_prefetchcache_and_prerendercache_to_clear-site-data_header),
-the [`Clear-Site-Data` HTTP response
-header](/2023/10/clear-cache-on-customer-device/) is being extended to add
-support for both the `prefetchCache` and `prerenderCache` directives. These can
-be used by developers to forcibly purge end-users caches in the event you may
-have incorrectly or misconfigured something in or around your Speculation Rules.
+[Chrome 138](https://developer.chrome.com/release-notes/138#performance) added
+the `prefetchCache` and `prerenderCache` directives to the
+[`Clear-Site-Data` response header](/2023/10/clear-cache-on-customer-device/).
+Use them to clear prefetched or prerendered pages when they should no longer
+be reused.
 
 <small>Thanks to [Barry Pollard](https://x.com/tunetheweb) for sense-checks and
 streamlining.</small>
