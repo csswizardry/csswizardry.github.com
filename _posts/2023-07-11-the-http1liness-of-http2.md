@@ -2,6 +2,7 @@
 layout: post
 title: "The HTTP/1-liness of HTTP/2"
 date: 2023-07-11 20:30:54
+last_modified_at: 2026-12-18T13:33:11+00:00
 categories:
   - Web Performance
 tags:
@@ -28,23 +29,23 @@ Let’s unpack it!
 <small>Fair warning, I am going to oversimplify some terms and concepts. My goal
 is to illustrate a point rather than explain the protocol in detail.</small>
 
-One of the promises of H/2 was infinite parallel requests (up from the
-historical six concurrent connections in H/1). So why does this H/2-enabled site
-have such a staggered waterfall? This doesn't look like H/2 at all!
+H/2 lets multiple requests share a single connection. The server can limit how
+many streams the browser has open at once. So why does this H/2-enabled site
+have such a staggered waterfall? This doesn’t look like H/2 at all!
 
 <figure>
 <img src="{{ site.cloudinary }}/wp-content/uploads/2023/07/waterfall-h2.png" alt="" width="930" height="2171">
 <figcaption>This doesn’t look very parallelised!</figcaption>
 </figure>
 
-Things get a little clearer if we add Chrome’s queueing time to the graph. All
-of these files were discovered at the same time, but their requests were
-dispatched in sequence.
+Things get a little clearer if we add Chrome’s queueing time to the graph. Most
+of these requests were queued around 3.25s, and Chrome sent them at different
+times.
 
 <figure>
 <img src="{{ site.cloudinary }}/wp-content/uploads/2023/07/waterfall-h2-waiting.png" alt="" width="930" height="2171" loading="lazy">
-<figcaption>The white bars show how long the browser queued the request for. All
-files were discovered around 3.25s, but were all requested sometime after that.</figcaption>
+<figcaption>The pale bars show how long each request waited before Chrome
+sent it.</figcaption>
 </figure>
 
 As a performance engineer, one of the first shifts in thought is that we don’t
@@ -107,20 +108,16 @@ possible. We don’t want a file at 49, 50, 51, 52s when we could have 13, 26, 3
 On the web, it turns out that some slightly H/1-like behaviour is still a good
 idea.
 
-Back to our chart. Each of those files is [a `defer`red JS
-bundle](/2023/07/in-defence-of-domcontentloaded/), meaning they need to run in
-sequence. Because of how everything is scheduled, requested, and prioritised, we
-have an elegant pattern whereby files are queued, fetched, and executed in
-a near-perfect order!
+Back to our chart. These are [deferred JS
+bundles](/2023/07/in-defence-of-domcontentloaded/). Chrome can download several
+bundles at once. After parsing the HTML, it runs them in document order,
+waiting for each one to be ready.
 
 <figure>
 <img src="{{ site.cloudinary }}/wp-content/uploads/2023/07/waterfall-h2-waiting.png" alt="" width="930" height="2171" loading="lazy">
-<figcaption>Hopefully it all makes a little more sense now.</figcaption>
+<figcaption>Compare rows 48 and 51. Their downloads overlap even though Chrome
+sent the requests at different times.</figcaption>
 </figure>
-
-Queue, fetch, execute, queue, fetch, execute, queue, fetch, execute, queue,
-fetch, execute, queue, fetch, execute with almost zero dead time. This is the
-height of elegance, and I love it.
 
 I fondly refer to this whole process as ‘orchestration’ because, truly, this is
 artful to me. And that’s why your waterfalls look like that.
