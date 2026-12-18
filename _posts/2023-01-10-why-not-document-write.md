@@ -12,17 +12,17 @@ main: "https://csswizardry.com/wp-content/uploads/2023/01/lighthouse.png"
 meta: "See what happens to the browser’s preload scanner when a script calls document.write(), and why the timing of that call can change the cost of a page load."
 faq:
   - question: "Why is document.write() bad for performance?"
-    answer: "document.write() forces scripts to block DOM construction during their download by hiding them from the Preload Scanner. This means that scripts injected with document.write() are always fully synchronous."
-last_modified_at: 2025-06-01
+    answer: "When an inline script writes a classic script tag during parsing, the browser discovers the external script when the inline code runs. The HTML parser can end up waiting for a download that could have started earlier."
+last_modified_at: 2026-12-18T13:25:38+00:00
 ---
 
 <!--
   - https://www.webpagetest.org/video/compare.php?tests=230105_BiDcVM_9EX-r:5-c:0,230105_BiDcV4_9EY-r:4-c:0,230105_BiDcJJ_9F0-r:1-c:0,230105_BiDcK7_9F1-r:2-c:0,230105_BiDcH7_9HP-r:1-c:0,230105_BiDc0J_9HQ-r:4-c:0
   -->
 
-If you’ve ever run a Lighthouse test before, there’s a high chance you’ve seen
-the audit [<q>Avoid
-`document.write()`</q>](https://developer.chrome.com/docs/lighthouse/best-practices/no-document-write/):
+Older versions of Lighthouse flagged this pattern in the [<q>Avoid
+`document.write()`</q>](https://developer.chrome.com/docs/lighthouse/best-practices/no-document-write/)
+audit. Lighthouse 13 removed the audit.
 
 <figure>
 <img src="/wp-content/uploads/2023/01/lighthouse.png" alt="" width="1396" height="461">
@@ -32,15 +32,9 @@ seconds.</q></figcaption>
 </figure>
 
 
-You may have also seen that there’s very little explanation as to _why_
-`document.write()` is so harmful. Well, the short answer is:
-
-**From a purely performance-facing point of view, `document.write()` itself
-isn’t that special or unique.** In fact, all it does is surfaces potential
-behaviours already present in any synchronous script — the only main difference is
-that `document.write()` guarantees that these negative behaviours will manifest
-themselves, whereas other synchronous scripts can make use of alternate
-optimisations to sidestep them.
+The performance cost comes down to when the browser discovers the script.
+Writing a classic script tag into the page can delay its download and leave the
+HTML parser waiting for it.
 
 <ins datetime="2025-06-01"><strong>N.B.</strong> Happily, nothing about
 <code>document.write()</code> specifically will impact Interaction to Next
@@ -56,63 +50,29 @@ does a good job of discouraging its use.</small>
 
 ## What Makes Scripts Slow?
 
-There are a number of things that can make regular, synchronous scripts[^1]
-slow:
-
-1. Synchronous JS **can** block DOM construction while the file is downloading.
-   * The belief that <q>synchronous JS blocks DOM construction</q> is only true
-     in certain scenarios.
-2. Synchronous JS **always** blocks DOM construction while the file is
-   executing.
-   * It runs in-situ at the exact point it’s defined, so anything defined after
-     the script has to wait.
-3. Synchronous JS **never** blocks downloads of subsequent files.
-   * This has been true for [almost 15 years](https://www.stevesouders.com/blog/2008/03/10/ie8-speeds-things-up/)
-     at the time of writing, yet still remains a common misconception among
-     developers. This is closely related to the first point.
-
-The worst case scenario is a script that falls into both (1) and (2), which is
-more likely to affect scripts defined earlier in your HTML. `document.write()`,
-however, forces scripts into both (1) and (2) regardless of when they’re
-defined.
+A classic `<script src>` without `async` or `defer` pauses HTML parsing. If the
+parser reaches it before the file is ready, it waits for the download. It then
+waits for the script to execute before building the rest of the document. The
+browser can still [download other
+resources](https://www.stevesouders.com/blog/2008/03/10/ie8-speeds-things-up/)
+while the parser waits.
 
 ## The Preload Scanner
 
-The reason scripts never block subsequent downloads is because of something
-called the _Preload Scanner_. The Preload Scanner is a secondary, inert,
-download-only parser that’s responsible for running down the HTML and
-asynchronously requesting any available subresources it might find, chiefly
-anything contained in `src` or `href` attributes, including images, scripts,
-stylesheets, etc. As a result, files fetched via the Preload Scanner are
-parallelised, and can be downloaded asynchronously alongside other (potentially
-synchronous) resources.
+The _Preload Scanner_ can look ahead through the HTML and request resources it
+finds in `src` and `href` attributes, including images, scripts, and stylesheets.
+That gives the browser a chance to download a script before the primary parser
+reaches its tag. If the file is ready by then, the parser can execute it
+without waiting for the network.
 
-The Preload Scanner is decoupled from the primary parser, which is responsible
-for constructing the DOM, the CSSOM, running scripts, etc. This means that
-a large majority of files we fetch are done so asynchronously and in
-a non-blocking manner, including some synchronous scripts. This is why not all
-blocking scripts block during their download phase — they may have been fetched by
-the Preload Scanner before they were actually needed, thus in a non-blocking
-manner.
-
-The Preload Scanner and the primary parser begin processing the HTML at
-more-or-less the same time, so the Preload Scanner doesn’t really get much of
-a head start. This is why early scripts are more likely to block DOM
-construction during their download phase than late scripts: the primary parser
-is more likely to encounter the relevant `<script src>` element while the file
-is downloading if the `<script src>` element is early in the HTML. Late (e.g.
-at-`</body>`) synchronous `<script src>`s are more likely to be fetched by the
-Preload Scanner while the primary parser is still hung up doing work earlier in
-the page.
-
-Put simply, scripts defined earlier in the page are more likely to block on
-their download than later ones; later scripts are more likely to have been
-fetched preemptively and asynchronously by the Preload Scanner.
+An early `<script src>` gives the scanner little time to get ahead. A later one
+gives it more opportunity to fetch the file while the parser is waiting on
+something earlier in the page.
 
 ## `document.write()` Hides Files From the Preload Scanner
 
-Because the Preload Scanner deals with tokeniseable `src` and `href` attributes,
-anything buried in JavaScript is invisible to it:
+The preload scanner looks for resource URLs in HTML. In this example, the URL
+is inside a JavaScript string.
 
 ```html
 <script>
@@ -120,12 +80,9 @@ anything buried in JavaScript is invisible to it:
 </script>
 ```
 
-This is not a reference to a script; this is a string in JS. This means that the
-browser can’t request this file until it’s actually run the `<script>` block
-that inserts it, which is very much just-in-time (and too late).
-
-**`document.write()` forces scripts to block DOM construction during their
-download by hiding them from the Preload Scanner.**
+The browser discovers `file.js` when the inline script runs and writes the
+`<script src>` tag. By then, the parser has already reached the point where it
+needs the file.
 
 ### What About Async Snippets?
 
@@ -139,20 +96,15 @@ Async snippets such as the one below suffer the same fate:
 </script>
 ```
 
-Again, `file.js` is not a filepath — it’s a string! It’s not until the browser has
-run this script that it puts a `src` attribute into the DOM and can then request
-it. The primary difference here, though, is that scripts injected this way are
-asynchronous by default. Despite being hidden from the Preload Scanner, the
-impact is negligible because the file is implicitly asynchronous anyway.
+This snippet also delays discovery until it runs. The script it adds loads
+asynchronously by default, so the parser can carry on while the file downloads.
 
 That said, [async snippets are still an
 anti-pattern](/2022/10/speeding-up-async-snippets/) — don’t use them.
 
-## `document.write()` Executes Synchronously
+## When `document.write()` Blocks the Parser
 
-`document.write()` is almost exclusively used to conditionally load
-a synchronous script. If you just need **a blocking script**, you’d use a simple
-`<script src>` element:
+If you need a blocking classic script, a plain `<script src>` does that.
 
 ```html
 <script src=file.js></script>
@@ -173,11 +125,8 @@ some `if`/`else` logic to your async snippet.
 </script>
 ```
 
-If you need to **conditionally load a synchronous script**, you’re kinda stuck…
-
-Scripts injected with, for example, `appendChild` are, per the spec,
-asynchronous. If you need to inject a synchronous file, one of the only
-straightforward options is `document.write()`:
+Legacy code sometimes uses `document.write()` to add a parser-blocking script
+conditionally:
 
 ```html
 <script>
@@ -189,20 +138,16 @@ straightforward options is `document.write()`:
 </script>
 ```
 
-This guarantees a synchronous execution, which is what we want, but it also
-guarantees a synchronous fetch, because this is hidden from the Preload Scanner,
-which is what we don’t want.
-
-**`document.write()` forces scripts to block DOM construction during their
-execution by being synchronous by default.**
+When the browser runs the script written here, the parser waits for it to load
+and execute. Note that browsers can also [skip document-written
+scripts](https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html#document.write())
+in certain intervention scenarios.
 
 ## Is It All Bad?
 
-The location of the `document.write()` in question makes a huge difference.
-
-Because the Preload Scanner works most effectively when it’s dealing with
-subresources later in the page, `document.write()` earlier in the HTML is less
-harmful.
+Where you put the call can change when the browser discovers the script. In
+my 2023 WebPageTest runs, moving the call behind the stylesheet delayed the
+script request.
 
 ### Early `document.write()`
 
@@ -222,26 +167,15 @@ harmful.
 </head>
 ```
 
-If you put a `document.write()` as the very first thing in your `<head>`, it’s
-going to behave the exact same as a regular `<script src>` — the Preload Scanner
-wouldn’t have had much of a head start anyway, so we’ve already missed out on
-the chance of an asynchronous fetch:
+In this run, the preload scanner could find the stylesheet in the HTML. The
+inline script ran early enough for the two downloads to overlap.
 
 <figure>
 <img src="{{ site.cloudinary }}/wp-content/uploads/2023/01/document.write-early.png" alt="" loading="lazy" width="930" height="131">
 <figcaption><code>document.write()</code> as the first thing in the <code>&lt;head&gt;</code>. <a href="https://www.webpagetest.org/result/230105_BiDcK7_9F1/2/details/">FCP is at 2.778s.</a></figcaption>
 </figure>
 
-Above, we see that the browser has managed to parallelise the requests: the
-primary parser ran and injected the `document.write()`, while the Preload
-Scanner fetched the CSS.
-
-<small>Owing to CSS’ _Highest_ priority, it will always be requested before
-_High_ priority JS, regardless of where each is defined.</small>
-
-If we replace the `document.write()` with a simple `<script src>`, we’d see the
-exact same behaviour, meaning in this specific instance, `document.write()` is
-no more harmful than a regular, synchronous script:
+Now put a plain `<script src>` in the same place.
 
 ```html
 <head>
@@ -257,15 +191,14 @@ no more harmful than a regular, synchronous script:
 </head>
 ```
 
-This yields an identical waterfall:
+The requests overlap in this run too.
 
 <figure>
 <img src="{{ site.cloudinary }}/wp-content/uploads/2023/01/sync.png" alt="" loading="lazy" width="930" height="131">
-<figcaption>Using a syncrhonous <code>&lt;script src&gt;</code> instead of <code>document.write()</code>. <a href="https://www.webpagetest.org/result/230105_BiDcV4_9EY/4/details/">FCP is at 2.797s.</a></figcaption>
+<figcaption>Using a synchronous <code>&lt;script src&gt;</code> instead of <code>document.write()</code>. <a href="https://www.webpagetest.org/result/230105_BiDcV4_9EY/4/details/">FCP is at 2.797s.</a></figcaption>
 </figure>
 
-Because the Preload Scanner was unlikely to find either variant, we don’t
-notice any real degradation.
+First paint landed at about 2.8 seconds in both early runs.
 
 ### Late `document.write()`
 
@@ -285,59 +218,38 @@ notice any real degradation.
 </head>
 ```
 
-Because JS can write/read to/from the CSSOM, all browsers will halt execution of
-any synchronous JS if there is any preceding, pending CSS. In effect, [CSS
-blocks
-JS](/2018/11/css-and-network-performance/#dont-place-link-relstylesheet--before-async-snippets),
-and in this example, serves to hide the `document.write()` from the Preload
-Scanner.
-
-Thus, `document.write()` later in the page does become more severe. Hiding
-a file from the Preload Scanner — and only surfacing it to the browser the exact
-moment we need it — is going to make its entire fetch a blocking action. And,
-because the `document.write()` file is now being fetched by the primary parser
-(i.e. the main thread), the browser can’t complete any other work while the file
-is on its way. Blocking on top of blocking.
-
-As soon as we hide the script file from the Preload Scanner, we notice
-drastically different behaviour. By simply swapping the `document.write()` and
-the `rel=stylesheet` around, we get a much, much slower experience:
+With the stylesheet first, the inline script [waits for it to
+load](/2018/11/css-and-network-performance/#dont-place-link-relstylesheet--before-async-snippets).
+Only then can it call `document.write()` and reveal the external script’s URL.
 
 <figure>
 <img src="{{ site.cloudinary }}/wp-content/uploads/2023/01/document.write.png" alt="" loading="lazy" width="930" height="131">
 <figcaption><code>document.write()</code> late in the <code>&lt;head&gt;</code>. <a href="https://www.webpagetest.org/result/230105_BiDcVM_9EX/5/details/">FCP is at 4.073s.</a></figcaption>
 </figure>
 
-Now that we’ve hidden the script from the Preload Scanner, we lose all
-parallelisation and incur a much larger penalty.
+The stylesheet finished before the script started downloading. First paint
+moved from 2.778s in the early `document.write()` run to 4.073s here.
 
 ## It Gets Worse…
 
-The whole reason I’m writing this post is that I have a client at the moment who
-is using `document.write()` late in the `<head>`. As we now know, this pushes
-both the fetch and the execution on the main thread. Because browsers are
-single-threaded, this means that not only are we incurring network delays
-(thanks to a synchronous fetch), we’re also leaving the browser unable to work
-on anything else for the entire duration of the script’s download!
+I ran into this on a client’s site that used `document.write()` late in the
+`<head>`. The HTML parser waits for the injected script to load and execute
+before it continues building the document. The browser can still run other
+tasks during the download.
 
 <figure>
 <img src="{{ site.cloudinary }}/wp-content/uploads/2023/01/cpu.png" alt="" loading="lazy" width="930" height="229">
-<figcaption>The main thread goes completely silent during the injected file’s
-fetch. This doesn’t happen when files are fetched from the Preload Scanner.</figcaption>
+<figcaption>The main-thread trace shows little activity while the injected
+file downloads.</figcaption>
 </figure>
 
 ## Avoid `document.write()`
 
-As well as exhibiting unpredictable and buggy behaviour as keenly stressed in
-the [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Document/write) and
-[Google articles](https://developer.chrome.com/blog/removing-document-write/),
-`document.write()` is slow. It guarantees both a blocking fetch and a blocking
-execution, which holds up the parser for far longer than necessary. While it
-doesn’t introduce any new or unique performance issues per se, it just forces
-the worst of all worlds.
+Writing a blocking script into the page gives the browser less opportunity to
+fetch it early. When another resource has to finish before the inline script
+can run, the downloads can end up back-to-back. See the [MDN
+reference](https://developer.mozilla.org/en-US/docs/Web/API/Document/write) and
+[Chrome’s intervention](https://developer.chrome.com/blog/removing-document-write/)
+for more on how browsers handle `document.write()`.
 
 **Avoid `document.write()` (but at least now you know why).**
-
-- - -
-
-[^1]: `<script src=></script>`
