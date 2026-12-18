@@ -2,6 +2,7 @@
 layout: post
 title: "What Is CSS Containment and How Can I Use It?"
 date: 2026-04-02 11:30:00
+last_modified_at: 2026-12-18T11:31:12+00:00
 categories:
   - Web Performance
 tags:
@@ -169,6 +170,11 @@ controls), but nothing inside one card affects the layout of any other. When
 a chart animates inside a card, the browser does not have to re-evaluate layout
 for the entire dashboard.
 
+<small><strong>N.B.</strong> Note that if the contents of the card actually
+alter the size of the card itself, that may cause incidental knock-on layout
+work outside the card. This is a symptom of the card’s growth, and not a failure
+of containment.</small>
+
 **Gotchas**
 
 * A fixed-position child that used to be anchored to the viewport will
@@ -312,7 +318,6 @@ This value is an excellent default for self-contained units like:
 
 * blog posts on a listing page,
 * cards in a grid,
-* rows in a data table,
 * slides in a carousel…
 
 …as long as nothing needs to extend outside of the bounds of them (e.g. tooltips
@@ -477,15 +482,15 @@ In fact, I use `content-visibility` on this page you’re reading right now:
 ```css
 .s-post > h2:nth-of-type(2) ~ p {
   content-visibility: auto;
-  contain-intrinsic-size: 1px 250px;
+  contain-intrinsic-height: 250px;
 }
 ```
 
 This rather unwieldy selector targets every paragraph after the second `<h2>` on
 the page, renders them lazily with `content-visibility`, and sets their
-placeholder size to one pixel wide and 250 pixels tall. These numbers are
-somewhat magic and the 250 is derived from ‘roughly how big the average
-paragraph on a page is’ — nothing more complicated than that.
+placeholder height to 250 pixels tall. This number is somewhat magic and the 250
+is derived from ‘roughly how big the average paragraph on a page is’ — nothing
+more complicated than that.
 
 ### Accessibility and Script Considerations
 
@@ -539,6 +544,8 @@ padding box. That is often exactly what you want, but it will break patterns
 that rely on overflow:
 
 * tooltips or dropdowns implemented as children,
+  * note that a native popover still opens in the top layer and is not clipped,
+    even if nested inside a contained element.
 * `box-shadow` ‘bleeds’ beyond the card boundary, or
 * decorative elements that are positioned partially outside a section.
 
@@ -564,8 +571,8 @@ debugging checklist.
 ### Interaction with Container Queries
 
 Container queries rely on certain forms of containment under the hood; for
-example, `container-type: inline-size` effectively applies layout and style
-containment to define a query container.
+example, `container-type: inline-size` effectively applies inline-size and style
+containment and establishes an independent formatting context.
 
 That means:
 
@@ -575,9 +582,11 @@ That means:
   thinking about it, you might over-constrain things, particularly with
   `size` or `paint`.
 
-A sensible approach is to treat query containers as places where you
-carefully review which kinds of containment are already applied before
-adding more.
+`container-type: inline-size` leaves fixed positioning alone. Applying `contain:
+layout` or `contain: paint` makes the container the positioning reference for
+fixed descendants. Thus, a sensible approach is to treat query containers as
+places where you carefully review which kinds of containment are already applied
+before adding more.
 
 ## When to Use Containment
 
