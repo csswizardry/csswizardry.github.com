@@ -2,6 +2,7 @@
 layout: post
 title: "The Three Types of Performance Testing"
 date: 2018-10-27 10:02:39
+last_modified_at: 2026-12-30T12:59:10+00:00
 categories:
   - Web Performance
 tags:
@@ -71,11 +72,17 @@ problem before it becomes problematic**. Prevention, after all, is cheaper than
 the cure. Capturing performance issues at this stage is much more preferable to
 spotting them after they’ve gone live.
 
-The reason I refer to this as Proactive testing is becasue we generally _do_
+The reason I refer to this as Proactive testing is because we generally _do_
 need to go out of our way to spot the problems. Things always always feel fast
 when we’re developing because, more often than not, we’re working on high-spec
 machines on dedicated networks, and also serving from localhost which removes
 the bulk of the latency and bandwidth issues that a real user would suffer.
+
+This is a great time to [use bare-metal, deterministic web performance
+metrics](/2022/08/measure-what-you-impact-not-what-you-influence/) to ensure any
+work we perform here is likely to have an impact on much larger KPI metrics such
+as [Largest Contentful Paint](/2022/03/optimising-largest-contentful-paint/)
+when in front of real users.
 
 Unfortunately, most issues do not get captured at this point. This is good news
 for me, because I get paid to come in and fix them, but businesses would
