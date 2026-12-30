@@ -1,6 +1,7 @@
 ### More Web-Perf Wednesdays
 
 <ol reversed>
+  <li><a href="/2026/12/web-perf-wednesday-024-make-one-performance-bug-easier-to-reproduce/">Web-Perf Wednesday 024 – Make One Performance Bug Easier to Reproduce</a></li>
   <li><a href="/2026/12/web-perf-wednesday-023-test-third-party-scripts-on-real-pages/">Web-Perf Wednesday 023 – Test Third-Party Scripts on Real Pages</a></li>
   <li><a href="/2026/12/web-perf-wednesday-022-safari-moves-more-animations-off-the-main-thread/">Web-Perf Wednesday 022 – Safari Moves More Animations off the Main Thread</a></li>
   <li><a href="/2026/12/web-perf-wednesday-021-cruxs-lcp-improvement-needs-an-explanation/">Web-Perf Wednesday 021 – CrUX’s LCP Improvement Needs an Explanation</a></li>
