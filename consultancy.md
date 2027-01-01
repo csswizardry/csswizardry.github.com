@@ -125,7 +125,7 @@ engineering discipline, I can work across teams and initiatives over several
 months or years, providing technical direction, strategic guidance, mentoring,
 and organisational enablement.
 
-[Read how ANWB made web performance part of product development](/testimonials/#testimonial:iris-wezenberg).
+Want to know more? Read how I helped [make web performance part of ANWB’s product development process](/testimonials/#testimonial:iris-wezenberg).
 
 - - -
 
